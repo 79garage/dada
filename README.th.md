@@ -2,7 +2,7 @@
 
 # dada
 
-[![version](https://img.shields.io/badge/version-1.8.0-blue)](CHANGELOG.md) [English](README.md)
+[![version](https://img.shields.io/badge/version-1.9.0-blue)](CHANGELOG.md) [English](README.md)
 
 พิมพ์งานที่อยากทำเป็นภาษาปกติ Dada จะอ่านโปรเจกต์ ถามเรื่องที่คุณต้องตัดสินใจตั้งแต่ต้น แล้วทำงานพร้อมตรวจผลให้ตามขอบเขตที่ตกลงกัน งานแรกเริ่มได้ด้วยค่าเริ่มต้นทันที
 
@@ -103,6 +103,18 @@ claude.max: claude-fable-5-2
 ```
 
 ดูว่าแต่ละระดับใช้ model อะไร: พิมพ์ "which model" หรือรัน `python3 skills/dada-setup/scripts/which_models.py --host codex` ในโฟลเดอร์ Dada (`claude`, `codex`, `chatgpt`, `openbot`, `cursor`, `other` ถ้าไม่ใส่ `--host` จะเดาจาก environment) อ่านเฉพาะไฟล์ config และแสดงแค่ชื่อ model ไม่แสดง key ส่วน model ที่ใช้อยู่จริงดูจากโปรแกรม: Claude Code `/model`, Codex `/model`, OpenBot `openbot status` หรือ model timeline ใน WebUI, Cursor ที่ตัวเลือก model บรรทัดเริ่มงาน L จะบอกชื่อ model จริงต่อบทบาท เช่น `main: large = opus` หรือ `main: large = session model` ถ้ายังไม่ได้ตั้ง
+
+## งานใหญ่: dada-orchestrate
+
+งานหลายขั้นตอน งานที่ยังไม่ชัด หรืองานข้ามบทบาท ใช้ `dada-orchestrate` เป็นทางเข้า (`/dada-orchestrate`, plugin: `/dada:dada-orchestrate`) คำถามจะตอบเลย งานเล็กที่ชัดส่งให้ `dada-go` ทันที นอกนั้น:
+
+- **ถามให้ครบ** รอบเดียว ไม่เกิน 3 ข้อ แต่ละข้อมีคำตอบแนะนำ ตอบ "yes" คือรับทั้งหมด และตรวจข้อเท็จจริงเองก่อนถาม
+- **เขียน brief** ต่องานด้วยแบบฟอร์มคงที่: เป้าหมาย, เสร็จเมื่อ, ขอบเขต, ห้ามแตะ, สิทธิ์, ขนาด, ความเสี่ยง, model ([brief.md](skills/dada-orchestrate/brief.md))
+- **แจกงาน** ส่วนที่อิสระให้ worker ได้ไม่เกิน 3 ตัว (economy 1 ตัว) worker ใช้ `dada-go` แบบ worker mode: ไม่ถามคุณ ไม่ขยายขอบเขต ไม่แตก subagent เพิ่ม ข้อสงสัยส่งกลับพร้อมหลักฐาน
+- **ตรวจผล** ทุกชิ้นเทียบกับ brief รัน check ที่เกี่ยวข้องครบหนึ่งครั้ง แล้วรายงาน Done / Evidence / Open / You
+- **หยุดถาม** เมื่องบหมด ล้มที่จุดเดิม 2 รอบ เป็นขั้นตอนที่ย้อนกลับไม่ได้ หรือจะเปลี่ยน schema, public API หรือ logic เงินนอกขอบเขต
+
+ทีม: ตั้ง `team: on` และ `team_roles` ใน `.dada/config.md` เพื่อแจกงานให้ agent หรือคนตามบทบาท ตรวจ commit ที่ merge และ environment ที่ deploy แล้ว และอัปเดตการ์ดหลังมีหลักฐานเท่านั้น ([teams.md](skills/dada-orchestrate/teams.md)) ใช้คนเดียวไม่ต้องตั้งอะไร ตอนนี้ `dada-orchestrate` เป็น skill เดียวที่ model เห็นอัตโนมัติ (คำอธิบายสั้นบรรทัดเดียว ต้นทุนคงที่เท่าเดิม) ส่วน `/dada-go` ใช้ได้เหมือนเดิม
 
 ## อัปเกรดจาก 1.1
 

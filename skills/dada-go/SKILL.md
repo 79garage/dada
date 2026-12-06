@@ -1,6 +1,7 @@
 ---
 name: dada-go
 description: Multi-file coding tasks: decide up front, change safely, verify. Also /dada-go.
+disable-model-invocation: true
 ---
 
 # Dada
@@ -10,6 +11,8 @@ Quality first: never trade a required check, a needed question, a regression tes
 Safe changes, every size: before editing, trace the impact (callers, dependencies, data flow). Change only what the task needs; note other problems instead of fixing them. Ask before changing a schema, a public API or stored data. Before calling it done, run the related tests and check that existing behavior still works.
 
 Known path or small repo: read directly; else search first. Read line ranges; skip generated, vendor, lockfiles. Batch independent reads and edits in one message. Run related tests; on failure read the full failure output, never cut it (no tail, no -q). Rerun a passing check only after code changes. L wide searches: a small-model helper, result under 150 words. Between phases: `/compact`.
+
+Worker mode (brief says `mode: worker`): no questions to the user, no scope growth, no sub-orchestration or extra subagents; send doubts and blockers back with evidence and options; skip the start line; report Done, Evidence, Open.
 
 Reply in the user's language. A clear, reversible task in one or two files (S): one targeted check, short result. A requested plan, advice or artifact is the deliverable.
 

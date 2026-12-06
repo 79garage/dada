@@ -13,19 +13,22 @@ for f in skills/*/SKILL.md; do
   [ "$name" = "$dir" ] || { echo "FAIL $f: name '$name' != folder '$dir'"; fail=1; }
   [ -n "$desc" ] || { echo "FAIL $f: empty description"; fail=1; }
   case "$desc" in *"<"*|*">"*) echo "FAIL $f: angle brackets in description"; fail=1 ;; esac
-  size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada-go ] && limit=3300
+  size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada-go ] && limit=3600
   [ "$size" -le "$limit" ] || { echo "FAIL $f: $size bytes > $limit"; fail=1; }
 done
 # Token budget guards: only the router is listed every session, the hook prints nothing by default.
 listed=$(grep -L '^disable-model-invocation: true' skills/*/SKILL.md | tr '\n' ' ')
-[ "$listed" = "skills/dada-go/SKILL.md " ] || { echo "FAIL only dada-go may be model-invoked, got: $listed"; fail=1; }
-dlen=$(sed -n 's/^description: //p' skills/dada-go/SKILL.md | wc -c)
-[ "$dlen" -le 100 ] || { echo "FAIL dada-go description $dlen chars > 100"; fail=1; }
+[ "$listed" = "skills/dada-orchestrate/SKILL.md " ] || { echo "FAIL only dada-orchestrate may be model-invoked, got: $listed"; fail=1; }
+dlen=$(sed -n 's/^description: //p' skills/dada-orchestrate/SKILL.md | wc -c)
+[ "$dlen" -le 100 ] || { echo "FAIL dada-orchestrate description $dlen chars > 100"; fail=1; }
 out=$(HOME=/nonexistent CLAUDE_PROJECT_DIR=/nonexistent sh hooks/session-start.sh)
 [ -z "$out" ] || { echo "FAIL hook must print nothing without focus mode"; fail=1; }
 # Quality guards: token cuts must never remove these rules from the router.
-for rule in 'Quality first' 'trace the impact' 'Change only what the task needs' 'Ask before changing a schema' 'existing behavior still works' 'regression test' 'full applicable suite' 'Verify the user-facing behavior' 'Ask outstanding product choices' 'irreversible actions require specific authorization' '\*\*Evidence\*\*' 'line 1 is the result' 'Work silently'; do
+for rule in 'Quality first' 'trace the impact' 'Change only what the task needs' 'Ask before changing a schema' 'existing behavior still works' 'regression test' 'full applicable suite' 'Verify the user-facing behavior' 'Ask outstanding product choices' 'irreversible actions require specific authorization' '\*\*Evidence\*\*' 'line 1 is the result' 'Work silently' 'Worker mode'; do
   grep -q "$rule" skills/dada-go/SKILL.md || { echo "FAIL dada-go lost quality rule: $rule"; fail=1; }
+done
+for rule in 'max 3 questions' 'mode: worker' 'destructive or irreversible' 'Check every result against its brief' 'only if config has `team: on`' 'Max 3 concurrent workers'; do
+  grep -qF "$rule" skills/dada-orchestrate/SKILL.md || { echo "FAIL dada-orchestrate lost rule: $rule"; fail=1; }
 done
 for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json hooks/hooks.json; do
   "$python_cmd" -I -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$j" || { echo "FAIL $j: invalid JSON"; fail=1; }

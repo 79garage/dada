@@ -2,7 +2,7 @@
 
 # dada
 
-[![version](https://img.shields.io/badge/version-1.8.0-blue)](CHANGELOG.md) [ภาษาไทย](README.th.md)
+[![version](https://img.shields.io/badge/version-1.9.0-blue)](CHANGELOG.md) [ภาษาไทย](README.th.md)
 
 Describe your coding task in ordinary language. Dada checks the project, asks for any decisions it needs at the start, and works through the agreed changes and checks. Your first task uses built-in defaults.
 
@@ -104,10 +104,23 @@ claude.max: claude-fable-5-2
 
 To see what each tier resolves to, say "which model" to Dada, or run `python3 skills/dada-setup/scripts/which_models.py --host codex` from the Dada folder (`claude`, `codex`, `chatgpt`, `openbot`, `cursor` or `other`; without `--host` it guesses from the environment). It reads config files only and prints model names, never keys. The host itself shows the live model: `/model` in Claude Code, `/model` in Codex, `openbot status` or the WebUI model timeline in OpenBot, and the model picker in Cursor. The L start line names the real model per role, for example `main: large = opus`, or `main: large = session model` when unmapped.
 
+## Bigger work: dada-orchestrate
+
+For multi-step, unclear or cross-role work, `dada-orchestrate` is the front door (`/dada-orchestrate`, plugin: `/dada:dada-orchestrate`). It answers questions directly, sends a small clear task straight to `dada-go`, and otherwise:
+
+- **Clarifies** in one round of at most 3 numbered questions, each with a recommended answer ("yes" accepts all), after checking facts itself.
+- **Briefs** each deliverable with a fixed template: goal, done when, scope, do not touch, authority, size, risk flags, model ([brief.md](skills/dada-orchestrate/brief.md)).
+- **Dispatches** independent parts to at most 3 workers (1 on the economy profile). Workers run `dada-go` in worker mode: no questions to you, no scope growth, no extra subagents; doubts come back with evidence.
+- **Verifies** every result against its brief, runs the full applicable check once, and reports Done / Evidence / Open / You.
+- **Stops and asks** when the budget runs out, the same point fails twice, a step is irreversible, or it would change a schema, public API or money logic outside scope.
+
+Teams: set `team: on` and `team_roles` in `.dada/config.md` to dispatch to other agents or people by role, verify the merged commit and the deployed environment, and update cards only after evidence ([teams.md](skills/dada-orchestrate/teams.md)). Solo use needs none of this. `dada-orchestrate` is now the only skill the model sees automatically (one short description, same fixed cost as before); `/dada-go` works as before.
+
 ## Skills
 
 | What you need | Skills |
 | --- | --- |
+| Multi-step, unclear or cross-role work: clarify, brief, dispatch, verify | `dada-orchestrate` |
 | Decide how to approach a coding task | `dada-go`, `dada-plan` |
 | Build or change code | `dada-feature`, `dada-refactor` |
 | Track down a bug, measure performance, or add tests | `dada-debug`, `dada-perf`, `dada-test` |

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0
+
+- New `dada-orchestrate`, the front door for multi-step, unclear or cross-role work, based on a version written by a user's team: route first (questions answered directly, small clear tasks go straight to `dada-go`), clarify in one round of at most 3 numbered questions with recommended answers, a fixed brief per deliverable (`brief.md`, read on use), dispatch to at most 3 workers (1 on economy), verify every result against its brief, report Done / Evidence / Open / You, and stop for budget, two failed rounds, irreversible steps or out-of-scope schema, API or money changes.
+- Team workflow (teammates by role, card and board updates, deployed-environment checks) moved to `teams.md` and turns on only with `team: on` in config. Solo users need nothing.
+- `dada-go` gains worker mode (`mode: worker` in a brief): no questions to the user, no scope growth, no sub-orchestration or extra subagents, blockers returned with evidence. Router limit 3,300 to 3,600 bytes for it; this file loads only when used.
+- `dada-orchestrate` replaces `dada-go` as the only model-listed skill (description under 100 characters), so the fixed context stays the same. `/dada-go` and `/dada:dada-go` work as before. High-stakes escalation points to the existing `dada-council`.
+- `check.sh` guards the orchestrate rules and worker mode.
+
 ## 1.8.0
 
 Host-neutral models, after feedback that Claude tier names did not match OpenBot, Codex or ChatGPT.
