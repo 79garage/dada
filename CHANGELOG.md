@@ -1,7 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.8.0
 
+Host-neutral models, after feedback that Claude tier names did not match OpenBot.
+
+- Tiers resolve as: `<host>.<tier>` in config (e.g. `openbot.large: smart`), then the plain `<tier>` key, then Claude defaults on Claude Code only, then the session model. Claude names are never sent to another host. Existing configs work unchanged.
+- New read-only `dada-setup/scripts/which_models.py`: shows the session model (Claude Code settings or `ANTHROPIC_MODEL`, Codex `config.toml`, OpenBot `config.json` preset) and what each tier resolves to. Prints model names only, never keys. Tested in `scripts/test-which-models.py`, run by `check.sh`.
+- The L start line names the real model per role (`main: large = opus`) or `session model` when unknown. Saying "which model" shows the mapping.
+- README: how to see each agent's model on Claude Code, Codex, OpenBot and Cursor.
 - Docs: 1.7.0 re-measured in Claude Code (Sonnet, median of 3, all passed): S −9%, M −3% vs no skills, same turns and tool calls; within noise, so "no longer costs more", not "saves".
 
 ## 1.7.0

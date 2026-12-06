@@ -83,6 +83,17 @@ In the 1.5.0 preview benchmark, eight paired Codex runs using ordinary chat mess
 
 For a one-off change, say “keep this answer short” or “use a 30k token limit for this task.” To save preferences, say `dada setup`. Dada uses `.dada/config.md` in your project first, then `~/.dada/config.md` for your account. Setup shows which file it will update and keeps unrelated preferences. With neither file, you can already do your first task. Use `/dada-focus` for short replies across tasks and `/dada-focus off` to switch back.
 
+## Which model is each agent using?
+
+Dada thinks in tiers (small, medium, large, max), not in Claude names. On Claude Code the tiers default to haiku, sonnet, opus and fable. On any other host an unmapped tier uses the session model, and Claude names from a shared config are never sent there. Map a host's own names with a host prefix in `.dada/config.md`:
+
+```
+openbot.small: fast     # OpenBot preset names from ~/.openbot/config.json
+openbot.large: smart
+```
+
+To see what each tier resolves to, say "which model" to Dada, or run `python3 skills/dada-setup/scripts/which_models.py --host openbot` from the Dada folder (`claude`, `codex`, `openbot`, `cursor` or `other`). It reads config files only and prints model names, never keys. The host itself shows the live model: `/model` in Claude Code, `/status` in Codex, `openbot status` or the WebUI model timeline in OpenBot, and the model picker in Cursor. The L start line names the real model per role, for example `main: large = opus`, or `main: large = session model` when unmapped.
+
 ## Skills
 
 | What you need | Skills |

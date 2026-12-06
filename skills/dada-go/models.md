@@ -1,6 +1,6 @@
 # dada model roles (read only when choosing a model: L work, subagents, reviewers)
 
-Pick by role, not only by size. Use tiers; the config maps each tier to a model the agent accepts. Other agents: map by capability within what they offer (cheapest/fastest = small, everyday = medium, most capable = large, top = max if present). Unsure what a model is good at: use the session model and say so.
+Pick by role, not only by size. Use tiers; the config maps each tier to a model the host accepts (`<host>.<tier>` beats `<tier>`, see `budget.md`). Unmapped on another host: map by capability within what it offers (cheapest/fastest = small, everyday = medium, most capable = large, top = max if present). Unsure what a model is good at: use the session model and say so.
 
 | Role | Tier | Why |
 | --- | --- | --- |
@@ -14,4 +14,5 @@ Claude defaults (Anthropic's positioning): small = Haiku (fastest, lowest cost),
 
 - Prefer a lower effort or reasoning setting on the same model for simple subagent work before dropping a tier.
 - Judge cost per finished task: a cheaper model that needs a second fix round is not cheaper.
-- Start line for L names each model and the reason, e.g. `dada: debug · L · main: large (opus, hard reasoning) · helpers: small (haiku, search) · review: large (other model)`.
+- Start line for L names each real model and the reason, e.g. `dada: debug · L · main: large = opus (hard reasoning) · helpers: small = haiku (search) · review: large, other model`; unknown: `session model`.
+- "Which model?": run `python3 ../dada-setup/scripts/which_models.py --host <host>` and show its lines.

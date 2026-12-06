@@ -5,10 +5,17 @@
 # profile: balanced
 
 ## Model tiers (names your agent accepts)
+# Plain keys apply on every host. Claude Code uses these defaults when unset.
 small: haiku
 medium: sonnet
 large: opus
 max: fable           # optional top tier, used only when asked or when large fails
+# Other hosts: prefix the host. A host key beats the plain key on that host.
+# Claude names are never sent to another host; unset tiers use the session model.
+# openbot.small: fast        # an OpenBot preset name from ~/.openbot/config.json modelPresets
+# openbot.large: smart
+# codex.large: <model name from your Codex model list>
+# See what each tier resolves to: python3 <dada>/skills/dada-setup/scripts/which_models.py --host openbot
 
 ## Task routing
 # task         | tier   | budget | why

@@ -35,6 +35,7 @@ sh -n hooks/session-start.sh || { echo "FAIL hook syntax"; fail=1; }
 bash -n install.sh || { echo "FAIL install.sh syntax"; fail=1; }
 "$python_cmd" -IB scripts/test-context.py || { echo "FAIL Codex file-input tests"; fail=1; }
 "$python_cmd" -IB scripts/test-chat-context.py || { echo "FAIL automatic Codex chat context tests"; fail=1; }
+"$python_cmd" -IB scripts/test-which-models.py || { echo "FAIL which_models tests"; fail=1; }
 if grep -rnE '(/Users/|/home/[a-z]|C:\\\\Users)' skills hooks install.sh README.md >/dev/null; then echo "FAIL personal path found"; fail=1; fi
 [ $fail -eq 0 ] && echo "all checks passed ($(ls -d skills/*/ | wc -l | tr -d ' ') skills)"
 exit $fail

@@ -83,6 +83,17 @@ python "$HOME/.agents/skills/dada-go/scripts/run.py" --file report.py --file tot
 
 ถ้าจะเปลี่ยนเฉพาะงาน บอกในแชตได้เลย เช่น “ตอบสั้นสำหรับงานนี้” หรือ “งานนี้ใช้ไม่เกิน 30k tokens” ถ้าจะบันทึกให้ใช้ครั้งต่อไป พิมพ์ `dada setup` โดย Dada จะเลือก `.dada/config.md` ของโปรเจกต์ก่อน แล้วจึงดู `~/.dada/config.md` ของผู้ใช้ พร้อมบอกว่าแก้ไฟล์ไหนและเก็บค่าอื่นที่มีอยู่ ถ้าอยากได้คำตอบสั้นต่อเนื่อง ใช้ `/dada-focus` แล้วกลับมาแบบเดิมด้วย `/dada-focus off`
 
+## ดูว่าแต่ละ agent ใช้ model อะไร
+
+Dada ใช้ระดับ small, medium, large, max ไม่ผูกกับชื่อ Claude ใน Claude Code ค่าเริ่มต้นคือ haiku, sonnet, opus, fable ส่วนโปรแกรมอื่น ระดับที่ไม่ได้ตั้งจะใช้ model ของ session และจะไม่ส่งชื่อ Claude ไปให้ ตั้งชื่อของโปรแกรมนั้นด้วย prefix ใน `.dada/config.md`:
+
+```
+openbot.small: fast     # ชื่อ preset ของ OpenBot ใน ~/.openbot/config.json
+openbot.large: smart
+```
+
+ดูว่าแต่ละระดับใช้ model อะไร: พิมพ์ "which model" หรือรัน `python3 skills/dada-setup/scripts/which_models.py --host openbot` ในโฟลเดอร์ Dada (`claude`, `codex`, `openbot`, `cursor`, `other`) อ่านเฉพาะไฟล์ config และแสดงแค่ชื่อ model ไม่แสดง key ส่วน model ที่ใช้อยู่จริงดูจากโปรแกรม: Claude Code `/model`, Codex `/status`, OpenBot `openbot status` หรือ model timeline ใน WebUI, Cursor ที่ตัวเลือก model บรรทัดเริ่มงาน L จะบอกชื่อ model จริงต่อบทบาท เช่น `main: large = opus` หรือ `main: large = session model` ถ้ายังไม่ได้ตั้ง
+
 ## อัปเกรดจาก 1.1
 
 `dada` เปลี่ยนชื่อเป็น `dada-go` และ `i-have-adhd` เป็น `dada-focus` ค่าเดิม `adhd_mode` ยังใช้ได้ ผู้ใช้ plugin รัน `/plugin update dada@dada` ผู้ที่ติดตั้งจากไฟล์ให้อัปเดตสำเนา repo แล้วรันคำสั่งติดตั้งของโปรแกรมเดิม
