@@ -75,7 +75,7 @@ Added CSV export to the orders page.
 
 **The part Dada can't shrink.** In small tasks most tokens are the host's own system prompt and tool definitions, re-sent on every call, and each MCP server adds its tools to that. In Claude Code, `/context` shows the split; disable servers you don't use in a project with `/mcp`, `/compact` between phases, and use `/model` for routine work.
 
-In Claude Code, a measured run of small and medium tasks on Sonnet cost 3% and 9% more with Dada than with no skills; Dada does not make Claude Code cheaper on small tasks. 1.7.0 removes the causes found there and is not re-measured yet. [See the measurement](examples/README.md#claude-code-measurement)
+In Claude Code, measured runs of small and medium tasks on Sonnet: 1.6.2 cost 3% and 9% more than no skills; 1.7.0 cost the same within run-to-run noise (−9% and −3%, same turns and tool calls). Installing Dada no longer costs more; savings are not proven. [See the measurement](examples/README.md#claude-code-measurement)
 
 In the 1.5.0 preview benchmark, eight paired Codex runs using ordinary chat messages used 72.5% fewer total tokens with Dada. Dada passed seven runs and ordinary Codex passed five. Across the five pairs where both answers passed, Dada used 70.1% fewer tokens. [See the tasks, counts and limitations](examples/README.md#ordinary-codex-chat)
 
