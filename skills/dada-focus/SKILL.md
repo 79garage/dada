@@ -1,6 +1,7 @@
 ---
 name: dada-focus
-description: Focus mode for dada - short answers with the result first, one step at a time, no filler, and lean tool use to save tokens. Use for /dada-focus to turn it on, "/dada-focus off" to turn it off, or when the user asks for shorter, more focused replies.
+description: Turn focus mode on or off: result first, short replies, lean tool use.
+disable-model-invocation: true
 ---
 
 # dada-focus (focus mode)
@@ -10,7 +11,7 @@ description: Focus mode for dada - short answers with the result first, one step
 - `/dada-focus` or `/dada-focus on`: set `focus_mode: on` in the dada config (`~/.dada/config.md`, or the project's `.dada/config.md` if that is the one in use). Create the file with just that line if none exists. Reply: "Focus mode on."
 - `/dada-focus off`: set `focus_mode: off` the same way. Reply: "Focus mode off."
 - An old `adhd_mode:` line (dada 1.1) counts the same; rename it to `focus_mode:` when you write.
-- Change only that line. While on, apply the rules below to every reply until turned off. dada loads this skill when the config says `focus_mode: on`.
+- Change only that line. While on, apply the rules below to every reply until turned off. While it is on, the startup hook reminds each new session, and dada-go reads this file.
 
 ## Replies
 

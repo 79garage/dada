@@ -1,15 +1,12 @@
 ---
 name: dada-setup
-description: One-time dada setup - detect available models, pick a cost profile, and write the dada config with a task-to-model table. Use for /dada-setup, "configure dada", or to change dada's models or budgets.
+description: Choose dada's models, budgets, and focus mode once (optional; defaults work).
+disable-model-invocation: true
 ---
 
 # dada setup
 
-Runs once. Afterwards dada reads the config and never asks again. Rerun only to change it.
-
-## Auto mode (first run, triggered by the session hook or a missing config)
-
-Do not block the user's task. Detect (step 1), write the balanced defaults (step 3) at once, then add one line to your first reply: "dada is set up with defaults (balanced, focus mode off). Say 'dada setup' to change models or budgets." Then do the user's task. Only run the questions below when the user asks.
+Optional. dada works on built-in defaults; run this only when the user asks. Rerun to change the config.
 
 ## 1. Detect (no questions)
 

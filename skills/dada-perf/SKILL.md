@@ -1,6 +1,7 @@
 ---
 name: dada-perf
-description: Improve speed, memory, or another metric with measurement - baseline, explain the number, one change per measurement, keep or revert. Use for /dada-perf, slow pages, slow queries, high memory, or a metric to improve.
+description: Improve a metric: baseline, one change per measurement, keep or revert.
+disable-model-invocation: true
 ---
 
 # dada perf

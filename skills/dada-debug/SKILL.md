@@ -1,6 +1,7 @@
 ---
 name: dada-debug
-description: Diagnose a hard bug or performance regression with a tight feedback loop, ranked hypotheses, and a regression test. Use for /dada-debug, "debug this", or when a bug resists a quick fix.
+description: Debug a hard bug: red loop first, ranked hypotheses, regression test.
+disable-model-invocation: true
 ---
 
 # dada debug

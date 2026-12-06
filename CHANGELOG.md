@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0
+
+Token diet, after an A/B test showed 1.2 used more tokens than plain Claude. `scripts/bench.py` measures it (estimated tokens added to context, v1.2.1 to 1.3.0): every session 715 to 41, S task 2,870 to 41-740, M 3,308 to 1,155, L 4,600 to 3,086.
+
+- Only `dada-go` is listed to the model; the other skills set `disable-model-invocation: true` and are read by path or called as slash commands. Descriptions shortened.
+- `dada-go` cut from 7.1 KB to 2.8 KB, with an S fast path (no start line, questions, config, or other files). Budget and model rules moved to `dada-go/budget.md`, read only for L or subagents.
+- Verification scales with size: S one targeted check, M touched tests and type-check, L full suite once. Quote one output line, never whole logs.
+- Startup hook is silent unless focus mode is on. No more first-run auto setup: built-in defaults apply, `/dada-setup` is optional.
+- `scripts/check.sh` guards the budget: one listed skill, router description under 200 chars, silent hook.
+
 ## 1.2.1
 
 - Credits moved from the READMEs to `NOTICE`, with the copyright lines and MIT text of pstack, mattpocock/skills, and ponytail.

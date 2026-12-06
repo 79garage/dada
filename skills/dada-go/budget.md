@@ -1,0 +1,22 @@
+# dada budget and models (L tasks and subagents only)
+
+Read the first config that exists, once: `.dada/config.md` in the project, then `~/.dada/config.md`. None: use these defaults and do not block on setup (`/dada-setup` changes them).
+
+Tier map for Claude Code: small = haiku, medium = sonnet, large = opus. Other agents: the closest tier, else the session model.
+
+| Task | Tier | Budget |
+| --- | --- | --- |
+| search or summary subagent, handoff | small | 10-20k |
+| test, refactor, feature M | medium | 60-80k |
+| feature L, plan, debug, perf, review | large | 40-250k |
+
+Limits: M 15 files / 0 subagents / 3 fix attempts; L 40 / 3 / 5.
+
+For L, print one start line, then go:
+`dada: feature · L · budget ~250k · main: large (now opus) · subagents: up to 3 · review: large`
+
+- Subagents only for L, only for independent read-heavy work or disjoint files, at most 3. Brief each with file paths, never pasted content; pass the tier's model; ask for a report under 150 words.
+- The main session cannot switch its own model: if it is two tiers off, say so once.
+- User overrides in chat win ("budget 30k", "use large").
+- Near the budget, stop and report done, left, and the estimate to finish.
+- Reviews use a different model from the author when one is available.
