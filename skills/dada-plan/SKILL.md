@@ -17,7 +17,7 @@ Output one page, in the reply or in a plan file the user asked for. Keep it unde
 6. **Verification.** How the whole will be proven: commands, test cases, the surface to check. Capture the baseline before changing anything when comparing numbers or visuals.
 7. **Test seams.** Name the public interfaces the tests will hit. Prefer existing seams and the highest one possible; fewer is better.
 8. **Out of scope.** What this work will not do.
-9. **Questions.** Settle open decisions in rounds of at most 3 (format in dada). Ask a question only once its prerequisites are answered. Stop when no decision is left silently assumed.
+9. **Questions.** Settle open decisions in rounds of at most 3 (format in dada-go). Ask a question only once its prerequisites are answered. Stop when no decision is left silently assumed.
 
 Plan shape: Problem (user's view), Solution (user's view), Decisions (modules, interfaces, schema, API contracts; no file paths or code unless a type or schema states it better), Test seams, Phases, Verification, Out of scope.
 

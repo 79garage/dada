@@ -16,7 +16,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111827?style=flat-square" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/skills-11-111827?style=flat-square" alt="11 skills">
-  <img src="https://img.shields.io/badge/version-1.1.0-111827?style=flat-square" alt="version 1.1.0">
+  <img src="https://img.shields.io/badge/version-1.2.0-111827?style=flat-square" alt="version 1.2.0">
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor-111827?style=flat-square" alt="Works with Claude Code, Codex, Cursor">
 </p>
 
@@ -76,13 +76,13 @@ Restart the agent after installing.
 
 **First time.** Nothing to configure. The startup hook notices dada has no config; on your first request dada saves sensible defaults, tells you in one line, and does the task. Say `dada setup` any time to choose models or budgets (one round, at most 3 questions, "yes" accepts all).
 
-**Every task.** Type what you want, or `/dada <task>` (`/dada:dada` as a plugin). dada classifies the request, picks the playbook, and prints one start line with the task type, size, budget, and models. See [examples](examples/).
+**Every task.** Type what you want, or `/dada-go <task>` (`/dada:dada-go` as a plugin). dada classifies the request, picks the playbook, and prints one start line with the task type, size, budget, and models. See [examples](examples/).
 
 ## Skills
 
 | Skill | Does | Loaded when |
 | --- | --- | --- |
-| `dada` | Router: understand, clarify, size, budget, build, verify, report | every coding request |
+| `dada-go` | Router: understand, clarify, size, budget, build, verify, report | every coding request |
 | `dada-plan` | One-page plan: two options, risks, phases, test seams; approved once | L or risky tasks |
 | `dada-feature` | New behavior: trace, data shape, test seams, vertical slices | feature requests |
 | `dada-refactor` | Pin behavior, subtract first, small green steps, prove equivalence | cleanup, renames, reshaping |
@@ -92,7 +92,7 @@ Restart the agent after installing.
 | `dada-review` | Bug, risk, load, tests, speed, lean; numbered findings with proof; `debt` mode | "review this", after L work |
 | `dada-handoff` | Compact the session into a short note for a fresh session | long context, phase change |
 | `dada-setup` | Detect models, save config, optional 3 questions | first run, "dada setup" |
-| `i-have-adhd` | Focus mode: result first, ~80 words, one step at a time | `/i-have-adhd` on/off |
+| `dada-focus` | Focus mode: result first, ~80 words, one step at a time | `/dada-focus` on/off |
 
 ## Sizes, budgets, and models
 
@@ -112,7 +112,7 @@ Reviews run on a different model from the author when one is available. Other ag
 
 ## Config
 
-Optional. `dada setup` writes `~/.dada/config.md` (all projects) or `<project>/.dada/config.md` (wins for that project). Format: [`config.example.md`](config.example.md). Override in chat any time: "budget 30k", "use large", "/i-have-adhd off".
+Optional. `dada setup` writes `~/.dada/config.md` (all projects) or `<project>/.dada/config.md` (wins for that project). Format: [`config.example.md`](config.example.md). Override in chat any time: "budget 30k", "use large", "/dada-focus off".
 
 ## Principles
 
@@ -124,12 +124,24 @@ Optional. `dada setup` writes `~/.dada/config.md` (all projects) or `<project>/.
 6. Prove it on the real artifact. Verdicts: VERIFIED, NOT VERIFIED, INCONCLUSIVE.
 7. Stop before anything irreversible: deploys, data deletes, force-push, secrets, outside messages.
 
+## Upgrading from 1.1
+
+Two skills were renamed so every skill carries the dada prefix and no name collides with other published skills:
+
+| 1.1 | 1.2 |
+| --- | --- |
+| `dada` (`/dada`) | `dada-go` (`/dada-go`, plugin: `/dada:dada-go`) |
+| `i-have-adhd` (`/i-have-adhd`) | `dada-focus` (`/dada-focus`) |
+| config `adhd_mode:` | config `focus_mode:` (the old key still works) |
+
+Plugin users: `/plugin update dada@dada`. Copy installs: rerun `bash install.sh`; it moves the old `dada` and `i-have-adhd` folders to a backup, but only when they are dada's own.
+
 ## Limits
 
 - Skills are instructions, not enforcement. A model can still skip a step; the start line and evidence lines make that visible.
 - dada chooses models for subagents only. It cannot switch the main session's model; it suggests a switch when the gap is large.
 - Token budgets are estimates tracked by files read and steps, not exact counts.
-- The startup hook needs `sh` (macOS, Linux, Git Bash or WSL on Windows). Without it, dada still works; setup happens on first `/dada`.
+- The startup hook needs `sh` (macOS, Linux, Git Bash or WSL on Windows). Without it, dada still works; setup happens on first `/dada-go`.
 
 ## Credits
 

@@ -57,14 +57,14 @@ bash install.sh claude hook    # เพิ่ม hook (ถามก่อนแ�
 
 **ครั้งแรก:** ไม่ต้องตั้งค่า hook จะตรวจว่ายังไม่ได้ setup แล้ว dada บันทึกค่า default ให้เองตอนสั่งงานแรก พิมพ์ `dada setup` เมื่อต้องการเลือก model หรือ budget
 
-**ทุกงาน:** พิมพ์สิ่งที่ต้องการ หรือ `/dada <งาน>` dada เลือก playbook เอง และแสดง 1 บรรทัดก่อนเริ่ม เช่น
+**ทุกงาน:** พิมพ์สิ่งที่ต้องการ หรือ `/dada-go <งาน>` dada เลือก playbook เอง และแสดง 1 บรรทัดก่อนเริ่ม เช่น
 `dada: feature · M · budget ~80k · main: medium · review: large`
 
 ## Skills
 
 | Skill | ทำอะไร |
 | --- | --- |
-| `dada` | router: รับคำสั่งภาษาปกติ เลือก playbook เอง |
+| `dada-go` | router: รับคำสั่งภาษาปกติ เลือก playbook เอง |
 | `dada-plan` | แผน 1 หน้าสำหรับงานใหญ่หรือเสี่ยง |
 | `dada-feature` | สร้าง feature ใหม่ |
 | `dada-refactor` | ปรับโครงสร้างโดย behavior เหมือนเดิม |
@@ -74,7 +74,7 @@ bash install.sh claude hook    # เพิ่ม hook (ถามก่อนแ�
 | `dada-review` | review พร้อมหลักฐาน และ `debt` mode |
 | `dada-handoff` | สรุปเพื่อเริ่ม session ใหม่ |
 | `dada-setup` | ตั้งค่าครั้งแรก (อัตโนมัติ) |
-| `i-have-adhd` | โหมดโฟกัส: ตอบสั้น ทีละขั้น |
+| `dada-focus` | โหมดโฟกัส: ตอบสั้น ทีละขั้น |
 
 ## Model และ budget ตามประเภทงาน
 
@@ -85,6 +85,10 @@ bash install.sh claude hook    # เพิ่ม hook (ถามก่อนแ�
 | feature L, plan, debug, perf, review | large | opus | 40-250k |
 
 รายละเอียดเพิ่มเติม ข้อจำกัด และเครดิต ดู [README ภาษาอังกฤษ](README.md)
+
+## อัปเกรดจาก 1.1
+
+เปลี่ยนชื่อ 2 skill ให้ขึ้นต้นด้วย dada ทั้งหมดและไม่ซ้ำกับของคนอื่น: `dada` เป็น `dada-go` และ `i-have-adhd` เป็น `dada-focus` (config `adhd_mode:` เป็น `focus_mode:` ค่าเดิมยังใช้ได้) ผู้ใช้ plugin รัน `/plugin update dada@dada` ส่วนผู้ที่ติดตั้งด้วย script ให้รัน `bash install.sh` อีกครั้ง
 
 ## License
 

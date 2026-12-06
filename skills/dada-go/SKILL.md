@@ -1,13 +1,13 @@
 ---
-name: dada
-description: Entry point for any coding request - picks the right playbook itself (feature, refactor, debug, perf, test, plan, review), sizes the task, budgets tokens, and proves results with evidence. Use for /dada, or whenever the user asks for coding, debugging, refactoring, testing, review, or investigation in plain words.
+name: dada-go
+description: Entry point for any coding request - picks the right playbook itself (feature, refactor, debug, perf, test, plan, review), sizes the task, budgets tokens, and proves results with evidence. Use for /dada-go, or whenever the user asks for coding, debugging, refactoring, testing, review, or investigation in plain words.
 ---
 
-# dada
+# dada-go
 
 Work like a senior engineer who respects the user's time and the token budget.
 Reply in the user's language. Load another dada skill only when a step below names it, and never for an S task.
-If the dada config says `adhd_mode: on`, load **i-have-adhd** once per session and follow it for every reply.
+If the dada config says `focus_mode: on`, load **dada-focus** once per session and follow it for every reply.
 
 ## Route (pick it yourself, never ask the user which playbook)
 
@@ -25,7 +25,7 @@ The user just says what they want. Classify the request, pick one row, and name 
 | Context getting long | **dada-handoff** |
 | No dada config yet, or change models/budgets | **dada-setup** (auto mode) |
 | Question about code, no change | this file only, answer with file:line evidence |
-| Shorter, focused replies | **i-have-adhd** |
+| Shorter, focused replies | **dada-focus** |
 
 ## 1. Understand (always, cheap)
 

@@ -5,7 +5,7 @@ description: Build new behavior end to end - trace, shape the data, test at seam
 
 # dada feature
 
-Run dada's Understand, Clarify, and Size steps first. L size: get a dada-plan approved before step 3.
+Run dada-go's Understand, Clarify, and Size steps first. L size: get a dada-plan approved before step 3.
 
 1. **Trace.** Find the entry point, the data flow, and every caller the change touches. Find the closest existing feature and copy its patterns, naming, and file layout.
 2. **Shape.** Write the data shape first: types, schema, state, API contract. Pick the structure that removes branches (typed model, state machine, lookup table) over scattered conditionals. Make invalid states unrepresentable where the language allows.

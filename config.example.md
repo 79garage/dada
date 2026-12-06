@@ -30,5 +30,5 @@ L: 40 files, 3 subagents, 5 fix attempts
 
 ## Preferences
 questions_per_round: 3
-adhd_mode: off          # on = short, result-first replies (toggle with /i-have-adhd)
+focus_mode: off          # on = short, result-first replies (toggle with /dada-focus)
 reply_language: same as user
