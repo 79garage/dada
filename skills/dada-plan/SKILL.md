@@ -1,6 +1,7 @@
 ---
 name: dada-plan
-description: Plan large or risky work before coding. Produces a one-page plan with two design options, risks, phases, and a verification method, then waits for one approval. Use for /dada-plan or when dada sizes a task as L.
+description: Plan large or risky work: one-page plan, two options, risks, phases, one approval.
+disable-model-invocation: true
 ---
 
 # dada plan

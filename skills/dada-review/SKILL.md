@@ -1,6 +1,7 @@
 ---
 name: dada-review
-description: Evidence-based review of a diff or design - correct, safe, holds under load, tested, fast, lean. Every finding needs a concrete failing case. Use for /dada-review, "review this", "review my PR", "is this over-engineered", or "/dada-review debt" to list shortcut markers.
+description: Evidence-based review of a diff; every finding has a failing case. Add 'debt' to list shortcuts.
+disable-model-invocation: true
 ---
 
 # dada review

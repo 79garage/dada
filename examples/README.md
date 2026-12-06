@@ -7,12 +7,9 @@ What a session looks like. Output is shortened.
 ```
 > add a /health endpoint that returns the app version
 
-dada is set up with defaults (balanced, focus mode off). Say "dada setup" to change models or budgets.
-dada: feature · S · budget ~20k · main: medium (now sonnet) · subagents: none
-
 Added GET /health returning {"status":"ok","version":"2.4.1"} (src/routes/health.ts).
-Evidence: curl localhost:3000/health → {"status":"ok","version":"2.4.1"}; npm test → 212 passed
-Not checked: behind the production load balancer.
+Evidence: curl localhost:3000/health → {"status":"ok","version":"2.4.1"}
+(S task: no start line, no questions, one targeted check.)
 ```
 
 ## A larger feature (questions, then plan)
@@ -37,7 +34,6 @@ Q3 - Who can create links: any member, or admins only?
 ```
 > checkout sometimes charges twice
 
-dada: debug · M · budget ~150k · main: large (now sonnet, suggest switching to opus)
 Loop: scripts/double-charge.sh runs 200 parallel checkouts → 7 double charges (red).
 Hypotheses: 1) retry without idempotency key 2) webhook processed twice 3) ...
 Fixed: idempotency key on the charge request. Loop: 0 of 200 (green). Regression test added.

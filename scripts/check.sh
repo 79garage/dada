@@ -11,9 +11,16 @@ for f in skills/*/SKILL.md; do
   [ "$name" = "$dir" ] || { echo "FAIL $f: name '$name' != folder '$dir'"; fail=1; }
   [ -n "$desc" ] || { echo "FAIL $f: empty description"; fail=1; }
   case "$desc" in *"<"*|*">"*) echo "FAIL $f: angle brackets in description"; fail=1 ;; esac
-  size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada-go ] && limit=7500
+  size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada-go ] && limit=3000
   [ "$size" -le "$limit" ] || { echo "FAIL $f: $size bytes > $limit"; fail=1; }
 done
+# Token budget guards: only the router is listed every session, the hook is silent by default.
+listed=$(grep -L '^disable-model-invocation: true' skills/*/SKILL.md | tr '\n' ' ')
+[ "$listed" = "skills/dada-go/SKILL.md " ] || { echo "FAIL only dada-go may be model-invoked, got: $listed"; fail=1; }
+dlen=$(sed -n 's/^description: //p' skills/dada-go/SKILL.md | wc -c)
+[ "$dlen" -le 200 ] || { echo "FAIL dada-go description $dlen chars > 200"; fail=1; }
+out=$(HOME=/nonexistent CLAUDE_PROJECT_DIR=/nonexistent sh hooks/session-start.sh)
+[ -z "$out" ] || { echo "FAIL hook prints output without focus mode"; fail=1; }
 for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json hooks/hooks.json; do
   python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$j" || { echo "FAIL $j: invalid JSON"; fail=1; }
 done

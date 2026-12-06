@@ -1,6 +1,7 @@
 ---
 name: dada-handoff
-description: Compact the current session into a short handoff note so a fresh session continues the work with a small context. Use for /dada-handoff, when context is long, or between phases of large work.
+description: Compact the session into a short handoff note for a fresh session.
+disable-model-invocation: true
 ---
 
 # dada handoff

@@ -54,7 +54,7 @@ dada keeps the rigor and drops the waste:
 
 ## Install
 
-**Claude Code** (plugin, includes the startup hook):
+**Claude Code** (plugin):
 
 ```bash
 /plugin marketplace add 79garage/dada
@@ -67,22 +67,22 @@ dada keeps the rigor and drops the waste:
 git clone https://github.com/79garage/dada && cd dada
 bash install.sh                # ~/.claude/skills and ~/.agents/skills
 bash install.sh cursor         # ~/.cursor/skills
-bash install.sh claude hook    # also add the startup hook (asks first, keeps a backup)
+bash install.sh claude hook    # optional: startup hook, only speaks when focus mode is on
 ```
 
 Restart the agent after installing.
 
 ## Use
 
-**First time.** Nothing to configure. The startup hook notices dada has no config; on your first request dada saves sensible defaults, tells you in one line, and does the task. Say `dada setup` any time to choose models or budgets (one round, at most 3 questions, "yes" accepts all).
+**First time.** Nothing to configure. dada runs on built-in defaults. Run `/dada-setup` only if you want to choose models or budgets (one round, at most 3 questions, "yes" accepts all).
 
-**Every task.** Type what you want, or `/dada-go <task>` (`/dada:dada-go` as a plugin). dada classifies the request, picks the playbook, and prints one start line with the task type, size, budget, and models. See [examples](examples/).
+**Every task.** Type what you want, or `/dada-go <task>` (`/dada:dada-go` as a plugin). Small fixes run like plain Claude, with no extra files or questions. Multi-file work gets sized, and dada reads the one playbook it needs. L tasks print one start line with budget and models. See [examples](examples/).
 
 ## Skills
 
 | Skill | Does | Loaded when |
 | --- | --- | --- |
-| `dada-go` | Router: understand, clarify, size, budget, build, verify, report | every coding request |
+| `dada-go` | Router: S fast path, size, clarify, build, verify, report | multi-file coding work, `/dada-go` |
 | `dada-plan` | One-page plan: two options, risks, phases, test seams; approved once | L or risky tasks |
 | `dada-feature` | New behavior: trace, data shape, test seams, vertical slices | feature requests |
 | `dada-refactor` | Pin behavior, subtract first, small green steps, prove equivalence | cleanup, renames, reshaping |
@@ -91,7 +91,7 @@ Restart the agent after installing.
 | `dada-test` | Behavior at public seams, red first, no tautologies, flaky-test causes | writing or fixing tests |
 | `dada-review` | Bug, risk, load, tests, speed, lean; numbered findings with proof; `debt` mode | "review this", after L work |
 | `dada-handoff` | Compact the session into a short note for a fresh session | long context, phase change |
-| `dada-setup` | Detect models, save config, optional 3 questions | first run, "dada setup" |
+| `dada-setup` | Detect models, save config, optional 3 questions | `/dada-setup` only |
 | `dada-focus` | Focus mode: result first, ~80 words, one step at a time | `/dada-focus` on/off |
 
 ## Sizes, budgets, and models
@@ -113,6 +113,22 @@ Reviews run on a different model from the author when one is available. Other ag
 ## Config
 
 Optional. `dada setup` writes `~/.dada/config.md` (all projects) or `<project>/.dada/config.md` (wins for that project). Format: [`config.example.md`](config.example.md). Override in chat any time: "budget 30k", "use large", "/dada-focus off".
+
+## Token cost
+
+dada 1.3 was rebuilt after a side-by-side test showed 1.2 used more tokens than plain Claude. Measured with `python3 scripts/bench.py 5e2ff49 .` (estimated tokens, bytes / 4, of what dada adds to the context; plain Claude adds 0):
+
+| Added context | 1.2.1 | 1.3.0 |
+| --- | --- | --- |
+| Every session (skill list + hook) | 715 | 41 |
+| S task | 2,870 (router loads on every request) | 41 (router not triggered) to 752 (loaded) |
+| M task | 3,308 | 1,166 |
+| L task | 4,600 | 3,097 |
+| First run (setup) | +958 | 0 |
+
+What changed: only `dada-go` is listed to the model (the other 10 skills are slash commands or read by path), the hook is silent unless focus mode is on, S tasks skip everything, and verification scales with size (S runs one targeted check, the full suite runs once, only for L). Loaded text stays in context and is re-sent every turn, so these numbers repeat per turn (mostly as cheap cache reads).
+
+What this cannot measure, honestly: the model's own output. An S task with dada still costs about 41 tokens more than without it. Clarify questions and a plan cost tokens on M and L tasks; they pay off only when they prevent rework. dada saves on M and L by reading one playbook, not rereading files, quoting one output line instead of whole logs, and avoiding subagents; whether a given task ends up cheaper than plain Claude depends on the task. Run your own A/B with the same prompts and compare `/cost`.
 
 ## Principles
 
@@ -141,7 +157,7 @@ Plugin users: `/plugin update dada@dada`. Copy installs: rerun `bash install.sh`
 - Skills are instructions, not enforcement. A model can still skip a step; the start line and evidence lines make that visible.
 - dada chooses models for subagents only. It cannot switch the main session's model; it suggests a switch when the gap is large.
 - Token budgets are estimates tracked by files read and steps, not exact counts.
-- The startup hook needs `sh` (macOS, Linux, Git Bash or WSL on Windows). Without it, dada still works; setup happens on first `/dada-go`.
+- The startup hook needs `sh` (macOS, Linux, Git Bash or WSL on Windows). Without it, dada still works; focus mode just isn't announced at session start.
 
 ## Credits
 

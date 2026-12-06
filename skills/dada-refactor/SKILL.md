@@ -1,6 +1,7 @@
 ---
 name: dada-refactor
-description: Restructure code without changing behavior - pin the behavior, subtract first, move in small green steps, prove equivalence. Use for /dada-refactor, cleanup, renames, extracting modules, or reshaping an API.
+description: Restructure code without changing behavior: pin, subtract, small green steps.
+disable-model-invocation: true
 ---
 
 # dada refactor
@@ -12,7 +13,7 @@ The structure changes; the behavior does not. A bug or missing feature found on 
 3. **Subtract.** Delete dead code, one-caller wrappers, duplicate validation, and unused exports first, in their own step.
 4. **Move in small steps.** Each step keeps the pin green; run it after every step. For an API change, migrate every caller and delete the old API in the same change. No compatibility shims or parallel old and new paths.
 5. **Check renames.** Search for the old name in strings, config, docs, and dynamic lookups, not only imports.
-6. **Prove equivalence.** Pin tests green, full suite, type-check, build. For larger reshapes, diff old vs new outputs on the same inputs.
+6. **Prove equivalence.** Pin tests green and type-check; L also full suite and build, once. For larger reshapes, diff old vs new outputs on the same inputs.
 7. **Keep only if simpler.** If the result is not easier to read (fewer layers, less hidden state, shorter call chains), revert it.
 
 Report: what structure changed, the pin used, the equivalence evidence, what got simpler, anything split out.

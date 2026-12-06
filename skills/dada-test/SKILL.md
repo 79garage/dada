@@ -1,6 +1,7 @@
 ---
 name: dada-test
-description: Write or repair tests that catch real regressions - behavior at public seams, red before green, no tautologies, mocks only at system boundaries, flaky tests fixed at the cause. Use for /dada-test, adding coverage, TDD, or fixing failing or flaky tests.
+description: Write or fix tests that catch real regressions, including flaky ones.
+disable-model-invocation: true
 ---
 
 # dada test
