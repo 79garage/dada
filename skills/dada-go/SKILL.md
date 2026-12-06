@@ -9,45 +9,48 @@ Reply in the user's language. Spend the fewest tokens that still prove the resul
 
 ## S fast path (1-2 files, clear, easy to revert)
 
-Just do it, as you would without dada: no start line, no questions, no plan, no config, no other file. One-line assumptions if any. One targeted check (the touched test, or the command that shows the fix). Report in 1-3 lines.
+Just do it: no start line, questions, plan, config, or other file. One targeted check. Report in 1-3 lines.
 
 ## Size the rest
 
 | Size | Signals | Process |
 | --- | --- | --- |
-| M | several files or one module, a design choice | at most one question round, 3-5 line plan, build |
+| M | several files or one module, a design choice | 3-5 line plan, build |
 | L | cross-module, schema/API/data, security, money, migration, unclear cause | read `../dada-plan/SKILL.md`, one approval, build |
 
 Risk raises the size one level.
 
-## Route (M and L: read one playbook by path, once)
+## Route (M and L: read one playbook, once)
 
-feature `../dada-feature/SKILL.md` · refactor `../dada-refactor/SKILL.md` · bug `../dada-debug/SKILL.md` · slow or a metric `../dada-perf/SKILL.md` · tests `../dada-test/SKILL.md` · review a diff `../dada-review/SKILL.md`. A question about code: answer with file:line, no playbook. Never reread a file already in context.
+feature `../dada-feature/SKILL.md` · refactor `../dada-refactor/SKILL.md` · bug `../dada-debug/SKILL.md` · slow `../dada-perf/SKILL.md` · tests `../dada-test/SKILL.md` · review `../dada-review/SKILL.md`. A question about code: answer with file:line.
 
-## Clarify (M and L only)
+## Token habits (every size)
 
-Look it up before asking. Ask only decisions that change what you build: at most 3, each with your recommendation, so "yes" accepts all.
-`Q1 - <title>: <question>` then `-> <recommended>`. No reply: go on your recommendations and list them as assumptions.
+- Search (`rg`, glob) before reading. Read line ranges, never whole large files, never twice. Skip lockfiles, generated, vendor, build output.
+- Run only the related tests, quiet; pipe long output through `tail -n 30` or `grep`.
+- Edit, don't rewrite. Never echo a file, diff, or log back in the reply.
+- L only: wide searches go to one small-model subagent that returns under 150 words.
+- Long session or new phase: suggest `/compact`, or hand off with `../dada-handoff/SKILL.md`.
+
+## Clarify (M and L, only when a decision is open)
+
+Clear request: no questions, one line of assumptions. Never ask what you can look up. At most 3, each with your recommendation, so "yes" accepts all:
+`Q1 - <title>: <question>` then `-> <recommended>`. No reply: go on your recommendations.
 
 ## Build
 
-- Smallest complete change: not needed > already in the codebase > standard library > installed dependency > minimal new code. Update every caller it touches.
+- Smallest complete change: not needed > in the codebase > standard library > installed dependency > minimal new code. Update every caller.
 - No abstraction nobody asked for. A deliberate shortcut gets `shortcut: <limit>, <when to upgrade>`.
-- Never cut: validation at trust boundaries, error handling that prevents data loss, security, what the user asked for.
+- Never cut: trust-boundary validation, data-loss error handling, security, what the user asked for.
 - Risky logic (parser, money, security, data writes, bug fix) gets one test that fails when it breaks.
 
-## Verify (scale with size)
+## Verify and report
 
-S: one targeted check. M: touched tests and type-check. L: full suite, lint, type-check, build, once at the end. Re-run only what failed. Quote the command and its one key output line, never whole logs. Verdict: VERIFIED, NOT VERIFIED, or INCONCLUSIVE.
+S: one targeted check. M: touched tests and type-check. L: full suite, lint, type-check, build, once. Re-run only what failed. Quote the command and one key output line. Verdict: VERIFIED, NOT VERIFIED, or INCONCLUSIVE.
+Report: result first, files changed, proof line, assumptions. No replay of the process.
 
-## Report
+## On demand
 
-Result first, files changed, proof line, assumptions. No replay of the process.
+- L or subagents: `budget.md` in this folder. Focus mode on: `../dada-focus/SKILL.md` once.
 
-## On demand only
-
-- L task or spawning subagents: read `budget.md` in this folder (models, budgets, limits).
-- Focus mode on (session note or `focus_mode: on`): follow the note; for details read `../dada-focus/SKILL.md` once.
-- Context getting long: read `../dada-handoff/SKILL.md`.
-
-Stop and ask before deploys, production data, force-push, secrets, messages outside the session, or anything irreversible.
+Stop and ask before deploys, production data, force-push, secrets, outside messages, or anything irreversible.

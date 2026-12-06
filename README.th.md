@@ -48,7 +48,7 @@
 git clone https://github.com/79garage/dada && cd dada
 bash install.sh                # ~/.claude/skills และ ~/.agents/skills
 bash install.sh cursor         # ~/.cursor/skills
-bash install.sh claude hook    # ไม่บังคับ: hook จะพูดเฉพาะตอนเปิด focus mode
+bash install.sh claude hook    # ไม่บังคับ: hook 1 บรรทัด นิสัยประหยัด token
 ```
 
 แล้ว restart agent
@@ -78,16 +78,18 @@ bash install.sh claude hook    # ไม่บังคับ: hook จะพู�
 
 ## ค่า token
 
-1.3 ปรับใหม่หลังผลทดสอบพบว่า 1.2 กิน token มากกว่าไม่ใช้ วัดด้วย `python3 scripts/bench.py 5e2ff49 .` (ประมาณ token ที่ dada เพิ่มเข้า context, ไม่ใช้ dada = 0):
+dada เพิ่ม context เล็กน้อย และพยายามประหยัดให้ได้มากกว่าที่เพิ่ม ด้วยนิสัยลดสิ่งที่ agent อ่านและพิมพ์ (`python3 scripts/bench.py 5e2ff49 .`, ไม่ใช้ dada = 0):
 
-| | 1.2.1 | 1.3.0 |
+| context ที่เพิ่ม | 1.2.1 | 1.5.0 |
 | --- | --- | --- |
-| ทุก session | 715 | 41 |
-| งาน S | 2,870 | 41 (ไม่โหลด router) ถึง 752 |
-| งาน M | 3,308 | 1,166 |
-| งาน L | 4,600 | 3,097 |
+| ทุก session | 715 | 96 |
+| งาน S | 2,870 | 96 (ไม่โหลด router) ถึง 812 |
+| งาน M | 3,308 | 1,227 |
+| งาน L | 4,600 | 3,174 |
 
-ตรงไปตรงมา: งาน S ยังแพงกว่าไม่ใช้ประมาณ 41 token เสมอ คำถาม clarify และแผนในงาน M/L ก็มีค่า token คุ้มเมื่อช่วยกันงานแก้ซ้ำ ลองเทียบเองด้วย prompt เดียวกันแล้วดู `/cost`
+นิสัยประหยัด token (อยู่ใน hook 1 บรรทัดและ dada-go): ค้นก่อนอ่าน, อ่านเฉพาะช่วงบรรทัดและไม่อ่านซ้ำ, ข้าม lockfile/generated, รันเฉพาะ test ที่เกี่ยวแบบเงียบและตัด output ยาว, แก้แทนเขียนใหม่, ไม่ทวนไฟล์หรือ diff, ไม่ถามเมื่อโจทย์ชัด
+
+ตรงไปตรงมา: จากการจำลอง (ไม่ใช่วัดจริง) dada จะเท่ากับไม่ใช้ skill เมื่ออ่านโค้ดและ log ไม่เกินราว 100% (S), 90% (M), 73% (L) ของที่ Claude ปกติอ่าน ถ้าลดได้ 30% จะถูกกว่าราว 8% ในงาน S/M และ 2% ในงาน L ถ้า model ไม่ทำตามนิสัยเหล่านี้ dada จะแพงกว่าเล็กน้อย hook มีผลเฉพาะติดตั้งแบบ plugin หรือ `install.sh claude hook` ลองเทียบเองด้วย prompt เดียวกันแล้วดู `/cost`
 
 ## Model และ budget ตามประเภทงาน
 

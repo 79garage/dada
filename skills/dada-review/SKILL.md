@@ -10,7 +10,7 @@ Lists findings; changes no code unless the user asks.
 
 ## Scope
 
-What the user names (uncommitted changes, a branch, a PR, files). Otherwise uncommitted changes, else the last commit. State the intent in one sentence from the request, commits, or PR description. Read the diff, then the callers of every changed function, the functions it calls, and the tests. Find the expected load (README, deploy config) and say which load you assumed.
+What the user names (uncommitted changes, a branch, a PR, files). Otherwise uncommitted changes, else the last commit. State the intent in one sentence from the request, commits, or PR description. Use the diff and files already in context; read only what is missing: the diff, then the callers of every changed function, the functions it calls, and the tests. Find the expected load (README, deploy config) and say which load you assumed.
 
 ## Depth
 

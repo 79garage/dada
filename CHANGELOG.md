@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.0
+
+Aim: cost less than plain Claude, not just less than 1.2.
+
+- Token habits in `dada-go` and in a one-line startup hook (55 tokens, every task including S): search before reading, line ranges, never reread, skip lockfiles and generated code, related tests only and quiet, tail long output, edit instead of rewrite, never echo files, diffs, or logs.
+- M tasks ask no questions when the request is clear. L wide searches go to one small-model subagent returning under 150 words. Suggest `/compact` or a handoff between phases.
+- `dada-review` reuses the diff and files already in context.
+- `check.sh`: hook output capped at 260 bytes. 1.4 was skipped.
+
 ## 1.3.0
 
 Token diet, after an A/B test showed 1.2 used more tokens than plain Claude. `scripts/bench.py` measures it (estimated tokens added to context, v1.2.1 to 1.3.0): every session 715 to 41, S task 2,870 to 41-752, M 3,308 to 1,166, L 4,600 to 3,097.
