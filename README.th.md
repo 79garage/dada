@@ -83,6 +83,27 @@ python "$HOME/.agents/skills/dada-go/scripts/run.py" --file report.py --file tot
 
 ถ้าจะเปลี่ยนเฉพาะงาน บอกในแชตได้เลย เช่น “ตอบสั้นสำหรับงานนี้” หรือ “งานนี้ใช้ไม่เกิน 30k tokens” ถ้าจะบันทึกให้ใช้ครั้งต่อไป พิมพ์ `dada setup` โดย Dada จะเลือก `.dada/config.md` ของโปรเจกต์ก่อน แล้วจึงดู `~/.dada/config.md` ของผู้ใช้ พร้อมบอกว่าแก้ไฟล์ไหนและเก็บค่าอื่นที่มีอยู่ ถ้าอยากได้คำตอบสั้นต่อเนื่อง ใช้ `/dada-focus` แล้วกลับมาแบบเดิมด้วย `/dada-focus off`
 
+## ดูว่าแต่ละ agent ใช้ model อะไร
+
+Dada ใช้ระดับ small, medium, large, max ไม่ผูกกับชื่อของเจ้าใดเจ้าหนึ่ง แต่ละโปรแกรมมี preset ตรวจกับเอกสารทางการเมื่อ 2026-12-06:
+
+| โปรแกรม | small | medium | large | max |
+| --- | --- | --- | --- | --- |
+| Claude Code | haiku | sonnet | opus | fable |
+| Codex | gpt-6-luna | gpt-6.2-sol | gpt-6.2-astra | model ของ session |
+| ChatGPT, Cursor, OpenBot, อื่นๆ | model ของ session | model ของ session | model ของ session | model ของ session |
+
+ChatGPT และ Cursor เลือก model ในตัวเลือกของโปรแกรมเอง Dada สลับให้ไม่ได้ ชื่อ model เปลี่ยนบ่อย ตารางอยู่ใน [`skills/dada-go/models.md`](skills/dada-go/models.md) และถ้าใน config มีชื่อของอีกเจ้า Dada จะข้ามไป ไม่ส่งไปผิดโปรแกรม ถ้าชื่อใช้ไม่ได้หรืออยากใช้ตัวอื่น ตั้งด้วย prefix ใน `.dada/config.md` (ชนะ preset):
+
+```
+openbot.small: fast     # ชื่อ preset ของ OpenBot ใน ~/.openbot/config.json
+openbot.large: smart
+codex.large: gpt-6.2-astra
+claude.max: claude-fable-5-2
+```
+
+ดูว่าแต่ละระดับใช้ model อะไร: พิมพ์ "which model" หรือรัน `python3 skills/dada-setup/scripts/which_models.py --host codex` ในโฟลเดอร์ Dada (`claude`, `codex`, `chatgpt`, `openbot`, `cursor`, `other` ถ้าไม่ใส่ `--host` จะเดาจาก environment) อ่านเฉพาะไฟล์ config และแสดงแค่ชื่อ model ไม่แสดง key ส่วน model ที่ใช้อยู่จริงดูจากโปรแกรม: Claude Code `/model`, Codex `/model`, OpenBot `openbot status` หรือ model timeline ใน WebUI, Cursor ที่ตัวเลือก model บรรทัดเริ่มงาน L จะบอกชื่อ model จริงต่อบทบาท เช่น `main: large = opus` หรือ `main: large = session model` ถ้ายังไม่ได้ตั้ง
+
 ## อัปเกรดจาก 1.1
 
 `dada` เปลี่ยนชื่อเป็น `dada-go` และ `i-have-adhd` เป็น `dada-focus` ค่าเดิม `adhd_mode` ยังใช้ได้ ผู้ใช้ plugin รัน `/plugin update dada@dada` ผู้ที่ติดตั้งจากไฟล์ให้อัปเดตสำเนา repo แล้วรันคำสั่งติดตั้งของโปรแกรมเดิม
