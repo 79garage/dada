@@ -2,7 +2,7 @@
 
 ## 1.3.0
 
-Token diet, after an A/B test showed 1.2 used more tokens than plain Claude. `scripts/bench.py` measures it (estimated tokens added to context, v1.2.1 to 1.3.0): every session 715 to 41, S task 2,870 to 41-740, M 3,308 to 1,155, L 4,600 to 3,086.
+Token diet, after an A/B test showed 1.2 used more tokens than plain Claude. `scripts/bench.py` measures it (estimated tokens added to context, v1.2.1 to 1.3.0): every session 715 to 41, S task 2,870 to 41-752, M 3,308 to 1,166, L 4,600 to 3,097.
 
 - Only `dada-go` is listed to the model; the other skills set `disable-model-invocation: true` and are read by path or called as slash commands. Descriptions shortened.
 - `dada-go` cut from 7.1 KB to 2.8 KB, with an S fast path (no start line, questions, config, or other files). Budget and model rules moved to `dada-go/budget.md`, read only for L or subagents.

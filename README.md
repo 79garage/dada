@@ -121,9 +121,9 @@ dada 1.3 was rebuilt after a side-by-side test showed 1.2 used more tokens than 
 | Added context | 1.2.1 | 1.3.0 |
 | --- | --- | --- |
 | Every session (skill list + hook) | 715 | 41 |
-| S task | 2,870 (router loads on every request) | 41 (router not triggered) to 740 (loaded) |
-| M task | 3,308 | 1,155 |
-| L task | 4,600 | 3,086 |
+| S task | 2,870 (router loads on every request) | 41 (router not triggered) to 752 (loaded) |
+| M task | 3,308 | 1,166 |
+| L task | 4,600 | 3,097 |
 | First run (setup) | +958 | 0 |
 
 What changed: only `dada-go` is listed to the model (the other 10 skills are slash commands or read by path), the hook is silent unless focus mode is on, S tasks skip everything, and verification scales with size (S runs one targeted check, the full suite runs once, only for L). Loaded text stays in context and is re-sent every turn, so these numbers repeat per turn (mostly as cheap cache reads).
