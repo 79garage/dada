@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Validate skills, manifests, and hook script. No dependencies beyond bash, sed, python3 (for JSON).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+fail=0
+for f in skills/*/SKILL.md; do
+  dir="$(basename "$(dirname "$f")")"
+  [ "$(sed -n 1p "$f")" = "---" ] || { echo "FAIL $f: missing frontmatter"; fail=1; continue; }
+  name="$(sed -n 's/^name: //p' "$f" | head -n 1)"
+  desc="$(sed -n 's/^description: //p' "$f" | head -n 1)"
+  [ "$name" = "$dir" ] || { echo "FAIL $f: name '$name' != folder '$dir'"; fail=1; }
+  [ -n "$desc" ] || { echo "FAIL $f: empty description"; fail=1; }
+  case "$desc" in *"<"*|*">"*) echo "FAIL $f: angle brackets in description"; fail=1 ;; esac
+  size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada ] && limit=7500
+  [ "$size" -le "$limit" ] || { echo "FAIL $f: $size bytes > $limit"; fail=1; }
+done
+for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json hooks/hooks.json; do
+  python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$j" || { echo "FAIL $j: invalid JSON"; fail=1; }
+done
+sh -n hooks/session-start.sh || { echo "FAIL hook syntax"; fail=1; }
+bash -n install.sh || { echo "FAIL install.sh syntax"; fail=1; }
+if grep -rnE '(/Users/|/home/[a-z]|C:\\\\Users)' skills hooks install.sh README.md >/dev/null; then echo "FAIL personal path found"; fail=1; fi
+[ $fail -eq 0 ] && echo "all checks passed ($(ls -d skills/*/ | wc -l | tr -d ' ') skills)"
+exit $fail

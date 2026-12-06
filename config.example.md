@@ -1,0 +1,34 @@
+# dada config
+# Written by /dada-setup. Edit freely; delete a line to use the built-in default.
+# Location: ~/.dada/config.md (all projects) or <project>/.dada/config.md (wins for that project).
+# profile: balanced
+
+## Model tiers (names your agent accepts)
+small: haiku
+medium: sonnet
+large: opus
+
+## Task routing
+# task         | tier   | budget | why
+quick-fix      | small  | 20k    | 1-2 files, clear change; a cheap model is enough
+question       | small  | 20k    | read and explain, no code change
+test           | medium | 60k    | needs to understand behavior, not design
+feature-M      | medium | 80k    | normal coding in one module
+refactor       | medium | 80k    | careful but mechanical once the target is named
+feature-L      | large  | 250k   | cross-module design and edge cases
+plan           | large  | 40k    | design choices are where mistakes cost most
+debug          | large  | 150k   | hard reasoning over evidence
+perf           | large  | 150k   | measuring and explaining numbers
+review         | large  | 60k    | use a different model from the author when possible
+handoff        | small  | 10k    | summarise only
+search/summary | small  | -      | subagent work: grep, read, condense
+
+## Limits per size
+S: 5 files read in full, 0 subagents, 2 fix attempts
+M: 15 files, 0 subagents, 3 fix attempts
+L: 40 files, 3 subagents, 5 fix attempts
+
+## Preferences
+questions_per_round: 3
+adhd_mode: off          # on = short, result-first replies (toggle with /i-have-adhd)
+reply_language: same as user
