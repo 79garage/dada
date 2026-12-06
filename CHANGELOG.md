@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.6.0
+
+Cheaper without trading quality.
+
+- Quality first: `dada-go` opens with "never trade a required check, a needed question, a regression test or a safety step for tokens"; `check.sh` fails if the quality rules leave the router.
+- Fixed report shape: **Done**, **Evidence** (what actually ran; traced vs executed), **Open**. No narration.
+- Fewer calls: batch independent reads, searches and edits; rerun a passing check only after code changes. L work keeps a numbered step list; one small verified step per commit.
+- `dada-review` for L is read only after checks pass.
+- Model roles: new `dada-go/models.md`, read only when choosing a model. Small for search and summaries, medium for everyday coding, large for design, hard debugging, security and money logic, an optional max tier, and a different model for review. The L start line names each model and why. `config.example.md` gains an optional `max` tier.
+- New `dada-council` (opt-in hard-logic mode): deep solo on the strongest model, then two independent views from different models scored against an up-front rubric, then one adversary that must break the answer with a run. Triggers: the user asks ("think hard", "ใช้หลายหัว"), one-way doors (money, security, migrations, concurrency, public APIs), two failed fix rounds, or two viable designs. At most 3 helpers, ~60k cap, start line says why. "no council" turns it off.
+- README: how to cut the host's fixed cost (`/context`, `/mcp`, `/compact`, `/model`).
+
 ## 1.5.0
 
 - Type a task in Codex chat after installing and approving its native hook. Dada selects local excerpts with line numbers. Say “do not read files” to skip selection for one turn.
