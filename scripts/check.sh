@@ -30,6 +30,10 @@ done
 for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json hooks/hooks.json; do
   "$python_cmd" -I -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$j" || { echo "FAIL $j: invalid JSON"; fail=1; }
 done
+ver=$(sed -n 's/.*"version": *"\([0-9.]*\)".*/\1/p' .claude-plugin/plugin.json)
+grep -q "\"version\": \"$ver\"" .cursor-plugin/plugin.json || { echo "FAIL cursor plugin version != $ver"; fail=1; }
+for f in README.md README.th.md; do grep -q "badge/version-$ver-" "$f" || { echo "FAIL $f version badge != $ver"; fail=1; }; done
+grep -Eq "^## $ver[[:space:]]*$" CHANGELOG.md || { echo "FAIL CHANGELOG has no ## $ver"; fail=1; }
 [ -f NOTICE ] && grep -q "Lauren Tan" NOTICE && grep -q "Matt Pocock" NOTICE && grep -q "DietrichGebert" NOTICE || { echo "FAIL NOTICE missing or incomplete"; fail=1; }
 sh -n hooks/session-start.sh || { echo "FAIL hook syntax"; fail=1; }
 bash -n install.sh || { echo "FAIL install.sh syntax"; fail=1; }
