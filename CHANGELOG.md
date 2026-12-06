@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2
+
+- Work silently: no text between tool calls. Dada speaks only for the final reply, a question the user must answer, approval before a risky step, or a blocking error. This cuts output tokens (the most expensive kind) without dropping any check. Subagents are never used just to hide chatter: a subagent's messages cost tokens too, plus its own system prompt.
+
 ## 1.6.1
 
 - Safe changes rule in `dada-go`, for every task size: trace impact (callers, dependencies, data flow) before editing, change only what the task needs, ask before changing a schema, public API or stored data, and run related tests plus a regression check before calling it done. `check.sh` fails if any of these leave the router (router size limit 3,000 to 3,300 bytes to fit them).
