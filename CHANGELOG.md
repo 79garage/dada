@@ -1,8 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Docs: real Claude Code measurement (Sonnet, S and M tasks, 2 runs each, all passed): Dada 1.6.2 cost +3% (S) and +9% (M) vs no skills. The token savings described for 1.5.0 to 1.6.2 came from a simulation and were not confirmed by real runs. See `examples/README.md#claude-code-measurement`.
+
 ## 1.6.2
 
-- Work silently: no text between tool calls. Dada speaks only for the final reply, a question the user must answer, approval before a risky step, or a blocking error. This cuts output tokens (the most expensive kind) without dropping any check. Subagents are never used just to hide chatter: a subagent's messages cost tokens too, plus its own system prompt.
+- Work silently: no text between tool calls. Dada speaks only for the final reply, a question the user must answer, approval before a risky step, or a blocking error. Intended to cut output tokens (the most expensive kind) without dropping any check; not confirmed by measurement. Subagents are never used just to hide chatter: a subagent's messages cost tokens too, plus its own system prompt.
 
 ## 1.6.1
 
@@ -11,7 +15,7 @@
 
 ## 1.6.0
 
-Cheaper without trading quality.
+Aimed at lower cost without trading quality (simulated, not confirmed by real runs).
 
 - Quality first: `dada-go` opens with "never trade a required check, a needed question, a regression test or a safety step for tokens"; `check.sh` fails if the quality rules leave the router.
 - Fixed report shape: **Done**, **Evidence** (what actually ran; traced vs executed), **Open**. No narration.
@@ -27,7 +31,7 @@ Cheaper without trading quality.
 - Group open decisions up front and finish the agreed work after one reply. Scripts can still pass explicitly named files to the optional Codex launcher.
 - Preserve unrelated skills and registered hooks on installation. Support upgrades from earlier public versions, including unmarked skills, and repeat installations.
 
-Aim: cost less than plain Claude, not just less than 1.2.
+Aim: cost less than plain Claude, not just less than 1.2 (not reached in real runs; see Unreleased).
 
 - Token habits in `dada-go` and in a one-line startup hook (55 tokens, every task including S): search before reading, line ranges, never reread, skip lockfiles and generated code, related tests only and quiet, tail long output, edit instead of rewrite, never echo files, diffs, or logs.
 - M tasks ask no questions when the request is clear. L wide searches go to one small-model subagent returning under 150 words. Suggest `/compact` or a handoff between phases.

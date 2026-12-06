@@ -75,6 +75,8 @@ python "$HOME/.agents/skills/dada-go/scripts/run.py" --file report.py --file tot
 
 **ส่วนที่ Dada ลดไม่ได้** งานเล็ก token ส่วนใหญ่คือ system prompt และ tool ของโปรแกรมเอง MCP server แต่ละตัวเพิ่ม tool เข้าไปด้วย ใน Claude Code ดูสัดส่วนด้วย `/context` ปิด server ที่ไม่ใช้ด้วย `/mcp` ใช้ `/compact` ระหว่างช่วงงาน และใช้ `/model` เลือกโมเดลที่ถูกกว่าสำหรับงานทั่วไป
 
+ใน Claude Code ผลวัดจริงงานเล็กและกลางบน Sonnet: Dada แพงกว่าไม่ใช้ skill 3% และ 9% ยังไม่ทำให้ Claude Code ถูกลงในงานเล็ก [ดูผลวัด](examples/README.md#claude-code-measurement)
+
 ในการทดสอบรุ่นทดลอง 1.5.0 ด้วยแชตปกติ 4 โจทย์ โจทย์ละ 2 รอบ Dada เลือกไฟล์เองและใช้ token รวมลดลง 72.5% ผลงานผ่าน 7 จาก 8 ครั้ง ส่วน Codex ปกติผ่าน 5 ครั้ง เฉพาะ 5 คู่ที่ตอบถูกทั้งสองฝั่ง Dada ใช้ token ลดลง 70.1% [ดูโจทย์ ตัวเลข และข้อจำกัด](examples/README.md#ordinary-codex-chat)
 
 ## ตั้งค่าตามต้องการ

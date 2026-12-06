@@ -51,6 +51,21 @@ In the 1.5.0 preview trial, the user supplied a task in Thai or English. Codex r
 
 Total tokens fell 72.5% across all attempts and 70.1% on the five jointly successful pairs. Both arms missed a tie-break explanation once. In two Dada runs the assistant asked both open questions together, then returned the correct sorted CSV. Four hidden tests checked each proposed code replacement. The additional direct-edit task hit the host's write restrictions in both arms. On a separate question about Dada's own installation script, automatic selection produced the correct answer and reduced total tokens by 44.6%. Caching, task scope and the model affect results. These counts measure tokens, not money or subscription quota.
 
+## Claude Code measurement
+
+On 6 December 2026 we ran two tasks twice per setup with `claude -p` on Sonnet, each setup in its own empty config: no skills, Dada 1.6.2, and pstack. S was a one-line bug fix and M a small feature with a test. All 12 runs passed hidden tests. Medians:
+
+| Task | Setup | Cost | Total tokens | vs no skills |
+| --- | --- | ---: | ---: | ---: |
+| S | No skills | $0.041 | 91.7k | |
+| S | Dada | $0.042 | 92.4k | +3% |
+| S | pstack | $0.072 | 132.0k | +76% |
+| M | No skills | $0.084 | 163.3k | |
+| M | Dada | $0.092 | 204.0k | +9% |
+| M | pstack | $0.111 | 203.7k | +31% |
+
+Dada cost slightly more than no skills, not less. No run invoked a Dada skill, so the difference came from the startup line and the skill listing that ride along on every turn, plus turn count (M: 15.5 turns with Dada, 14 without). The two Dada M runs cost $0.077 and $0.106, so a few percent is within run-to-run noise. Earlier "cheaper than plain Claude" figures for 1.5 and 1.6 came from a cost simulation, not from runs, and this measurement does not support them. L tasks are not measured yet.
+
 ## Codex file input trial
 
 On 6 December 2026 we ran four tasks twice per configuration using Codex CLI 0.144.6, GPT-5.6-Luna and low reasoning effort. Each arm used fresh, equivalent workspaces. The tasks were to trace a sorted list, propose a Python function, review a two-module report, and ask two product questions before returning a CSV in the same conversation. We checked answers against expected results and ran four hidden tests on each proposed function.
