@@ -1,7 +1,7 @@
 #!/bin/sh
 # dada SessionStart hook: one short line of token habits (pays for itself on the first file read),
 # plus focus rules when focus mode is on.
-echo "dada: quality first; search before reading; line ranges once; skip lockfiles, generated, vendor; batch independent tool calls; related tests, quiet; edit, not rewrite; report Done, Evidence, Open; no narration."
+echo "dada: quality first; search before reading; line ranges once; skip lockfiles, generated, vendor; batch independent tool calls; related tests, quiet; edit, not rewrite; work silently, report Done, Evidence, Open."
 for f in "${CLAUDE_PROJECT_DIR:-$PWD}/.dada/config.md" "$HOME/.dada/config.md"; do
   if [ -f "$f" ]; then
     focus=$(sed -n -e 's/^focus_mode: *\([a-z]*\).*/\1/p' -e 's/^adhd_mode: *\([a-z]*\).*/\1/p' "$f" | head -n 1)
