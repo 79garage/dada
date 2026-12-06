@@ -1,0 +1,14 @@
+{
+  "name": "dada",
+  "owner": { "name": "dada contributors" },
+  "description": "dada: lean engineering skills for coding agents.",
+  "plugins": [
+    {
+      "name": "dada",
+      "source": "./",
+      "description": "Clarify first, size the task, save tokens, prove results with evidence.",
+      "category": "development",
+      "keywords": ["engineering", "workflow", "tdd", "code-review"]
+    }
+  ]
+}

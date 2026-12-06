@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-label="Example dada session: a plain request, the start line, the result with evidence">
+  <rect width="880" height="330" rx="14" fill="#0b1020"/>
+  <circle cx="26" cy="24" r="6" fill="#f87171"/><circle cx="46" cy="24" r="6" fill="#fbbf24"/><circle cx="66" cy="24" r="6" fill="#34d399"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16">
+    <text x="28" y="72" fill="#9ca3af">&gt;</text>
+    <text x="48" y="72" fill="#f9fafb">the export button does nothing on Safari</text>
+    <text x="28" y="112" fill="#34d399">dada: debug · M · budget ~80k · main: medium · review: large</text>
+    <text x="28" y="152" fill="#9ca3af">Loop: tests/export.spec.ts reproduces it (1 failing)</text>
+    <text x="28" y="180" fill="#9ca3af">Hypotheses: 1) Chrome-only API  2) blocked download  3) event order</text>
+    <text x="28" y="220" fill="#f9fafb">Fixed: click handler used a Chrome-only API. Regression test added.</text>
+    <text x="28" y="248" fill="#60a5fa">Evidence: npm test -- export.spec.ts → 14 passed</text>
+    <text x="28" y="276" fill="#fbbf24">Not checked: Safari 15 and older.</text>
+    <text x="28" y="312" fill="#6b7280">Illustration of the output format, not a recorded run.</text>
+  </g>
+</svg>

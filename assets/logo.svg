@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="dada logo">
+  <rect x="10" y="10" width="180" height="180" rx="40" fill="#111827"/>
+  <path d="M58 70 L88 100 L58 130" fill="none" stroke="#34d399" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="98" y="122" width="46" height="12" rx="6" fill="#f9fafb"/>
+  <circle cx="150" cy="62" r="10" fill="#fbbf24"/>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "name": "dada",
+  "version": "1.0.0",
+  "description": "Lean engineering skills for coding agents: clarify first, size the task, spend tokens only where they pay, and prove every result with evidence.",
+  "author": { "name": "dada contributors" },
+  "license": "MIT",
+  "keywords": ["engineering", "workflow", "tdd", "debugging", "refactoring", "performance", "code-review", "token-efficient"],
+  "skills": "./skills/"
+}
