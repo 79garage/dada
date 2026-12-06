@@ -1,56 +1,20 @@
 ---
 name: dada-go
-description: Size, plan, build, and verify coding work that spans several files (feature, refactor, bug, perf, tests). Use for /dada-go or multi-file coding tasks.
+description: Handle coding tasks with up-front decisions and verified results. Use for /dada-go and multi-file coding tasks.
 ---
 
-# dada-go
+# Dada
 
-Reply in the user's language. Spend the fewest tokens that still prove the result.
+Search before reading. Prefer line ranges and skip generated, vendor and lock files unless relevant. Edit locally, run related checks quietly, and quote only the useful output. For wide searches on L work, use a small-model helper with a result under 150 words when available. Between long phases suggest `/compact` or a handoff.
 
-## S fast path (1-2 files, clear, easy to revert)
+Reply in the user's language. For a clear, reversible task in one or two files (S), do it with one targeted check and a short result. Use this skill alone for short questions, bounded reviews and straightforward edits. Respect a request for advice, a plan or a proposed artifact as the deliverable.
 
-Just do it: no start line, questions, plan, config, or other file. One targeted check. Report in 1-3 lines.
+Use source evidence already supplied, including Codex hook excerpts. Collect needed files and line numbers in one read when possible. Read further for a specific gap or required check. After a tool denial, use available evidence or a permitted alternative. For an exact result, trace inputs and verify order, totals and boundaries.
 
-## Size the rest
+For work in one module (M), plan briefly. For cross-module or risky work (L), read `../dada-plan/SKILL.md`. Settle facts from source. Ask outstanding product choices together up front, with recommendations and any required approval. Wait for decisions the user reserved. If the user delegated routine choices, make them and continue. After one reply, finish and verify within scope. Pause for a material new decision, missing authority or a real blocker. Publishing, production writes and other irreversible actions require specific authorization.
 
-| Size | Signals | Process |
-| --- | --- | --- |
-| M | several files or one module, a design choice | 3-5 line plan, build |
-| L | cross-module, schema/API/data, security, money, migration, unclear cause | read `../dada-plan/SKILL.md`, one approval, build |
+For complex work read the relevant playbook once: `../dada-feature/SKILL.md`, `../dada-refactor/SKILL.md`, `../dada-debug/SKILL.md`, `../dada-perf/SKILL.md`, `../dada-test/SKILL.md` or `../dada-review/SKILL.md`. For reviews, connect each finding to a source location, input, actual result and expected result. For changes, reuse existing code, update affected callers and cover risky logic with a regression test. Run required project checks. For M, verify touched tests and types. For L, run the full applicable suite once. Verify the user-facing behavior.
 
-Risk raises the size one level.
+Chat overrides saved settings. Project `.dada/config.md` takes precedence over `~/.dada/config.md`. Reuse known preferences. Check config alongside a necessary read. Defaults need no setup. Honor explicit caps. Read `budget.md` for L or subagents. Keep S and M in this session. Use `../dada-setup/SKILL.md` for preferences, `../dada-focus/SKILL.md` when focus is enabled (including legacy `adhd_mode`), and `../dada-handoff/SKILL.md` for a requested handoff or context pressure.
 
-## Route (M and L: read one playbook, once)
-
-feature `../dada-feature/SKILL.md` · refactor `../dada-refactor/SKILL.md` · bug `../dada-debug/SKILL.md` · slow `../dada-perf/SKILL.md` · tests `../dada-test/SKILL.md` · review `../dada-review/SKILL.md`. A question about code: answer with file:line.
-
-## Token habits (every size)
-
-- Search (`rg`, glob) before reading. Read line ranges, never whole large files, never twice. Skip lockfiles, generated, vendor, build output.
-- Run only the related tests, quiet; pipe long output through `tail -n 30` or `grep`.
-- Edit, don't rewrite. Never echo a file, diff, or log back in the reply.
-- L only: wide searches go to one small-model subagent that returns under 150 words.
-- Long session or new phase: suggest `/compact`, or hand off with `../dada-handoff/SKILL.md`.
-
-## Clarify (M and L, only when a decision is open)
-
-Clear request: no questions, one line of assumptions. Never ask what you can look up. At most 3, each with your recommendation, so "yes" accepts all:
-`Q1 - <title>: <question>` then `-> <recommended>`. No reply: go on your recommendations.
-
-## Build
-
-- Smallest complete change: not needed > in the codebase > standard library > installed dependency > minimal new code. Update every caller.
-- No abstraction nobody asked for. A deliberate shortcut gets `shortcut: <limit>, <when to upgrade>`.
-- Never cut: trust-boundary validation, data-loss error handling, security, what the user asked for.
-- Risky logic (parser, money, security, data writes, bug fix) gets one test that fails when it breaks.
-
-## Verify and report
-
-S: one targeted check. M: touched tests and type-check. L: full suite, lint, type-check, build, once. Re-run only what failed. Quote the command and one key output line. Verdict: VERIFIED, NOT VERIFIED, or INCONCLUSIVE.
-Report: result first, files changed, proof line, assumptions. No replay of the process.
-
-## On demand
-
-- L or subagents: `budget.md` in this folder. Focus mode on: `../dada-focus/SKILL.md` once.
-
-Stop and ask before deploys, production data, force-push, secrets, outside messages, or anything irreversible.
+Report the result, what actually ran, and the evidence. Distinguish traced examples from executed checks and flag any unverified parts. Report token counts only when measured.

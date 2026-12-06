@@ -1,12 +1,12 @@
 ---
 name: dada-debug
-description: Debug a hard bug: red loop first, ranked hypotheses, regression test.
+description: Investigate a hard bug with a reproducible failing check and a regression test.
 disable-model-invocation: true
 ---
 
 # dada debug
 
-Redact secrets in every command and output you show.
+If the cause is already clear and the fix is small and reversible, confirm the symptom, fix it and rerun the relevant check. Finish there. For financial or other high-risk changes, settle scope up front with `../dada-plan/SKILL.md` before implementation. Redact secrets from shared evidence.
 
 ## 1. Build a loop that goes red (most of the work)
 
@@ -20,7 +20,7 @@ Cut inputs, config, and steps one at a time until every remaining piece is neede
 
 ## 3. Hypothesise
 
-Write 3-5 ranked, falsifiable hypotheses: "If X is the cause, changing Y makes it disappear." Show the list to the user, then continue without waiting.
+Use the evidence to pick the most likely cause and a probe that distinguishes it from the next plausible cause. Continue until the probe explains the failure.
 
 ## 4. Instrument
 
@@ -32,4 +32,4 @@ Turn the minimal repro into a failing test at a seam that exercises the real bug
 
 ## 6. Clean up
 
-Original loop green, regression test passes, `grep` removes every `[DEBUG-` line, throwaway code deleted, the confirmed hypothesis written in the commit message.
+Rerun the original check and regression test, remove temporary instrumentation, and report the confirmed cause with the result.

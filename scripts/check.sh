@@ -2,6 +2,8 @@
 # Validate skills, manifests, and hook script. No dependencies beyond bash, sed, python3 (for JSON).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. scripts/python3.sh
+python_cmd=$(find_python3 3.8) || { echo "Python 3.8 or later is required for Codex chat checks" >&2; exit 1; }
 fail=0
 for f in skills/*/SKILL.md; do
   dir="$(basename "$(dirname "$f")")"
@@ -22,11 +24,13 @@ dlen=$(sed -n 's/^description: //p' skills/dada-go/SKILL.md | wc -c)
 out=$(HOME=/nonexistent CLAUDE_PROJECT_DIR=/nonexistent sh hooks/session-start.sh)
 [ "$(printf '%s' "$out" | wc -c)" -le 260 ] || { echo "FAIL hook output over 260 bytes without focus mode"; fail=1; }
 for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json hooks/hooks.json; do
-  python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$j" || { echo "FAIL $j: invalid JSON"; fail=1; }
+  "$python_cmd" -I -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$j" || { echo "FAIL $j: invalid JSON"; fail=1; }
 done
 [ -f NOTICE ] && grep -q "Lauren Tan" NOTICE && grep -q "Matt Pocock" NOTICE && grep -q "DietrichGebert" NOTICE || { echo "FAIL NOTICE missing or incomplete"; fail=1; }
 sh -n hooks/session-start.sh || { echo "FAIL hook syntax"; fail=1; }
 bash -n install.sh || { echo "FAIL install.sh syntax"; fail=1; }
+"$python_cmd" -IB scripts/test-context.py || { echo "FAIL Codex file-input tests"; fail=1; }
+"$python_cmd" -IB scripts/test-chat-context.py || { echo "FAIL automatic Codex chat context tests"; fail=1; }
 if grep -rnE '(/Users/|/home/[a-z]|C:\\\\Users)' skills hooks install.sh README.md >/dev/null; then echo "FAIL personal path found"; fail=1; fi
 [ $fail -eq 0 ] && echo "all checks passed ($(ls -d skills/*/ | wc -l | tr -d ' ') skills)"
 exit $fail

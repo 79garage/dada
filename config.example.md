@@ -1,5 +1,6 @@
 # dada config
-# Written by /dada-setup. Edit freely; delete a line to use the built-in default.
+# Example of a full config. /dada-setup can save just the choices you change.
+# Delete a setting to use the default for your profile.
 # Location: ~/.dada/config.md (all projects) or <project>/.dada/config.md (wins for that project).
 # profile: balanced
 

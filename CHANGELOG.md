@@ -2,6 +2,10 @@
 
 ## 1.5.0
 
+- Type a task in Codex chat after installing and approving its native hook. Dada selects local excerpts with line numbers. Say “do not read files” to skip selection for one turn.
+- Group open decisions up front and finish the agreed work after one reply. Scripts can still pass explicitly named files to the optional Codex launcher.
+- Preserve unrelated skills and registered hooks on installation. Support upgrades from earlier public versions, including unmarked skills, and repeat installations.
+
 Aim: cost less than plain Claude, not just less than 1.2.
 
 - Token habits in `dada-go` and in a one-line startup hook (55 tokens, every task including S): search before reading, line ranges, never reread, skip lockfiles and generated code, related tests only and quiet, tail long output, edit instead of rewrite, never echo files, diffs, or logs.

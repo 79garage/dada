@@ -1,6 +1,6 @@
 ---
 name: dada-focus
-description: Turn focus mode on or off: result first, short replies, lean tool use.
+description: Toggle focus mode for short, result-first replies and lean tool use.
 disable-model-invocation: true
 ---
 
@@ -8,10 +8,11 @@ disable-model-invocation: true
 
 ## Toggle
 
+- For a short answer to this task only, apply the reply rules without editing the config. Save a preference when the user toggles the mode or asks to keep it on.
 - `/dada-focus` or `/dada-focus on`: set `focus_mode: on` in the dada config (`~/.dada/config.md`, or the project's `.dada/config.md` if that is the one in use). Create the file with just that line if none exists. Reply: "Focus mode on."
 - `/dada-focus off`: set `focus_mode: off` the same way. Reply: "Focus mode off."
 - An old `adhd_mode:` line (dada 1.1) counts the same; rename it to `focus_mode:` when you write.
-- Change only that line. While on, apply the rules below to every reply until turned off. While it is on, the startup hook reminds each new session, and dada-go reads this file.
+- Change only that line. While on, apply the rules below to every reply until turned off. the startup hook reminds each new session when it detects focus mode.
 
 ## Replies
 
@@ -20,7 +21,7 @@ disable-model-invocation: true
 - Bold the single thing the user must do, if any.
 - Multi-step work: show `Step 2/4: <what is happening>` and only the current step's details.
 - Show code as the changed lines or a short diff, not whole files. Show command output as the one key line.
-- Questions: one at a time, yes/no or A/B, with the recommended answer. A dada clarify round still allows up to 3, each one line.
+- Put known decisions together in the opening message, one short line and a recommended answer per decision. One reply should let work continue to completion.
 - No process narration ("Let me...", "Now I will..."). Report what happened, not what you are about to do.
 
 ## Work (token savings)

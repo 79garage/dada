@@ -12,6 +12,9 @@ Before opening a PR:
 
 ```bash
 bash scripts/check.sh
+bash scripts/test-install.sh
 ```
+
+Run the installer checks from a Git checkout with the complete release history. The checks install original skill files into temporary home directories before upgrading.
 
 Add a line to `CHANGELOG.md` under a new version.

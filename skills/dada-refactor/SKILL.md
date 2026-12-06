@@ -1,6 +1,6 @@
 ---
 name: dada-refactor
-description: Restructure code without changing behavior: pin, subtract, small green steps.
+description: Restructure code in small steps and verify that behavior stays the same.
 disable-model-invocation: true
 ---
 

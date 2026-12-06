@@ -1,6 +1,6 @@
 ---
 name: dada-perf
-description: Improve a metric: baseline, one change per measurement, keep or revert.
+description: Improve a metric by measuring a baseline and one change at a time.
 disable-model-invocation: true
 ---
 

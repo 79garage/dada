@@ -6,33 +6,11 @@ disable-model-invocation: true
 
 # dada setup
 
-Optional. dada works on built-in defaults; run this only when the user asks. Rerun to change the config.
+Ordinary tasks work with the balanced defaults in `../dada-go/budget.md`. Configure only when requested. A one-task override stays in chat.
 
-## 1. Detect (no questions)
+When setting a profile, balanced estimates in thousands of tokens are 20 for a quick fix or question, 10 for a handoff, 60 for tests or review, 80 for a medium feature or refactor, 40 for a plan, 150 for debugging or performance, and 250 for a large feature. Economy halves the estimates, lowers the model tier by one and uses up to one worker. Max multiplies estimates by 1.5 and promotes medium tasks to large models. Apply estimates only where the user has not set a value.
 
-- Models: read the `model` values your subagent tool accepts (in Claude Code, the Agent tool's `model` enum). If none can be read, use the session model for every tier and say so.
-- Map tiers by capability within the detected set: smallest/cheapest = small, mid = medium, most capable = large. Default for Claude Code: haiku, sonnet, opus.
-- Existing config: if `~/.dada/config.md` exists, load it as the current choices.
-
-## 2. Ask once (one message, max 3 questions, "yes" accepts all)
-
-```
-Q1 - Profile: economy / balanced / max? Focus mode (short replies, /dada-focus) on or off?   -> balanced, off
-Q2 - Model map: small=<x>, medium=<y>, large=<z>. Keep?   -> yes
-Q3 - Save for: all projects (~/.dada) or this project only (.dada/)?  -> all projects
-```
-
-Profiles shift every task in the routing table:
-- economy: each task one tier lower (never below small), budgets x0.5, L subagents 1.
-- balanced: the table as written.
-- max: debug, plan, review, feature-L stay large; test, refactor, feature-M move to large; budgets x1.5.
-
-If the user does not answer, use the defaults.
-
-## 3. Write
-
-Write the config with the format of `config.example.md` (task routing table: task, tier, budget, why; tier map; limits per size; `focus_mode` line). Overwrite the whole file so reruns stay clean. Create the folder if needed. Write nothing else.
-
-## 4. Show
-
-Print the final task routing table (task, model, budget, why) and the path written. Say: "dada will use this from now on. Override per task in chat, for example 'use large' or 'budget 30k'."
+1. Identify the effective file: project `.dada/config.md` wins over `~/.dada/config.md`. Read the effective file and show its path. If both are absent, use the user file for a new preference unless the user requests this project only. Show current settings without writing for an inspection request.
+2. Honor named settings directly. For an open-ended setup request, ask once about the desired changes together: cost profile (economy, balanced or max), optional focus mode and scope. Recommend keeping the active choices; offer a different model map only when the user wants one. Use model identifiers accepted by the host, falling back to its current model. Wait for the choice.
+3. Save only requested changes in the chosen file. A partial file is valid. For example, selecting economy for the current project only needs one line, `# profile: economy`, in the project file. Use `focus_mode: on` or `off`; accept the legacy `adhd_mode` key and migrate it when editing that setting. Preserve other keys, comments, custom models and explicit budget overrides. Support existing full task tables and size-limit sections. When switching profiles in a full table, update former preset values to the new preset and retain custom values. If the user explicitly edits the global file while a project file takes precedence, explain which file this project will read.
+4. Report the path and changed values. No-op requests need no rewrite.

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # dada feature
 
-Follow dada-go's size, clarify, and verify rules. L: get `../dada-plan/SKILL.md` approved before step 3.
+Use the scope and decisions agreed at the start. For L, follow `../dada-plan/SKILL.md` and reuse the approval already given.
 
 1. **Trace.** Find the entry point, the data flow, and every caller the change touches. Find the closest existing feature and copy its patterns, naming, and file layout.
 2. **Shape.** Write the data shape first: types, schema, state, API contract. Pick the structure that removes branches (typed model, state machine, lookup table) over scattered conditionals. Make invalid states unrepresentable where the language allows.
