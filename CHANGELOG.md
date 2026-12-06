@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.7.0
+
+Fixed context near zero, after real Claude Code runs showed 1.6.2 cost +3% (S) and +9% (M) vs no skills while no Dada skill was ever invoked.
+
+- The SessionStart hook prints nothing by default (was a ~55-token habits line re-sent on every turn). It still prints the focus-mode line when focus mode is on.
+- `dada-go` description cut to under 100 characters; it is the only skill listed to the model. `check.sh` enforces both.
+- Real transcripts showed two habits caused extra turns on M: "run checks quietly" led to `-q ... | tail` that hid failure details (6 test reruns, 30 tool calls vs 23-25), and "search before reading" added Grep and Glob before every Read in a 7-file repo. Now: on a failing test read the full failure output, never `tail` or `-q` it; read a known path or small repo directly and search only otherwise.
+- No quality rule removed: the habits and all guarded rules stay in `dada-go`, which loads only when used.
 
 - Docs: real Claude Code measurement (Sonnet, S and M tasks, 2 runs each, all passed): Dada 1.6.2 cost +3% (S) and +9% (M) vs no skills. The token savings described for 1.5.0 to 1.6.2 came from a simulation and were not confirmed by real runs. See `examples/README.md#claude-code-measurement`.
 

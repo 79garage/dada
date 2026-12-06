@@ -16,13 +16,13 @@ for f in skills/*/SKILL.md; do
   size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada-go ] && limit=3300
   [ "$size" -le "$limit" ] || { echo "FAIL $f: $size bytes > $limit"; fail=1; }
 done
-# Token budget guards: only the router is listed every session, the hook prints one short line by default.
+# Token budget guards: only the router is listed every session, the hook prints nothing by default.
 listed=$(grep -L '^disable-model-invocation: true' skills/*/SKILL.md | tr '\n' ' ')
 [ "$listed" = "skills/dada-go/SKILL.md " ] || { echo "FAIL only dada-go may be model-invoked, got: $listed"; fail=1; }
 dlen=$(sed -n 's/^description: //p' skills/dada-go/SKILL.md | wc -c)
-[ "$dlen" -le 200 ] || { echo "FAIL dada-go description $dlen chars > 200"; fail=1; }
+[ "$dlen" -le 100 ] || { echo "FAIL dada-go description $dlen chars > 100"; fail=1; }
 out=$(HOME=/nonexistent CLAUDE_PROJECT_DIR=/nonexistent sh hooks/session-start.sh)
-[ "$(printf '%s' "$out" | wc -c)" -le 260 ] || { echo "FAIL hook output over 260 bytes without focus mode"; fail=1; }
+[ -z "$out" ] || { echo "FAIL hook must print nothing without focus mode"; fail=1; }
 # Quality guards: token cuts must never remove these rules from the router.
 for rule in 'Quality first' 'trace the impact' 'Change only what the task needs' 'Ask before changing a schema' 'existing behavior still works' 'regression test' 'full applicable suite' 'Verify the user-facing behavior' 'Ask outstanding product choices' 'irreversible actions require specific authorization' '\*\*Evidence\*\*' 'line 1 is the result' 'Work silently'; do
   grep -q "$rule" skills/dada-go/SKILL.md || { echo "FAIL dada-go lost quality rule: $rule"; fail=1; }

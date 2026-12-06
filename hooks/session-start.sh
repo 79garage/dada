@@ -1,7 +1,7 @@
 #!/bin/sh
-# dada SessionStart hook: one short line of token habits (adds ~55 tokens to every turn; savings unmeasured),
-# plus focus rules when focus mode is on.
-echo "dada: quality first; search before reading; line ranges once; skip lockfiles, generated, vendor; batch independent tool calls; related tests, quiet; edit, not rewrite; work silently, report Done, Evidence, Open."
+# dada SessionStart hook: prints nothing unless focus mode is on.
+# Real runs showed a default habits line added context to every turn without cutting reads or turns,
+# so it was removed in 1.7.0. The habits live in dada-go, which loads only when used.
 for f in "${CLAUDE_PROJECT_DIR:-$PWD}/.dada/config.md" "$HOME/.dada/config.md"; do
   if [ -f "$f" ]; then
     focus=$(sed -n -e 's/^focus_mode: *\([a-z]*\).*/\1/p' -e 's/^adhd_mode: *\([a-z]*\).*/\1/p' "$f" | head -n 1)
