@@ -17,6 +17,7 @@ done
 for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json hooks/hooks.json; do
   python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$j" || { echo "FAIL $j: invalid JSON"; fail=1; }
 done
+[ -f NOTICE ] && grep -q "Lauren Tan" NOTICE && grep -q "Matt Pocock" NOTICE && grep -q "DietrichGebert" NOTICE || { echo "FAIL NOTICE missing or incomplete"; fail=1; }
 sh -n hooks/session-start.sh || { echo "FAIL hook syntax"; fail=1; }
 bash -n install.sh || { echo "FAIL install.sh syntax"; fail=1; }
 if grep -rnE '(/Users/|/home/[a-z]|C:\\\\Users)' skills hooks install.sh README.md >/dev/null; then echo "FAIL personal path found"; fail=1; fi
