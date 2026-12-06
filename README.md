@@ -54,7 +54,13 @@ Use `python3` if that is your Python 3 command. Select up to eight project-relat
 - **Medium** — work within a module uses the relevant skill and a short plan where needed.
 - **Large** — changes involving money, permissions, migrations, or multiple modules get a plan and the checks they need. Dada can use subagents for independent work.
 
-Estimated budgets help Dada choose how much to read, delegate, and recheck. A hard limit you give takes priority. Model selection applies where the host supports it. The main chat keeps its current model. [Default model tiers, budgets and limits](config.example.md)
+Estimated budgets help Dada choose how much to read, delegate, and recheck. A hard limit you give takes priority. Dada picks models by role: a small, fast model for searching and summarizing, a medium one for everyday coding, a large one for design, hard debugging, security or money logic, and a different model for review. The start line of large work names each model and why. Model selection applies where the host supports it; the main chat keeps its current model. [Model roles](skills/dada-go/models.md) · [Default tiers, budgets and limits](config.example.md)
+
+Quality comes first: Dada never drops a required check, a needed question, a regression test for risky logic, or a safety step to save tokens, and `scripts/check.sh` fails if those rules disappear. **Hard logic.** For money, accounting or tax logic, security, migrations, concurrency, a root cause that survives two fix rounds, or when you say "think hard", Dada can escalate with `dada-council`: first the strongest model at high effort, then if needed two independent views from different models scored against a rubric written up front, and one adversary that must break the answer with a real run. Disagreements are settled by running a test, never by vote. It is never on by default, uses at most 3 helpers, and states why it turned on. Say "no council" to turn it off.
+
+Reports always follow the same shape: **Done**, **Evidence** (what actually ran), **Open**.
+
+**The part Dada can't shrink.** In small tasks most tokens are the host's own system prompt and tool definitions, re-sent on every call, and each MCP server adds its tools to that. In Claude Code, `/context` shows the split; disable servers you don't use in a project with `/mcp`, `/compact` between phases, and use `/model` for routine work.
 
 In the 1.5.0 preview benchmark, eight paired Codex runs using ordinary chat messages used 72.5% fewer total tokens with Dada. Dada passed seven runs and ordinary Codex passed five. Across the five pairs where both answers passed, Dada used 70.1% fewer tokens. [See the tasks, counts and limitations](examples/README.md#ordinary-codex-chat)
 
@@ -71,6 +77,7 @@ For a one-off change, say “keep this answer short” or “use a 30k token lim
 | Track down a bug, measure performance, or add tests | `dada-debug`, `dada-perf`, `dada-test` |
 | Review changes or continue in another chat | `dada-review`, `dada-handoff` |
 | Set preferences or shorten replies | `dada-setup`, `dada-focus` |
+| Get a better answer on hard logic (money, security, migrations, a bug that won't die) | `dada-council` |
 
 ## Upgrading from 1.1
 

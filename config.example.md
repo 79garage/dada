@@ -8,6 +8,7 @@
 small: haiku
 medium: sonnet
 large: opus
+max: fable           # optional top tier, used only when asked or when large fails
 
 ## Task routing
 # task         | tier   | budget | why

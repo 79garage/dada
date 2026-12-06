@@ -23,6 +23,10 @@ dlen=$(sed -n 's/^description: //p' skills/dada-go/SKILL.md | wc -c)
 [ "$dlen" -le 200 ] || { echo "FAIL dada-go description $dlen chars > 200"; fail=1; }
 out=$(HOME=/nonexistent CLAUDE_PROJECT_DIR=/nonexistent sh hooks/session-start.sh)
 [ "$(printf '%s' "$out" | wc -c)" -le 260 ] || { echo "FAIL hook output over 260 bytes without focus mode"; fail=1; }
+# Quality guards: token cuts must never remove these rules from the router.
+for rule in 'Quality first' 'regression test' 'full applicable suite' 'Verify the user-facing behavior' 'Ask outstanding product choices' 'irreversible actions require specific authorization' '\*\*Evidence\*\*'; do
+  grep -q "$rule" skills/dada-go/SKILL.md || { echo "FAIL dada-go lost quality rule: $rule"; fail=1; }
+done
 for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json hooks/hooks.json; do
   "$python_cmd" -I -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$j" || { echo "FAIL $j: invalid JSON"; fail=1; }
 done
