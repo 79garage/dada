@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: 1.7.0 re-measured in Claude Code (Sonnet, median of 3, all passed): S −9%, M −3% vs no skills, same turns and tool calls; within noise, so "no longer costs more", not "saves".
+
 ## 1.7.0
 
 Fixed context near zero, after real Claude Code runs showed 1.6.2 cost +3% (S) and +9% (M) vs no skills while no Dada skill was ever invoked.

@@ -64,7 +64,16 @@ On 6 December 2026 we ran two tasks twice per setup with `claude -p` on Sonnet, 
 | M | Dada | $0.092 | 204.0k | +9% |
 | M | pstack | $0.111 | 203.7k | +31% |
 
-Dada cost slightly more than no skills, not less. No run invoked a Dada skill, so the difference came from the startup line and the skill listing that ride along on every turn, plus turn count (M: 15.5 turns with Dada, 14 without). The two Dada M runs cost $0.077 and $0.106, so a few percent is within run-to-run noise. Earlier "cheaper than plain Claude" figures for 1.5 and 1.6 came from a cost simulation, not from runs, and this measurement does not support them. L tasks are not measured yet. 1.7.0 removes the default startup line and fixes the two habits that added turns (hidden test failures, search before every read); it has not been re-measured.
+Dada cost slightly more than no skills, not less. No run invoked a Dada skill, so the difference came from the startup line and the skill listing that ride along on every turn, plus turn count (M: 15.5 turns with Dada, 14 without). The two Dada M runs cost $0.077 and $0.106, so a few percent is within run-to-run noise. Earlier "cheaper than plain Claude" figures for 1.5 and 1.6 came from a cost simulation, not from runs, and this measurement does not support them. L tasks are not measured yet.
+
+1.7.0 removed the default startup line and fixed the two habits that added turns (hidden test failures, search before every read). Re-measured the same way, median of 3 runs, all passed:
+
+| Task | No skills | Dada 1.7.0 | pstack |
+| --- | ---: | ---: | ---: |
+| S | $0.041 | $0.037 (−9%) | +66% |
+| M | $0.085 | $0.082 (−3%) | +34% |
+
+Turns and tool calls were the same as with no skills. The Dada difference is within run-to-run noise, so the honest reading is "no longer costs more", not "saves". No run invoked a Dada skill, so this measures the cost of having Dada installed, not of its playbooks.
 
 ## Codex file input trial
 
