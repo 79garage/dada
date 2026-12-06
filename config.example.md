@@ -44,6 +44,16 @@ L: 40 files, 3 subagents, 5 fix attempts
 # board_fields: status, assignee      # fields dada may update, only after verified evidence
 # environments: uat, prod             # never touched beyond what a brief authorizes
 
+## Local AI (optional; off unless set, written by dada setup)
+# local: on
+# local.url: http://127.0.0.1:11434   # Ollama; LM Studio: http://127.0.0.1:1234
+# local.api: ollama                   # ollama or openai (any OpenAI-compatible server); guessed from the port
+# local.coder: <model name the server lists>
+# local.context: 70k                  # max context per ticket; sent to Ollama as num_ctx
+# local.timeout: 600s                 # per model call
+# local.allow_remote: off             # on = allow a server on another machine (code leaves this one)
+# privacy: normal                     # local-only = never hand a failed ticket to the cloud session
+
 ## Preferences
 questions_per_round: 3
 focus_mode: off          # on = short, result-first replies (toggle with /dada-focus)

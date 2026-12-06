@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.0
+
+Local AI coder with cloud planning. Optional: without a local server or `local: on`, everything works as in 1.9.
+
+- New `dada-local` (not model-listed): `scripts/local_run.py` runs one ticket on a local model. It checks the ticket gate (goal, at most 3 files, examples, a runnable test, `do_not_touch`, context under `local.context`, default 70k, no risk flags), sends only the listed files, accepts edits only to them, runs the test, retries once with the full error, and restores the files on any fallback. Ollama (`/api/chat` with `num_ctx` on every call, since Ollama defaults to 4k context under 24 GiB VRAM) and OpenAI-compatible servers (LM Studio, llama.cpp). Standard library only, Python 3.8+, any OS.
+- `scripts/detect.py` finds servers on this machine (Ollama 127.0.0.1:11434, OpenAI-compatible 127.0.0.1:1234) and lists models. `dada setup` uses it and asks once which model writes code.
+- Fallback ladder per ticket: retry, smaller ticket, the main session, then ask the user. `privacy: local-only` skips the cloud step. Each run is logged to `.dada/local-stats.json` for quality tracking.
+- Safety: only localhost unless `local.allow_remote: on`; likely secrets and `.env` files are never sent; replies are parsed as edit blocks only, never run as commands.
+- `dada-go` gains `tickets.md` (ticket template, loaded only with `local: on`); router limit 3,600 to 3,700 bytes. `dada-orchestrate` notes local tickets. No change to the model-listed skill or the fixed context.
+- Tests: `scripts/test-local.py` with a fake server (success, retry with error, restore after two failures, scope violation, new file removed, server down, OpenAI-compatible, gate rules, secrets, size, off and remote refused, CLI, detection), run by `check.sh` on Linux and Windows CI.
+- No cost claim: savings from local runs are not measured yet.
+
 ## 1.9.0
 
 - New `dada-orchestrate`, the front door for multi-step, unclear or cross-role work, based on a version written by a user's team: route first (questions answered directly, small clear tasks go straight to `dada-go`), clarify in one round of at most 3 numbered questions with recommended answers, a fixed brief per deliverable (`brief.md`, read on use), dispatch to at most 3 workers (1 on economy), verify every result against its brief, report Done / Evidence / Open / You, and stop for budget, two failed rounds, irreversible steps or out-of-scope schema, API or money changes.

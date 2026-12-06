@@ -2,7 +2,7 @@
 
 # dada
 
-[![version](https://img.shields.io/badge/version-1.9.0-blue)](CHANGELOG.md) [English](README.md)
+[![version](https://img.shields.io/badge/version-2.0.0-blue)](CHANGELOG.md) [English](README.md)
 
 พิมพ์งานที่อยากทำเป็นภาษาปกติ Dada จะอ่านโปรเจกต์ ถามเรื่องที่คุณต้องตัดสินใจตั้งแต่ต้น แล้วทำงานพร้อมตรวจผลให้ตามขอบเขตที่ตกลงกัน งานแรกเริ่มได้ด้วยค่าเริ่มต้นทันที
 
@@ -115,6 +115,18 @@ claude.max: claude-fable-5-2
 - **หยุดถาม** เมื่องบหมด ล้มที่จุดเดิม 2 รอบ เป็นขั้นตอนที่ย้อนกลับไม่ได้ หรือจะเปลี่ยน schema, public API หรือ logic เงินนอกขอบเขต
 
 ทีม: ตั้ง `team: on` และ `team_roles` ใน `.dada/config.md` เพื่อแจกงานให้ agent หรือคนตามบทบาท ตรวจ commit ที่ merge และ environment ที่ deploy แล้ว และอัปเดตการ์ดหลังมีหลักฐานเท่านั้น ([teams.md](skills/dada-orchestrate/teams.md)) ใช้คนเดียวไม่ต้องตั้งอะไร ตอนนี้ `dada-orchestrate` เป็น skill เดียวที่ model เห็นอัตโนมัติ (คำอธิบายสั้นบรรทัดเดียว ต้นทุนคงที่เท่าเดิม) ส่วน `/dada-go` ใช้ได้เหมือนเดิม
+
+## ให้ local AI เขียนโค้ด (เลือกได้, 2.0)
+
+ถ้าเครื่องมี local model server (Ollama, LM Studio, llama.cpp หรือ server แบบ OpenAI-compatible) Dada ส่ง ticket ที่ชัดเจนให้ local เขียนโค้ดได้ โดย agent หลักเป็นคนวางแผนและ review ถ้าไม่มี local ก็ทำงานเหมือนเดิมทุกอย่าง
+
+- **ตั้งค่า**: พิมพ์ `dada setup` จะตรวจเฉพาะเครื่องนี้ (`dada-local/scripts/detect.py`) แสดงรายชื่อ model แล้วถามครั้งเดียวว่าใช้ตัวไหนเขียนโค้ด
+- **ลำดับงาน**: `dada-orchestrate` ถามให้ชัด → `dada-go` วางแผนและเขียน ticket → `dada-local` ให้ local เขียนและรัน test ทีละ ticket → `dada-go` review diff และรัน test ทั้งระบบ
+- **ticket gate**: เป้าหมายเดียว ไม่เกิน 3 ไฟล์ มีตัวอย่าง มี test ที่รันได้ มีรายการห้ามแตะ และ context ไม่เกิน 70k (`local.context`) งานออกแบบ debug ที่ยังไม่รู้สาเหตุ security เงินหรือภาษี schema และ migration ไม่ส่ง local ใช้เฉพาะงาน M และ L
+- **fallback ทีละ ticket**: ลองซ้ำ 1 ครั้งพร้อม error เต็ม → แตก ticket เล็กลง → agent หลักทำเอง → ถามคุณ ย้อนไฟล์ทุกครั้งก่อน fallback และรายงานว่า ticket ไหนทำบน local ticket ไหน fallback เพราะอะไร
+- **ความปลอดภัย**: เรียกได้เฉพาะ `127.0.0.1` หรือ `localhost` ยกเว้นตั้ง `local.allow_remote: on` ไม่ส่งไฟล์ที่น่าจะมี secret หรือ `.env` ปฏิเสธการแก้ไฟล์นอก ticket และถือคำตอบของ model เป็นข้อมูล ไม่ใช่คำสั่ง
+- **ใช้ได้ทุกเครื่อง**: ใช้แค่ Python 3.8+ standard library บน Windows, macOS, Linux จาก agent ใดก็ได้ที่รันคำสั่ง shell ได้ ChatGPT บนเว็บไม่มี shell จึงทำงานแบบ 1.9
+- **ค่าใช้จ่าย**: ยังไม่ได้วัด Dada จะไม่อ้างว่าประหยัดจนกว่าผล benchmark จริงจะยืนยัน
 
 ## อัปเกรดจาก 1.1
 
