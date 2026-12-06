@@ -13,7 +13,7 @@ for f in skills/*/SKILL.md; do
   [ "$name" = "$dir" ] || { echo "FAIL $f: name '$name' != folder '$dir'"; fail=1; }
   [ -n "$desc" ] || { echo "FAIL $f: empty description"; fail=1; }
   case "$desc" in *"<"*|*">"*) echo "FAIL $f: angle brackets in description"; fail=1 ;; esac
-  size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada-go ] && limit=3600
+  size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada-go ] && limit=3700
   [ "$size" -le "$limit" ] || { echo "FAIL $f: $size bytes > $limit"; fail=1; }
 done
 # Token budget guards: only the router is listed every session, the hook prints nothing by default.
@@ -43,6 +43,10 @@ bash -n install.sh || { echo "FAIL install.sh syntax"; fail=1; }
 "$python_cmd" -IB scripts/test-context.py || { echo "FAIL Codex file-input tests"; fail=1; }
 "$python_cmd" -IB scripts/test-chat-context.py || { echo "FAIL automatic Codex chat context tests"; fail=1; }
 "$python_cmd" -IB scripts/test-which-models.py || { echo "FAIL which_models tests"; fail=1; }
+"$python_cmd" -IB scripts/test-local.py || { echo "FAIL dada-local tests"; fail=1; }
+for rule in 'local: on' 'at most 3 files' 'Never:' 'restores the files' 'Fallback ladder' 'Never claim savings'; do
+  grep -qF "$rule" skills/dada-local/SKILL.md || { echo "FAIL dada-local lost rule: $rule"; fail=1; }
+done
 if grep -rnE '(/Users/|/home/[a-z]|C:\\\\Users)' skills hooks install.sh README.md >/dev/null; then echo "FAIL personal path found"; fail=1; fi
 [ $fail -eq 0 ] && echo "all checks passed ($(ls -d skills/*/ | wc -l | tr -d ' ') skills)"
 exit $fail

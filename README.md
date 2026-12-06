@@ -2,7 +2,7 @@
 
 # dada
 
-[![version](https://img.shields.io/badge/version-1.9.0-blue)](CHANGELOG.md) [ภาษาไทย](README.th.md)
+[![version](https://img.shields.io/badge/version-2.0.0-blue)](CHANGELOG.md) [ภาษาไทย](README.th.md)
 
 Describe your coding task in ordinary language. Dada checks the project, asks for any decisions it needs at the start, and works through the agreed changes and checks. Your first task uses built-in defaults.
 
@@ -116,11 +116,24 @@ For multi-step, unclear or cross-role work, `dada-orchestrate` is the front door
 
 Teams: set `team: on` and `team_roles` in `.dada/config.md` to dispatch to other agents or people by role, verify the merged commit and the deployed environment, and update cards only after evidence ([teams.md](skills/dada-orchestrate/teams.md)). Solo use needs none of this. `dada-orchestrate` is now the only skill the model sees automatically (one short description, same fixed cost as before); `/dada-go` works as before.
 
+## Local AI coder (optional, 2.0)
+
+If you run a local model server (Ollama, LM Studio, llama.cpp or any OpenAI-compatible server), Dada can hand clear coding tickets to it while your main agent plans and reviews. Without one, nothing changes.
+
+- **Setup**: say `dada setup`. It checks this machine only (`dada-local/scripts/detect.py`), lists the models, and asks once which one writes code.
+- **Flow**: `dada-orchestrate` clarifies, `dada-go` plans and writes tickets, `dada-local` runs each ticket on the local model and its test, `dada-go` reviews the diff and runs the full suite.
+- **Ticket gate**: one goal, at most 3 files, an example, a runnable test, files it must not touch, under 70k tokens of context (`local.context`). Design, unknown-cause debugging, security, money or tax, schema and migrations never go local. Only M and L work uses it.
+- **Fallback per ticket**: retry once with the full error, then a smaller ticket, then your main agent does it, then Dada asks you. Files are restored before each fallback, and the report says which tickets ran locally and why others fell back.
+- **Safety**: only `127.0.0.1` or `localhost` unless you set `local.allow_remote: on`; likely secrets and `.env` files are never sent; edits outside the ticket's files are rejected; the model's reply is data, never a command.
+- **Portable**: Python 3.8+ standard library on Windows, macOS and Linux, from any agent that can run a shell command. ChatGPT in the browser has no shell, so it keeps the 1.9 behavior.
+- **Cost**: not measured yet. Dada does not claim savings from local runs until real benchmarks show them.
+
 ## Skills
 
 | What you need | Skills |
 | --- | --- |
 | Multi-step, unclear or cross-role work: clarify, brief, dispatch, verify | `dada-orchestrate` |
+| Hand clear tickets to a local model, with fallback | `dada-local` |
 | Decide how to approach a coding task | `dada-go`, `dada-plan` |
 | Build or change code | `dada-feature`, `dada-refactor` |
 | Track down a bug, measure performance, or add tests | `dada-debug`, `dada-perf`, `dada-test` |

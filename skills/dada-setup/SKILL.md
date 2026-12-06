@@ -16,3 +16,5 @@ When setting a profile, balanced estimates in thousands of tokens are 20 for a q
 4. Report the path and changed values. No-op requests need no rewrite.
 
 Models: tiers are small, medium, large, max. On a non-Claude host save `<host>.<tier>: <name>` (hosts: claude, codex, chatgpt, openbot, cursor, other; presets and their checked date live in `../dada-go/models.md`) and keep plain keys. For "which model" or before mapping, run `python3 scripts/which_models.py --host <host>` from this folder (read-only, prints model names only, never keys) and show its lines. If it finds no session model, ask the user once to read it from the host (Claude Code `/model`, Codex `/model`, OpenBot `openbot status` or the WebUI, Cursor or ChatGPT model picker), then save it. If a preset name is rejected, save the host key with the name the host lists.
+
+Local AI (only when the user runs setup or asks): follow `../dada-local/setup.md`.
