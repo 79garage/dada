@@ -11,7 +11,7 @@ for f in skills/*/SKILL.md; do
   [ "$name" = "$dir" ] || { echo "FAIL $f: name '$name' != folder '$dir'"; fail=1; }
   [ -n "$desc" ] || { echo "FAIL $f: empty description"; fail=1; }
   case "$desc" in *"<"*|*">"*) echo "FAIL $f: angle brackets in description"; fail=1 ;; esac
-  size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada ] && limit=7500
+  size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada-go ] && limit=7500
   [ "$size" -le "$limit" ] || { echo "FAIL $f: $size bytes > $limit"; fail=1; }
 done
 for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json hooks/hooks.json; do

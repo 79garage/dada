@@ -56,6 +56,6 @@ src/export.ts:88, loads whole file in memory. ceiling: files under 50 MB. upgrad
 ## Focus mode
 
 ```
-> /i-have-adhd
+> /dada-focus
 Focus mode on.
 ```

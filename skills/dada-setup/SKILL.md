@@ -20,7 +20,7 @@ Do not block the user's task. Detect (step 1), write the balanced defaults (step
 ## 2. Ask once (one message, max 3 questions, "yes" accepts all)
 
 ```
-Q1 - Profile: economy / balanced / max? Focus mode (short replies, /i-have-adhd) on or off?   -> balanced, off
+Q1 - Profile: economy / balanced / max? Focus mode (short replies, /dada-focus) on or off?   -> balanced, off
 Q2 - Model map: small=<x>, medium=<y>, large=<z>. Keep?   -> yes
 Q3 - Save for: all projects (~/.dada) or this project only (.dada/)?  -> all projects
 ```
@@ -34,7 +34,7 @@ If the user does not answer, use the defaults.
 
 ## 3. Write
 
-Write the config with the format of `config.example.md` (task routing table: task, tier, budget, why; tier map; limits per size; `adhd_mode` line). Overwrite the whole file so reruns stay clean. Create the folder if needed. Write nothing else.
+Write the config with the format of `config.example.md` (task routing table: task, tier, budget, why; tier map; limits per size; `focus_mode` line). Overwrite the whole file so reruns stay clean. Create the folder if needed. Write nothing else.
 
 ## 4. Show
 

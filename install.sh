@@ -22,6 +22,14 @@ for t in "${targets[@]}"; do
     *) echo "unknown target: $t (use claude, agents, cursor, hook)" >&2; exit 1 ;;
   esac
   mkdir -p "$dest"
+  # dada 1.1 names, renamed in 1.2: back up only if the file is dada's own (never touch another author's skill)
+  for old in dada i-have-adhd; do
+    f="$dest/$old/SKILL.md"
+    if [ -f "$f" ] && grep -qE 'dada-setup|dada config' "$f"; then
+      mkdir -p "$dest/.dada-backup-$stamp"; mv "$dest/$old" "$dest/.dada-backup-$stamp/$old"
+      echo "moved old dada 1.1 skill '$old' to $dest/.dada-backup-$stamp"
+    fi
+  done
   for skill in "$SRC"/*/; do
     name="$(basename "$skill")"
     if [ -e "$dest/$name" ]; then
@@ -71,4 +79,4 @@ PY
     esac
   fi
 fi
-echo "Restart your agent, then just say what you want, or: /dada <task>"
+echo "Restart your agent, then just say what you want, or: /dada-go <task>"

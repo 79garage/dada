@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Renamed `dada` to `dada-go` and `i-have-adhd` to `dada-focus`, so every skill has the dada prefix and none collides with other published skills (checked with GitHub code search: no other `name: dada-*` skills found; `name: dada` and `name: i-have-adhd` already exist elsewhere).
+- Config key `adhd_mode` is now `focus_mode`; the hook and `dada-focus` still read the old key.
+- `install.sh` moves the old 1.1 folders to a backup, only when they are dada's own.
+
 ## 1.1.0
 
 - Core skill renamed `dada-mode` to `dada`; it now routes plain requests to a playbook by itself.
