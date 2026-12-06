@@ -13,7 +13,7 @@ for f in skills/*/SKILL.md; do
   [ "$name" = "$dir" ] || { echo "FAIL $f: name '$name' != folder '$dir'"; fail=1; }
   [ -n "$desc" ] || { echo "FAIL $f: empty description"; fail=1; }
   case "$desc" in *"<"*|*">"*) echo "FAIL $f: angle brackets in description"; fail=1 ;; esac
-  size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada-go ] && limit=3000
+  size=$(wc -c < "$f"); limit=3200; [ "$dir" = dada-go ] && limit=3300
   [ "$size" -le "$limit" ] || { echo "FAIL $f: $size bytes > $limit"; fail=1; }
 done
 # Token budget guards: only the router is listed every session, the hook prints one short line by default.
@@ -24,7 +24,7 @@ dlen=$(sed -n 's/^description: //p' skills/dada-go/SKILL.md | wc -c)
 out=$(HOME=/nonexistent CLAUDE_PROJECT_DIR=/nonexistent sh hooks/session-start.sh)
 [ "$(printf '%s' "$out" | wc -c)" -le 260 ] || { echo "FAIL hook output over 260 bytes without focus mode"; fail=1; }
 # Quality guards: token cuts must never remove these rules from the router.
-for rule in 'Quality first' 'regression test' 'full applicable suite' 'Verify the user-facing behavior' 'Ask outstanding product choices' 'irreversible actions require specific authorization' '\*\*Evidence\*\*'; do
+for rule in 'Quality first' 'trace the impact' 'Change only what the task needs' 'Ask before changing a schema' 'existing behavior still works' 'regression test' 'full applicable suite' 'Verify the user-facing behavior' 'Ask outstanding product choices' 'irreversible actions require specific authorization' '\*\*Evidence\*\*' 'line 1 is the result'; do
   grep -q "$rule" skills/dada-go/SKILL.md || { echo "FAIL dada-go lost quality rule: $rule"; fail=1; }
 done
 for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json hooks/hooks.json; do

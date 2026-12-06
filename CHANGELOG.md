@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.1
+
+- Safe changes rule in `dada-go`, for every task size: trace impact (callers, dependencies, data flow) before editing, change only what the task needs, ask before changing a schema, public API or stored data, and run related tests plus a regression check before calling it done. `check.sh` fails if any of these leave the router (router size limit 3,000 to 3,300 bytes to fit them).
+- Reply format for every reply, not only focus mode: line 1 is the result, then short bullets under fixed headings **Done**, **Evidence**, **Open**, **You** (what the user must do); no paragraphs, no narration. Example in the README.
+
 ## 1.6.0
 
 Cheaper without trading quality.

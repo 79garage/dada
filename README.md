@@ -58,7 +58,20 @@ Estimated budgets help Dada choose how much to read, delegate, and recheck. A ha
 
 Quality comes first: Dada never drops a required check, a needed question, a regression test for risky logic, or a safety step to save tokens, and `scripts/check.sh` fails if those rules disappear. **Hard logic.** For money, accounting or tax logic, security, migrations, concurrency, a root cause that survives two fix rounds, or when you say "think hard", Dada can escalate with `dada-council`: first the strongest model at high effort, then if needed two independent views from different models scored against a rubric written up front, and one adversary that must break the answer with a real run. Disagreements are settled by running a test, never by vote. It is never on by default, uses at most 3 helpers, and states why it turned on. Say "no council" to turn it off.
 
-Reports always follow the same shape: **Done**, **Evidence** (what actually ran), **Open**.
+Replies are always short bullets, never long paragraphs: the result on line 1, then fixed headings, skipping empty ones. For example:
+
+```
+Added CSV export to the orders page.
+**Done**
+- `orders/export.ts`: new `toCsv()`; `OrdersPage.tsx`: Export button
+**Evidence**
+- `npm test orders` → 14 passed (2 new)
+- Exported 3 sample orders; totals match the screen
+**Open**
+- Not tried with more than 10,000 orders
+**You**
+- Choose: semicolon or comma separator for Excel users
+```
 
 **The part Dada can't shrink.** In small tasks most tokens are the host's own system prompt and tool definitions, re-sent on every call, and each MCP server adds its tools to that. In Claude Code, `/context` shows the split; disable servers you don't use in a project with `/mcp`, `/compact` between phases, and use `/model` for routine work.
 
