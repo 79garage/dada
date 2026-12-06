@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Credits moved from the READMEs to `NOTICE`, with the copyright lines and MIT text of pstack, mattpocock/skills, and ponytail.
+
 ## 1.2.0
 
 - Renamed `dada` to `dada-go` and `i-have-adhd` to `dada-focus`, so every skill has the dada prefix and none collides with other published skills (checked with GitHub code search: no other `name: dada-*` skills found; `name: dada` and `name: i-have-adhd` already exist elsewhere).

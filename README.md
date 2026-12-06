@@ -16,7 +16,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111827?style=flat-square" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/skills-11-111827?style=flat-square" alt="11 skills">
-  <img src="https://img.shields.io/badge/version-1.2.0-111827?style=flat-square" alt="version 1.2.0">
+  <img src="https://img.shields.io/badge/version-1.2.1-111827?style=flat-square" alt="version 1.2.1">
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor-111827?style=flat-square" alt="Works with Claude Code, Codex, Cursor">
 </p>
 
@@ -145,11 +145,7 @@ Plugin users: `/plugin update dada@dada`. Copy installs: rerun `bash install.sh`
 
 ## Credits
 
-dada is written from scratch. Its ideas draw on these MIT-licensed projects:
-
-- [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan: evidence-based verification, reproduce-first bug fixing, behavior-pinned refactoring, performance mantras, run-proven review.
-- [skills](https://github.com/mattpocock/skills) by Matt Pocock: question rounds with recommended answers, tight debugging loops, test seams and vertical slices, two-axis review, spec template, handoff.
-- [ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert: the smallest-complete-change ladder, `shortcut:` debt markers, the never-cut list, review priority and finding format.
+Written from scratch, with ideas from pstack, mattpocock/skills, and ponytail (all MIT). See [NOTICE](NOTICE).
 
 ## License
 

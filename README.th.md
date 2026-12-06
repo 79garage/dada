@@ -84,7 +84,7 @@ bash install.sh claude hook    # เพิ่ม hook (ถามก่อนแ�
 | test, feature M, refactor | medium | sonnet | 60-80k |
 | feature L, plan, debug, perf, review | large | opus | 40-250k |
 
-รายละเอียดเพิ่มเติม ข้อจำกัด และเครดิต ดู [README ภาษาอังกฤษ](README.md)
+รายละเอียดเพิ่มเติมและข้อจำกัด ดู [README ภาษาอังกฤษ](README.md) เครดิตแหล่งที่มาของแนวคิด (pstack, mattpocock/skills, ponytail ทั้งหมดเป็น MIT) ดู [NOTICE](NOTICE)
 
 ## อัปเกรดจาก 1.1
 
