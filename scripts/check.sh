@@ -24,7 +24,7 @@ dlen=$(sed -n 's/^description: //p' skills/dada-go/SKILL.md | wc -c)
 out=$(HOME=/nonexistent CLAUDE_PROJECT_DIR=/nonexistent sh hooks/session-start.sh)
 [ "$(printf '%s' "$out" | wc -c)" -le 260 ] || { echo "FAIL hook output over 260 bytes without focus mode"; fail=1; }
 # Quality guards: token cuts must never remove these rules from the router.
-for rule in 'Quality first' 'trace the impact' 'Change only what the task needs' 'Ask before changing a schema' 'existing behavior still works' 'regression test' 'full applicable suite' 'Verify the user-facing behavior' 'Ask outstanding product choices' 'irreversible actions require specific authorization' '\*\*Evidence\*\*'; do
+for rule in 'Quality first' 'trace the impact' 'Change only what the task needs' 'Ask before changing a schema' 'existing behavior still works' 'regression test' 'full applicable suite' 'Verify the user-facing behavior' 'Ask outstanding product choices' 'irreversible actions require specific authorization' '\*\*Evidence\*\*' 'line 1 is the result'; do
   grep -q "$rule" skills/dada-go/SKILL.md || { echo "FAIL dada-go lost quality rule: $rule"; fail=1; }
 done
 for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json hooks/hooks.json; do
