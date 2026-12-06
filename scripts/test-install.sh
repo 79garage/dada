@@ -62,7 +62,8 @@ groups = current["hooks"]["SessionStart"]
 assert len(groups) == 1 and len(groups[0]["hooks"]) == 1
 assert groups[0]["hooks"][0]["command"] == 'sh "$HOME/.dada/hooks/session-start.sh"'
 PY
-HOME="$test_home" CLAUDE_PROJECT_DIR="$trial" sh "$test_home/.dada/hooks/session-start.sh" | grep -qi 'search before reading'
+HOME="$test_home" CLAUDE_PROJECT_DIR="$trial" sh "$test_home/.dada/hooks/session-start.sh" > "$test_home/hook-out"
+[ ! -s "$test_home/hook-out" ]
 echo 'focus_mode: on' > "$test_home/.dada/config.md"
 HOME="$test_home" CLAUDE_PROJECT_DIR="$trial" sh "$test_home/.dada/hooks/session-start.sh" | grep -qi 'focus mode on'
 

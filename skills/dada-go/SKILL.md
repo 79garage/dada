@@ -1,6 +1,6 @@
 ---
 name: dada-go
-description: Handle coding tasks with up-front decisions and verified results. Use for /dada-go and multi-file coding tasks.
+description: Multi-file coding tasks: decide up front, change safely, verify. Also /dada-go.
 ---
 
 # Dada
@@ -9,7 +9,7 @@ Quality first: never trade a required check, a needed question, a regression tes
 
 Safe changes, every size: before editing, trace the impact (callers, dependencies, data flow). Change only what the task needs; note other problems instead of fixing them. Ask before changing a schema, a public API or stored data. Before calling it done, run the related tests and check that existing behavior still works.
 
-Search before reading. Read line ranges; skip generated, vendor and lock files unless relevant. Batch independent reads, searches and edits in one message. Edit locally, run related checks quietly, quote only useful output; rerun a passing check only after code changes. L wide searches: a small-model helper, result under 150 words. Between phases suggest `/compact`.
+Known path or small repo: read directly; else search first. Read line ranges; skip generated, vendor, lock files. Batch independent reads and edits in one message. Run related tests; on failure read the full failure output, never cut it (no tail, no -q). Rerun a passing check only after code changes. L wide searches: a small-model helper, result under 150 words. Between phases suggest `/compact`.
 
 Reply in the user's language. A clear, reversible task in one or two files (S): one targeted check, short result. A requested plan, advice or artifact is the deliverable.
 

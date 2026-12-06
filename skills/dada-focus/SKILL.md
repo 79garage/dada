@@ -26,7 +26,7 @@ disable-model-invocation: true
 
 ## Work (token savings)
 
-- Search before reading; read line ranges, not whole files; never reread a file in context.
+- Known path: read it directly, else search first; read line ranges, not whole files; never reread a file in context.
 - Summarise tool output to what matters before continuing.
 - No subagents for S or M tasks. For L, keep subagent reports under 150 words.
 - Re-run only failed tests while fixing.
