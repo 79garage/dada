@@ -130,4 +130,4 @@ if $register_codex; then
   fi
   "$python_cmd" -IB -X utf8 "$ROOT/scripts/register-codex-hook.py" "$HOME/.agents/skills/dada-go/scripts/chat_context.py" "${CODEX_HOME:-$HOME/.codex}/hooks.json"
 fi
-echo "Restart your agent, then just say what you want, or: /dada-go <task>"
+echo "Restart your agent, then just say what you want, or: /dada-go <task> (one task), /dada-orchestrate <work> (multi-step)"

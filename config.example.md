@@ -38,6 +38,12 @@ S: 5 files read in full, 0 subagents, 2 fix attempts
 M: 15 files, 0 subagents, 3 fix attempts
 L: 40 files, 3 subagents, 5 fix attempts
 
+## Team (optional; leave unset for solo use, read by dada-orchestrate)
+# team: on
+# team_roles: backend = <agent or person>, frontend = <...>, review = <...>
+# board_fields: status, assignee      # fields dada may update, only after verified evidence
+# environments: uat, prod             # never touched beyond what a brief authorizes
+
 ## Preferences
 questions_per_round: 3
 focus_mode: off          # on = short, result-first replies (toggle with /dada-focus)
