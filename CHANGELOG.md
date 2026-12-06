@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0
+
+- Fewer calls: `dada-go` and the hook ask to batch independent reads, searches, and edits in one message and never re-run a passing check.
+- Shorter output: reports in at most 5 lines, no narration; the user can ask for more.
+- `dada-plan` 2.0 KB to 1.0 KB, `dada-review` 3.0 KB to 2.0 KB; L reads `dada-review` only after the build is green. L added context 3,174 to 2,713 tokens.
+- README: how to cut the fixed cost dada can't touch (`/context`, `/mcp`, `/compact`, `/model`).
+- Simulated vs plain Claude: S −10%, M −17%, L −16% (1.5.0: −8%, −9%, −2%).
+
 ## 1.5.0
 
 Aim: cost less than plain Claude, not just less than 1.2.

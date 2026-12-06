@@ -16,7 +16,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111827?style=flat-square" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/skills-11-111827?style=flat-square" alt="11 skills">
-  <img src="https://img.shields.io/badge/version-1.5.0-111827?style=flat-square" alt="version 1.5.0">
+  <img src="https://img.shields.io/badge/version-1.6.0-111827?style=flat-square" alt="version 1.6.0">
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor-111827?style=flat-square" alt="Works with Claude Code, Codex, Cursor">
 </p>
 
@@ -116,21 +116,25 @@ Optional. `dada setup` writes `~/.dada/config.md` (all projects) or `<project>/.
 
 ## Token cost
 
-dada adds a little context and aims to save more than it adds, through habits that cut what the agent reads and prints.
+dada adds a little context and aims to save more than it adds, through habits that cut what the agent reads, how many calls it makes, and how much it prints.
 
 **Added context** (`python3 scripts/bench.py 5e2ff49 .`, estimated tokens = bytes / 4; plain Claude adds 0):
 
-| Added context | 1.2.1 | 1.5.0 |
+| Added context | 1.2.1 | 1.6.0 |
 | --- | --- | --- |
-| Every session (skill list + hook line) | 715 | 96 |
-| S task | 2,870 (router loads on every request) | 96 (router not triggered) to 812 |
-| M task | 3,308 | 1,227 |
-| L task | 4,600 | 3,174 |
+| Every session (skill list + hook line) | 715 | 98 |
+| S task | 2,870 (router loads on every request) | 98 (router not triggered) to 847 |
+| M task | 3,308 | 1,262 |
+| L task | 4,600 | 2,713 |
 | First run (setup) | +958 | 0 |
 
-**Savings it aims for.** The startup hook line and `dada-go` carry token habits: search before reading, read line ranges and never twice, skip lockfiles and generated code, run only related tests quietly and tail long output, edit instead of rewrite, never echo files or diffs back, no questions when the request is clear, `/compact` or a handoff between phases.
+**Habits** (startup hook line and `dada-go`): search before reading, read line ranges once, skip lockfiles and generated code, batch independent tool calls, related tests only and quiet, tail long output, edit instead of rewrite, reports in at most 5 lines with no narration, no questions when the request is clear, `dada-review` only after the build is green.
 
-**Honest limits.** Whether a task ends up cheaper than plain Claude depends on how much those habits cut. In a simulation (not a measured run), dada ties plain Claude when it reads at most about 100% (S), 90% (M), and 73% (L) of the code and log tokens plain Claude reads; at a 30% cut it comes out about 8% cheaper on S and M and 2% on L. If the model ignores the habits, dada costs a little more than plain. The hook line only reaches plugin installs and `install.sh claude hook`. Run your own A/B with the same prompts and compare `/cost`.
+**Simulated result** (not a measured run): cost vs plain Claude about S −10%, M −17%, L −16%, assuming the habits cut code and log reads by 30%, calls by 20% on M and L, and output by 25%. If reads are not cut, about −2%, −5%, +1%.
+
+**Cut the part dada can't.** In small tasks most tokens are Claude Code's own system prompt and tool definitions, re-sent every call. Each MCP server adds its tools to that. Run `/context` to see the split, disable servers you don't use in this project (`/mcp`), `/compact` between phases, and pick a cheaper model for routine work (`/model`).
+
+Run your own A/B with the same prompts and compare `/cost`.
 
 ## Principles
 
