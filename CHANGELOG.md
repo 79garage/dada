@@ -2,7 +2,9 @@
 
 ## 1.8.0
 
-Host-neutral models, after feedback that Claude tier names did not match OpenBot.
+Host-neutral models, after feedback that Claude tier names did not match OpenBot, Codex or ChatGPT.
+
+- Host presets table in `dada-go/models.md`, checked 2026-12-06 against vendor docs: Claude Code haiku / sonnet / opus / fable; Codex gpt-6-luna / gpt-6.2-sol / gpt-6.2-astra; ChatGPT, Cursor, OpenBot and other use the session model. `which_models.py` reads this table, so updating a renamed model is a one-line edit. A config name from another vendor is skipped on a host instead of being sent to it.
 
 - Tiers resolve as: `<host>.<tier>` in config (e.g. `openbot.large: smart`), then the plain `<tier>` key, then Claude defaults on Claude Code only, then the session model. Claude names are never sent to another host. Existing configs work unchanged.
 - New read-only `dada-setup/scripts/which_models.py`: shows the session model (Claude Code settings or `ANTHROPIC_MODEL`, Codex `config.toml`, OpenBot `config.json` preset) and what each tier resolves to. Prints model names only, never keys. Tested in `scripts/test-which-models.py`, run by `check.sh`.

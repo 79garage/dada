@@ -2,7 +2,7 @@
 
 Read the first config that exists, once: `.dada/config.md` in the project, then `~/.dada/config.md`. None: use these defaults and do not block on setup (`/dada-setup` changes them).
 
-Tiers are host-neutral. A tier resolves to: config `<host>.<tier>` (e.g. `openbot.large`), else config `<tier>`, else on Claude Code only the defaults small = haiku, medium = sonnet, large = opus, max = fable (only when asked or large fails), else the session model. Never send a Claude name to a non-Claude host. Which tier fits which role: `models.md` in this folder.
+Tiers are host-neutral. A tier resolves to: config `<host>.<tier>` (e.g. `openbot.large`), else config `<tier>`, else the host preset in `models.md` (Claude Code: haiku, sonnet, opus, fable; Codex: gpt-6-luna, gpt-6.2-sol, gpt-6.2-astra; max only when asked or large fails), else the session model. Never send one vendor's name to another host. Which tier fits which role: `models.md` in this folder.
 
 | Task | Tier | Budget |
 | --- | --- | --- |

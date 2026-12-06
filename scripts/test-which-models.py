@@ -44,7 +44,7 @@ class WhichModelsTests(unittest.TestCase):
 
     def test_claude_defaults_without_config(self):
         out = self.run_tool("--host", "claude")
-        self.assertIn("large  -> opus  [Claude Code default]", out)
+        self.assertIn("large  -> opus  [claude preset]", out)
         self.assertIn("dada config: none", out)
 
     def test_existing_plain_config_still_works_on_claude(self):
@@ -57,8 +57,33 @@ class WhichModelsTests(unittest.TestCase):
         self.write(".dada/config.md", "small: haiku\nlarge: opus\nopenbot.large: smart\n")
         out = self.run_tool("--host", "openbot")
         self.assertIn("large  -> smart  [config openbot.large]", out)
-        self.assertIn("small  -> session model  [config small: haiku is a Claude name; set openbot.small]", out)
+        self.assertIn("small  -> session model  [not set; config small: haiku is another vendor's name, set openbot.small]", out)
         self.assertIn("medium -> session model  [not set]", out)
+
+    def test_codex_preset_and_claude_config_not_leaked(self):
+        self.write(".dada/config.md", "small: haiku\nlarge: opus\nmedium: my-gpt\n")
+        out = self.run_tool("--host", "codex")
+        self.assertIn("small  -> gpt-6-luna  [codex preset; config small: haiku", out)
+        self.assertIn("large  -> gpt-6.2-astra  [codex preset;", out)
+        self.assertIn("medium -> my-gpt  [config medium]", out)
+        self.assertIn("max    -> session model  [not set]", out)
+        self.assertNotIn("-> opus", out)
+
+    def test_gpt_name_not_sent_to_claude(self):
+        self.write(".dada/config.md", "large: gpt-6.2-astra\n")
+        out = self.run_tool("--host", "claude")
+        self.assertIn("large  -> opus  [claude preset; config large: gpt-6.2-astra", out)
+
+    def test_chatgpt_uses_picker(self):
+        out = self.run_tool("--host", "chatgpt")
+        self.assertIn("dada cannot switch it", out)
+        self.assertIn("large  -> session model", out)
+
+    def test_presets_table_parses(self):
+        presets = wm.load_presets()
+        self.assertEqual(presets["claude"], {"small": "haiku", "medium": "sonnet", "large": "opus", "max": "fable"})
+        self.assertEqual(set(presets["codex"]), {"small", "medium", "large"})
+        self.assertEqual(presets["openbot"], {})
 
     def test_project_config_wins(self):
         self.write(".dada/config.md", "large: opus\n")

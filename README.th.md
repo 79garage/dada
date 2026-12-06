@@ -85,14 +85,24 @@ python "$HOME/.agents/skills/dada-go/scripts/run.py" --file report.py --file tot
 
 ## ดูว่าแต่ละ agent ใช้ model อะไร
 
-Dada ใช้ระดับ small, medium, large, max ไม่ผูกกับชื่อ Claude ใน Claude Code ค่าเริ่มต้นคือ haiku, sonnet, opus, fable ส่วนโปรแกรมอื่น ระดับที่ไม่ได้ตั้งจะใช้ model ของ session และจะไม่ส่งชื่อ Claude ไปให้ ตั้งชื่อของโปรแกรมนั้นด้วย prefix ใน `.dada/config.md`:
+Dada ใช้ระดับ small, medium, large, max ไม่ผูกกับชื่อของเจ้าใดเจ้าหนึ่ง แต่ละโปรแกรมมี preset ตรวจกับเอกสารทางการเมื่อ 2026-12-06:
+
+| โปรแกรม | small | medium | large | max |
+| --- | --- | --- | --- | --- |
+| Claude Code | haiku | sonnet | opus | fable |
+| Codex | gpt-6-luna | gpt-6.2-sol | gpt-6.2-astra | model ของ session |
+| ChatGPT, Cursor, OpenBot, อื่นๆ | model ของ session | model ของ session | model ของ session | model ของ session |
+
+ChatGPT และ Cursor เลือก model ในตัวเลือกของโปรแกรมเอง Dada สลับให้ไม่ได้ ชื่อ model เปลี่ยนบ่อย ตารางอยู่ใน [`skills/dada-go/models.md`](skills/dada-go/models.md) และถ้าใน config มีชื่อของอีกเจ้า Dada จะข้ามไป ไม่ส่งไปผิดโปรแกรม ถ้าชื่อใช้ไม่ได้หรืออยากใช้ตัวอื่น ตั้งด้วย prefix ใน `.dada/config.md` (ชนะ preset):
 
 ```
 openbot.small: fast     # ชื่อ preset ของ OpenBot ใน ~/.openbot/config.json
 openbot.large: smart
+codex.large: gpt-6.2-astra
+claude.max: claude-fable-5-2
 ```
 
-ดูว่าแต่ละระดับใช้ model อะไร: พิมพ์ "which model" หรือรัน `python3 skills/dada-setup/scripts/which_models.py --host openbot` ในโฟลเดอร์ Dada (`claude`, `codex`, `openbot`, `cursor`, `other`) อ่านเฉพาะไฟล์ config และแสดงแค่ชื่อ model ไม่แสดง key ส่วน model ที่ใช้อยู่จริงดูจากโปรแกรม: Claude Code `/model`, Codex `/status`, OpenBot `openbot status` หรือ model timeline ใน WebUI, Cursor ที่ตัวเลือก model บรรทัดเริ่มงาน L จะบอกชื่อ model จริงต่อบทบาท เช่น `main: large = opus` หรือ `main: large = session model` ถ้ายังไม่ได้ตั้ง
+ดูว่าแต่ละระดับใช้ model อะไร: พิมพ์ "which model" หรือรัน `python3 skills/dada-setup/scripts/which_models.py --host codex` ในโฟลเดอร์ Dada (`claude`, `codex`, `chatgpt`, `openbot`, `cursor`, `other` ถ้าไม่ใส่ `--host` จะเดาจาก environment) อ่านเฉพาะไฟล์ config และแสดงแค่ชื่อ model ไม่แสดง key ส่วน model ที่ใช้อยู่จริงดูจากโปรแกรม: Claude Code `/model`, Codex `/model`, OpenBot `openbot status` หรือ model timeline ใน WebUI, Cursor ที่ตัวเลือก model บรรทัดเริ่มงาน L จะบอกชื่อ model จริงต่อบทบาท เช่น `main: large = opus` หรือ `main: large = session model` ถ้ายังไม่ได้ตั้ง
 
 ## อัปเกรดจาก 1.1
 

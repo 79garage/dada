@@ -85,14 +85,24 @@ For a one-off change, say “keep this answer short” or “use a 30k token lim
 
 ## Which model is each agent using?
 
-Dada thinks in tiers (small, medium, large, max), not in Claude names. On Claude Code the tiers default to haiku, sonnet, opus and fable. On any other host an unmapped tier uses the session model, and Claude names from a shared config are never sent there. Map a host's own names with a host prefix in `.dada/config.md`:
+Dada thinks in tiers (small, medium, large, max), not in one vendor's names. Each host has a preset, checked 2026-12-06 against the vendors' docs:
+
+| Host | small | medium | large | max |
+| --- | --- | --- | --- | --- |
+| Claude Code | haiku | sonnet | opus | fable |
+| Codex | gpt-6-luna | gpt-6.2-sol | gpt-6.2-astra | session model |
+| ChatGPT, Cursor, OpenBot, other | session model | session model | session model | session model |
+
+ChatGPT and Cursor pick the model in their own picker, so Dada cannot switch it. Model names change often: the table lives in [`skills/dada-go/models.md`](skills/dada-go/models.md), and a name from another vendor in your config is skipped instead of being sent to the wrong host. If a name is rejected or you want another model, set it with a host prefix in `.dada/config.md` (it wins over the preset):
 
 ```
 openbot.small: fast     # OpenBot preset names from ~/.openbot/config.json
 openbot.large: smart
+codex.large: gpt-6.2-astra
+claude.max: claude-fable-5-2
 ```
 
-To see what each tier resolves to, say "which model" to Dada, or run `python3 skills/dada-setup/scripts/which_models.py --host openbot` from the Dada folder (`claude`, `codex`, `openbot`, `cursor` or `other`). It reads config files only and prints model names, never keys. The host itself shows the live model: `/model` in Claude Code, `/status` in Codex, `openbot status` or the WebUI model timeline in OpenBot, and the model picker in Cursor. The L start line names the real model per role, for example `main: large = opus`, or `main: large = session model` when unmapped.
+To see what each tier resolves to, say "which model" to Dada, or run `python3 skills/dada-setup/scripts/which_models.py --host codex` from the Dada folder (`claude`, `codex`, `chatgpt`, `openbot`, `cursor` or `other`; without `--host` it guesses from the environment). It reads config files only and prints model names, never keys. The host itself shows the live model: `/model` in Claude Code, `/model` in Codex, `openbot status` or the WebUI model timeline in OpenBot, and the model picker in Cursor. The L start line names the real model per role, for example `main: large = opus`, or `main: large = session model` when unmapped.
 
 ## Skills
 
