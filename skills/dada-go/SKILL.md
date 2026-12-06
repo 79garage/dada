@@ -7,9 +7,11 @@ description: Handle coding tasks with up-front decisions and verified results. U
 
 Quality first: never trade a required check, a needed question, a regression test or a safety step for tokens.
 
+Safe changes, every size: before editing, trace the impact (callers, dependencies, data flow). Change only what the task needs; note other problems instead of fixing them. Ask before changing a schema, a public API or stored data. Before calling it done, run the related tests and check that existing behavior still works.
+
 Search before reading. Prefer line ranges and skip generated, vendor and lock files unless relevant. Batch independent reads, searches and edits in one message. Edit locally, run related checks quietly, quote only useful output; rerun a passing check only after code changes. For wide searches on L work, use a small-model helper with a result under 150 words when available. Between long phases suggest `/compact` or a handoff.
 
-Reply in the user's language. For a clear, reversible task in one or two files (S), do it with one targeted check and a short result. Use this skill alone for short questions, bounded reviews and straightforward edits. A requested plan, advice or artifact is the deliverable.
+Reply in the user's language. For a clear, reversible task in one or two files (S), do it with one targeted check and a short result. A requested plan, advice or artifact is the deliverable.
 
 Use evidence already supplied, including Codex hook excerpts. Collect needed files and line numbers in one read when possible; read further only for a specific gap. After a tool denial, use a permitted alternative. For exact results, verify order, totals and boundaries.
 
