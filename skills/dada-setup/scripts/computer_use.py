@@ -187,7 +187,7 @@ def extract(blob, name, dest):
             dest.write_bytes(z.read(member))
     elif name.endswith((".tar.gz", ".tgz")):
         with tarfile.open(fileobj=io.BytesIO(blob), mode="r:gz") as t:
-            member = next(m for m in t.getmembers() if m.isfile() and m.name.endswith(NAME))
+            member = next(m for m in t.getmembers() if m.isfile() and m.name.endswith(EXE))
             dest.write_bytes(t.extractfile(member).read())
     else:
         dest.write_bytes(blob)
