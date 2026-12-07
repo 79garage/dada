@@ -2,7 +2,7 @@
 
 # dada
 
-[![version](https://img.shields.io/badge/version-2.0.0-blue)](CHANGELOG.md) [ภาษาไทย](README.th.md)
+[![version](https://img.shields.io/badge/version-2.1.0-blue)](CHANGELOG.md) [ภาษาไทย](README.th.md)
 
 Describe your coding task in ordinary language. Dada checks the project, asks for any decisions it needs at the start, and works through the agreed changes and checks. Your first task uses built-in defaults.
 
@@ -127,6 +127,15 @@ If you run a local model server (Ollama, LM Studio, llama.cpp or any OpenAI-comp
 - **Safety**: only `127.0.0.1` or `localhost` unless you set `local.allow_remote: on`; likely secrets and `.env` files are never sent; edits outside the ticket's files are rejected; the model's reply is data, never a command.
 - **Portable**: Python 3.8+ standard library on Windows, macOS and Linux, from any agent that can run a shell command. ChatGPT in the browser has no shell, so it keeps the 1.9 behavior.
 - **Cost**: not measured yet. Dada does not claim savings from local runs until real benchmarks show them.
+
+
+## Browser control (optional, 2.1)
+
+`dada setup` can also install [dada-computer-use](https://github.com/79garage/dada-computer-use), an MCP server that lets your agent open, read and click web pages with far fewer tokens than screenshots.
+
+- **Setup**: say `dada setup` and answer yes to browser control. It runs `dada-setup/scripts/computer_use.py`: `install` (release for your OS into `~/.dada/bin`, or `--from FILE`), `register --host claude|codex|cursor|claude-desktop` (OpenBot: prints the values for its MCP screen), then `launch` to sign in to your sites once.
+- **Safe defaults**: every step prints its plan before changing anything, config files get a `.bak` copy, the browser uses its own profile on port 9333 (never an everyday Chrome on 9222), and `~/.dada/computer-use-deny.txt` lists buttons the agent never presses (post, send, delete, pay).
+- **Needs**: Python 3.8+ and a downloadable release. While the dada-computer-use repository is private, give setup the release file with `install --from FILE`.
 
 ## Skills
 

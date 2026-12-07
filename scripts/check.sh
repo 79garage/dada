@@ -44,6 +44,7 @@ bash -n install.sh || { echo "FAIL install.sh syntax"; fail=1; }
 "$python_cmd" -IB scripts/test-chat-context.py || { echo "FAIL automatic Codex chat context tests"; fail=1; }
 "$python_cmd" -IB scripts/test-which-models.py || { echo "FAIL which_models tests"; fail=1; }
 "$python_cmd" -IB scripts/test-local.py || { echo "FAIL dada-local tests"; fail=1; }
+"$python_cmd" -IB scripts/test-computer-use.py || { echo "FAIL computer_use tests"; fail=1; }
 for rule in 'local: on' 'at most 3 files' 'Never:' 'restores the files' 'Fallback ladder' 'Never claim savings'; do
   grep -qF "$rule" skills/dada-local/SKILL.md || { echo "FAIL dada-local lost rule: $rule"; fail=1; }
 done
