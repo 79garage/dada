@@ -98,6 +98,6 @@ check("status lists hosts", c == 0 and "codex: registered" in o, o)
 check("no secrets or tokens printed", "token" not in o.lower() and "key" not in o.lower(), o)
 
 c, o = run("launch", "--help")
-check("launch command exists", c == 0 and "--port" in o, o)
+check("launch command takes several sites", c == 0 and "--port" in o and "URLS" in o.upper(), o)
 print("%d failed" % fails if fails else "all computer_use tests passed")
 sys.exit(1 if fails else 0)

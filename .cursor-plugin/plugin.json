@@ -1,6 +1,6 @@
 {
   "name": "dada",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Lean engineering skills for coding agents: clarify first, size the task, spend tokens only where they pay, and prove every result with evidence.",
   "author": {
     "name": "dada contributors"
