@@ -2,7 +2,7 @@
 
 # dada
 
-[![version](https://img.shields.io/badge/version-2.1.0-blue)](CHANGELOG.md) [English](README.md)
+[![version](https://img.shields.io/badge/version-2.1.1-blue)](CHANGELOG.md) [English](README.md)
 
 พิมพ์งานที่อยากทำเป็นภาษาปกติ Dada จะอ่านโปรเจกต์ ถามเรื่องที่คุณต้องตัดสินใจตั้งแต่ต้น แล้วทำงานพร้อมตรวจผลให้ตามขอบเขตที่ตกลงกัน งานแรกเริ่มได้ด้วยค่าเริ่มต้นทันที
 

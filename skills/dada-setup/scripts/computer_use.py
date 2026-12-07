@@ -7,7 +7,7 @@ Nothing changes without --yes: without it every command only prints what it woul
   computer_use.py status
   computer_use.py install [--from FILE] [--tag v0.7.0] [--yes]
   computer_use.py register --host claude|codex|cursor|claude-desktop|openbot [--port 9333] [--yes]
-  computer_use.py launch [URL] [--port 9333]   (opens dada's own browser on that port, to sign in once)
+  computer_use.py launch [URL ...] [--port 9333]   (dada's own browser, one tab per site to sign in to once)
 
 Files: binary in ~/.dada/bin (DADA_BIN_DIR to change). Every config file edited gets a
 .bak copy first. Never reads or prints keys or tokens.
@@ -247,13 +247,14 @@ def status():
     return 0
 
 
-def launch(url, port):
+def launch(urls, port):
     exe = exe_path()
     if not exe.exists():
         print("not installed yet: run `install` first")
         return 1
     e = dict(os.environ, **server_env(port))
-    return subprocess.run([str(exe), "launch", url], env=e).returncode
+    urls = [u if "://" in u else "https://" + u for u in urls]
+    return subprocess.run([str(exe), "launch"] + urls, env=e).returncode
 
 
 def main():
@@ -269,11 +270,11 @@ def main():
     r.add_argument("--port", type=int, default=9333, help="browser debug port (not 9222, which an everyday Chrome may hold)")
     r.add_argument("--yes", action="store_true")
     l = sub.add_parser("launch")
-    l.add_argument("url", nargs="?", default="https://example.com")
+    l.add_argument("urls", nargs="*", default=["https://example.com"])
     l.add_argument("--port", type=int, default=9333)
     a = ap.parse_args()
     if a.cmd == "launch":
-        return launch(a.url, a.port)
+        return launch(a.urls, a.port)
     if a.cmd == "status":
         return status()
     if a.cmd == "install":

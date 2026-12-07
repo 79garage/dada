@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1
+
+- Browser control setup asks once which sites need a sign-in and opens them all in dada's own browser (`computer_use.py launch site1 site2 ...`, one tab each). The person signs in; dada never sees passwords.
+- Sites added later: dada-computer-use 0.7.1 reports "sign-in needed at <host>", and the agent asks the person to sign in in that window.
+
 ## 2.1.0
 
 Browser control setup. Optional: without a yes in `dada setup`, nothing changes.
