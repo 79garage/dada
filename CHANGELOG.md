@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0
+
+Browser control setup. Optional: without a yes in `dada setup`, nothing changes.
+
+- `dada setup` asks once (with the other setup questions) whether to use dada-computer-use, an MCP server for web pages. Yes: it follows `dada-setup/computer-use.md` (read only then).
+- New `dada-setup/scripts/computer_use.py` (Python 3.8+ standard library, any OS): `status`, `install` (release for this OS into `~/.dada/bin`, or `--from FILE` for a private repo or offline machine), `register --host claude|codex|cursor|claude-desktop|openbot`, and `launch` to sign in once in dada's own browser.
+- Safe by default: every command prints its plan and changes nothing without `--yes`; config files get a `.bak` copy and other servers are kept; invalid JSON is left alone; browser port 9333, never 9222; a deny list (`~/.dada/computer-use-deny.txt`) of post, send, delete and pay buttons; OpenBot gets printed steps, since only its app adds MCP servers.
+- Tests: `scripts/test-computer-use.py` (temporary home, no network), run by `check.sh`. `dada-setup` stays under the size limit and is still not model-listed, so the fixed context is unchanged.
+
 ## 2.0.0
 
 Local AI coder with cloud planning. Optional: without a local server or `local: on`, everything works as in 1.9.

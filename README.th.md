@@ -2,7 +2,7 @@
 
 # dada
 
-[![version](https://img.shields.io/badge/version-2.0.0-blue)](CHANGELOG.md) [English](README.md)
+[![version](https://img.shields.io/badge/version-2.1.0-blue)](CHANGELOG.md) [English](README.md)
 
 พิมพ์งานที่อยากทำเป็นภาษาปกติ Dada จะอ่านโปรเจกต์ ถามเรื่องที่คุณต้องตัดสินใจตั้งแต่ต้น แล้วทำงานพร้อมตรวจผลให้ตามขอบเขตที่ตกลงกัน งานแรกเริ่มได้ด้วยค่าเริ่มต้นทันที
 
@@ -127,6 +127,15 @@ claude.max: claude-fable-5-2
 - **ความปลอดภัย**: เรียกได้เฉพาะ `127.0.0.1` หรือ `localhost` ยกเว้นตั้ง `local.allow_remote: on` ไม่ส่งไฟล์ที่น่าจะมี secret หรือ `.env` ปฏิเสธการแก้ไฟล์นอก ticket และถือคำตอบของ model เป็นข้อมูล ไม่ใช่คำสั่ง
 - **ใช้ได้ทุกเครื่อง**: ใช้แค่ Python 3.8+ standard library บน Windows, macOS, Linux จาก agent ใดก็ได้ที่รันคำสั่ง shell ได้ ChatGPT บนเว็บไม่มี shell จึงทำงานแบบ 1.9
 - **ค่าใช้จ่าย**: ยังไม่ได้วัด Dada จะไม่อ้างว่าประหยัดจนกว่าผล benchmark จริงจะยืนยัน
+
+
+## ควบคุม browser (เลือกได้, 2.1)
+
+`dada setup` ติดตั้ง [dada-computer-use](https://github.com/79garage/dada-computer-use) ให้ได้ด้วย เป็น MCP server ที่ให้ agent เปิด อ่าน และคลิกหน้าเว็บได้ โดยใช้ token น้อยกว่าการส่งภาพหน้าจอมาก
+
+- **ตั้งค่า**: พิมพ์ `dada setup` แล้วตอบว่าใช้ browser control จะรัน `dada-setup/scripts/computer_use.py`: `install` (โหลด release ของ OS นั้นไว้ที่ `~/.dada/bin` หรือใช้ `--from FILE`), `register --host claude|codex|cursor|claude-desktop` (OpenBot จะแสดงค่าที่ต้องกรอกในหน้า MCP), แล้ว `launch` เพื่อ login เว็บที่ใช้ครั้งเดียว
+- **ค่าเริ่มต้นที่ปลอดภัย**: ทุกขั้นแสดงแผนก่อนเปลี่ยนอะไร ไฟล์ config มีสำรอง `.bak` browser ใช้ profile ของตัวเองบน port 9333 (ไม่ชน Chrome ที่ใช้ประจำบน 9222) และมี `~/.dada/computer-use-deny.txt` รายชื่อปุ่มที่ agent ห้ามกด (โพสต์ ส่ง ลบ ชำระเงิน)
+- **ต้องมี**: Python 3.8+ และไฟล์ release ที่ดาวน์โหลดได้ ระหว่างที่ repo dada-computer-use ยังเป็น private ให้ส่งไฟล์ release เองด้วย `install --from FILE`
 
 ## อัปเกรดจาก 1.1
 
