@@ -1,12 +1,20 @@
-<p align="center"><img src="assets/logo.svg" width="160" alt="dada"></p>
+# Dada
 
-# dada
+![Dada workflow: plan, code, verify](assets/dada-banner.png)
 
-[![version](https://img.shields.io/badge/version-2.2.0-blue)](CHANGELOG.md) [ภาษาไทย](README.th.md)
+**Plan the change. Run the checks it needs. Show what passed.**
 
-Describe your coding task in ordinary language. Dada checks the project, asks for any decisions it needs at the start, and works through the agreed changes and checks. Your first task uses built-in defaults.
+Dada is a set of coding skills for Codex, Claude Code, and Cursor. Describe the result you want in plain language. Dada reads the project, raises decisions that need your input, and verifies the agreed changes. You can start with the built-in defaults.
 
-## Install for Codex
+[Install](#install-for-codex) · [Try a first task](#your-first-task) · [Wiki](https://github.com/79garage/dada/wiki) · [ภาษาไทย](README.th.md)
+
+[![version](https://img.shields.io/badge/version-2.2.0-blue)](https://github.com/79garage/dada/releases/latest) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml)
+
+### How Dada chooses tests
+
+Dada checks what the task and CI require before choosing tests for the change. For database-backed work, it checks the setup with a representative test before starting a long run. [See three practical examples](https://github.com/79garage/dada/wiki/Choosing-Tests#english).
+
+Install for Codex
 
 Use a local Git project, Git, Python 3.8 or later, and a Codex version with hooks. Run once in a terminal (Git Bash on Windows):
 
@@ -16,7 +24,7 @@ cd dada
 bash install.sh agents
 ```
 
-If you downloaded the [1.5.0 ZIP](https://github.com/79garage/dada/releases/tag/v1.5.0), extract it and run the installer in the folder containing `install.sh`. Restart Codex, open **Settings → Hooks** (CLI: `/hooks`), and approve **Dada: select project context**. Open your project and type what you want in its normal chat. Codex asks for a fresh review if an update changes the hook. [Codex hook settings](https://developers.openai.com/codex/hooks#review-and-trust-hooks)
+If you downloaded the [release archive](https://github.com/79garage/dada/releases/latest), extract it and run the installer in the folder containing `install.sh`. Restart Codex, open **Settings → Hooks** (CLI: `/hooks`), and approve **Dada: select project context**. Open your project and type what you want in its normal chat. Codex asks for a fresh review if an update changes the hook. [Codex hook settings](https://developers.openai.com/codex/hooks#review-and-trust-hooks)
 
 ## Other agents
 

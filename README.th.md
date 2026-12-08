@@ -1,12 +1,22 @@
-<p align="center"><img src="assets/logo.svg" width="160" alt="dada"></p>
+# Dada
 
-# dada
+![ขั้นตอนของ Dada จากวางแผน เขียนโค้ด ไปจนถึงตรวจผล](assets/dada-banner.png)
 
-[![version](https://img.shields.io/badge/version-2.2.0-blue)](CHANGELOG.md) [English](README.md)
+**ตกลงก่อนแก้ เลือกเทสต์ให้ตรงงาน แล้วบอกว่าตรวจอะไรผ่าน**
 
-พิมพ์งานที่อยากทำเป็นภาษาปกติ Dada จะอ่านโปรเจกต์ ถามเรื่องที่คุณต้องตัดสินใจตั้งแต่ต้น แล้วทำงานพร้อมตรวจผลให้ตามขอบเขตที่ตกลงกัน งานแรกเริ่มได้ด้วยค่าเริ่มต้นทันที
+Dada เป็นชุดสกิลช่วยเขียนโค้ดสำหรับ Codex, Claude Code และ Cursor พิมพ์ผลที่อยากได้ด้วยภาษาปกติ Dada จะอ่านโปรเจกต์ ถามเฉพาะเรื่องที่ต้องให้คุณตัดสินใจ แล้วลงมือแก้และตรวจผลตามขอบเขตที่ตกลง งานแรกเริ่มได้ด้วยค่าเริ่มต้น
 
-## ติดตั้งสำหรับ Codex
+[ติดตั้ง](#install-codex) · [ลองงานแรก](#first-task) · [Wiki](https://github.com/79garage/dada/wiki#thai) · [English](README.md)
+
+[![version](https://img.shields.io/badge/version-2.2.0-blue)](https://github.com/79garage/dada/releases/latest) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml)
+
+### Dada เลือกเทสต์อย่างไร
+
+Dada อ่านเกณฑ์ของงานและ CI ก่อนเลือกเทสต์ตามสิ่งที่เปลี่ยน ส่วนงานที่ใช้ฐานข้อมูลจะลองเทสต์ตัวแทนเพื่อเช็กความพร้อมก่อนรันชุดยาว [ดูตัวอย่างการเลือกเทสต์](https://github.com/79garage/dada/wiki/Choosing-Tests#thai) · [Hi Tech Updates](https://www.facebook.com/hi.tech.updates)
+
+<a name="install-codex"></a>
+
+ติดตั้งสำหรับ Codex
 
 ใช้กับโปรเจกต์ Git บนเครื่องที่มี Python 3.8 ขึ้นไป และ Codex รุ่นที่รองรับ hooks เปิดเทอร์มินัลแล้วรันครั้งเดียว (บน Windows ใช้ Git Bash)
 
@@ -16,11 +26,13 @@ cd dada
 bash install.sh agents
 ```
 
-ถ้าดาวน์โหลด [ZIP รุ่น 1.5.0](https://github.com/79garage/dada/releases/tag/v1.5.0) ให้แตกไฟล์แล้วรันตัวติดตั้งจากโฟลเดอร์ที่มี `install.sh` จากนั้นเปิด Codex ใหม่ ไปที่ **Settings → Hooks** (ใน CLI ใช้ `/hooks`) แล้วอนุมัติ **Dada: select project context** ครั้งเดียว เปิดโปรเจกต์ที่ต้องการแล้วพิมพ์งานในแชตปกติได้เลย ถ้าอัปเดตแล้วโค้ด hook เปลี่ยน Codex จะให้ตรวจอีกครั้ง [คู่มือการอนุมัติ hook](https://developers.openai.com/codex/hooks#review-and-trust-hooks)
+ถ้าดาวน์โหลด [ไฟล์จากหน้า Release](https://github.com/79garage/dada/releases/latest) ให้แตกไฟล์แล้วรันตัวติดตั้งจากโฟลเดอร์ที่มี `install.sh` จากนั้นเปิด Codex ใหม่ ไปที่ **Settings → Hooks** (ใน CLI ใช้ `/hooks`) แล้วอนุมัติ **Dada: select project context** ครั้งเดียว เปิดโปรเจกต์ที่ต้องการแล้วพิมพ์งานในแชตปกติได้เลย ถ้าอัปเดตแล้วโค้ด hook เปลี่ยน Codex จะให้ตรวจอีกครั้ง [คู่มือการอนุมัติ hook](https://developers.openai.com/codex/hooks#review-and-trust-hooks)
 
 ## ติดตั้งสำหรับโปรแกรมอื่น
 
 สำหรับ Claude Code ให้พิมพ์ `/plugin marketplace add 79garage/dada` และ `/plugin install dada@dada` ใน Claude Code ถ้าติดตั้งจากไฟล์ ให้รัน `bash install.sh claude hook` สำหรับ Claude Code หรือ `bash install.sh cursor` สำหรับ Cursor แล้วเปิดโปรแกรมใหม่
+
+<a name="first-task"></a>
 
 ## ลองสั่งงานแรก
 
