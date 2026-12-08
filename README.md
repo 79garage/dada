@@ -6,7 +6,7 @@
 
 [![version](https://img.shields.io/badge/version-2.2.0-blue)](https://github.com/79garage/dada/releases/latest) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[Install](#installation) · [First task](#your-first-task) · [Skills](#skills) · [Wiki](https://github.com/79garage/dada/wiki) · [ภาษาไทย](README.th.md)
+[Install](#install-for-codex) · [First task](#your-first-task) · [Skills](#skills) · [Wiki](https://github.com/79garage/dada/wiki) · [ภาษาไทย](README.th.md)
 
 ---
 

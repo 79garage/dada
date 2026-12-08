@@ -6,7 +6,7 @@
 
 [![version](https://img.shields.io/badge/version-2.2.0-blue)](https://github.com/79garage/dada/releases/latest) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[ติดตั้ง](#การติดตั้ง) · [งานแรก](#ลองสั่งงานแรก) · [สกิล](#สกิลทั้งหมด) · [Wiki](https://github.com/79garage/dada/wiki#thai) · [English](README.md)
+[ติดตั้ง](#install-codex) · [งานแรก](#ลองสั่งงานแรก) · [สกิล](#สกิลทั้งหมด) · [Wiki](https://github.com/79garage/dada/wiki#thai) · [English](README.md)
 
 ---
 
@@ -100,7 +100,7 @@ bash install.sh cursor
 
 งานที่ระบุครบแบบนี้ Dada ลงมือได้เลย แล้วจะบอกว่าแก้ตรงไหน ใช้อะไรตรวจ และได้ผลอย่างไร ใน Codex พิมพ์เฉพาะงานที่ต้องการได้เลย ส่วน Claude Code ที่ติดตั้งแบบ plugin สามารถเรียก `/dada:dada-go` ได้
 
-ถ้าจะปล่อยให้ทำงานจนจบ ให้บอกด้วยว่าอยากเห็นผลอะไร
+ถ้าจะปล่อยให้ทำงานจนจบ ให้บอกด้วยว่าอยากเห็นผลอะไร เช่น
 
 ### งานที่ทำจนจบ
 
