@@ -33,6 +33,8 @@ for f in skills/*/SKILL.md; do
   cmp "$f" "$test_home/.claude/$f"
   cmp "$f" "$test_home/.agents/$f"
 done
+cmp skills/dada-go/verification.md "$test_home/.claude/skills/dada-go/verification.md"
+cmp skills/dada-go/verification.md "$test_home/.agents/skills/dada-go/verification.md"
 [ ! -e "$skills/dada" ]
 grep -qx 'short replies; works with dada config' "$skills/i-have-adhd/SKILL.md"
 shopt -s nullglob
@@ -74,6 +76,7 @@ for old_revision in 7612ba3 a7dc0e9; do
   git archive "$old_revision" skills | tar -x -C "$upgrade_home/.agents"
   HOME="$upgrade_home" CODEX_HOME="$upgrade_home/.codex" bash install.sh agents
   for f in skills/*/SKILL.md; do cmp "$f" "$upgrade_home/.agents/$f"; done
+  cmp skills/dada-go/verification.md "$upgrade_home/.agents/skills/dada-go/verification.md"
   [ -f "$upgrade_home/.agents/skills/dada-go/scripts/chat_context.py" ]
   [ -f "$upgrade_home/.codex/hooks.json" ]
 done
@@ -87,6 +90,7 @@ done
 )
 grep '^{' "$trial/manual-output" | "$python_cmd" -I -c 'import json,sys; assert json.load(sys.stdin)["hooks"][0]["command"] == sys.argv[1]' 'sh "$HOME/.dada/hooks/session-start.sh"'
 [ -f "$trial/manual/.cursor/skills/dada-go/SKILL.md" ]
+cmp skills/dada-go/verification.md "$trial/manual/.cursor/skills/dada-go/verification.md"
 [ ! -e "$trial/manual/.claude/settings.json" ]
 [ ! -e "$trial/manual/.codex/hooks.json" ]
 

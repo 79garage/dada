@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0
+
+- `dada-go` centralizes verification for planning, features, testing and review. Check required gates first, choose tests from the diff and risk, and preflight database-backed environments before long runs.
+- Record which revisions and environments produced the evidence. Compare failures by test name and cause, reuse coverage only when it still applies, and verify required checks and approvals before merge. Review can run alongside tests when the project allows it.
+- Quote skill descriptions with embedded colons so YAML loaders can read them.
+
 ## 2.1.1
 
 - Browser control setup asks once which sites need a sign-in and opens them all in dada's own browser (`computer_use.py launch site1 site2 ...`, one tab each). The person signs in; dada never sees passwords.

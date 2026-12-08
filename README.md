@@ -2,7 +2,7 @@
 
 # dada
 
-[![version](https://img.shields.io/badge/version-2.1.1-blue)](CHANGELOG.md) [ภาษาไทย](README.th.md)
+[![version](https://img.shields.io/badge/version-2.2.0-blue)](CHANGELOG.md) [ภาษาไทย](README.th.md)
 
 Describe your coding task in ordinary language. Dada checks the project, asks for any decisions it needs at the start, and works through the agreed changes and checks. Your first task uses built-in defaults.
 

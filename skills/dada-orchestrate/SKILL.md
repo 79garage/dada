@@ -1,6 +1,6 @@
 ---
 name: dada-orchestrate
-description: Multi-step, unclear or cross-role work: clarify, brief, dispatch, verify, report.
+description: 'Multi-step, unclear or cross-role work: clarify, brief, dispatch, verify, report.'
 ---
 
 # dada orchestrate

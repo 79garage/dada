@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Use the project's existing test framework, file layout, naming, and helpers. Do not add a new test library without asking.
 
+Apply [Verification](../dada-go/verification.md) when selecting tests, setting up integration runs and recording results. Compare failures to the base when deciding whether the change introduced them.
+
 ## Where to test
 
 Test through public seams (exported function, module API, HTTP endpoint, CLI, UI as the user sees it). Pick the highest seam that is still fast and deterministic. Tests must survive a refactor that keeps behavior.

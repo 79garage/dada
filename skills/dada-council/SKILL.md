@@ -1,6 +1,6 @@
 ---
 name: dada-council
-description: Hard-logic mode: deeper reasoning or two independent model views plus a proof-by-run check, for high-stakes decisions.
+description: 'Hard-logic mode: deeper reasoning or two independent model views plus a proof-by-run check, for high-stakes decisions.'
 disable-model-invocation: true
 ---
 
