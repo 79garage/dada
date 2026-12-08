@@ -1,0 +1,9 @@
+# Code ownership for Dada
+# All files are owned by the repository maintainer
+* @79garage
+
+# Critical security and workflow files require extra review
+/.github/workflows/ @79garage
+/SECURITY.md @79garage
+/.github/dependabot.yml @79garage
+/.github/CODEOWNERS @79garage
