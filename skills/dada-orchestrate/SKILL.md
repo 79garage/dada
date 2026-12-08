@@ -22,7 +22,7 @@ Write one brief per deliverable with the template in `brief.md` (read it once pe
 
 ## Dispatch
 - Teammates (other agents or people the host can reach by role) only if config has `team: on`: read `teams.md`. Otherwise use local `dada-go` workers, or do the work yourself.
-- Split only if parts are independent and files do not overlap. Max 3 concurrent workers (1 with `# profile: economy`). S and M work: no workers.
+- Run workers concurrently only when parts are independent and files do not overlap. Queue dependent parts in brief order. Max 3 concurrent workers (1 with `# profile: economy`). S and M work: no workers.
 - With `local: on` in config, `dada-go` may hand clear M/L code tickets to a local model (`../dada-local/SKILL.md`); review its diffs like any worker's.
 - Every worker brief says `mode: worker` (worker mode in `../dada-go/SKILL.md`).
 - Local workers get a model tier per role (explore = small, code = medium, design or review = large), resolved for this host as in `../dada-go/budget.md`.

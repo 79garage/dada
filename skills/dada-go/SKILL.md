@@ -12,7 +12,7 @@ Safe changes, every size: before editing, trace the impact (callers, dependencie
 
 Known path or small repo: read directly; else search first. Read line ranges; skip generated, vendor, lockfiles. Batch independent reads and edits. L wide searches: a small-model helper, result under 150 words. Between phases: `/compact`.
 
-Worker mode (brief says `mode: worker`): no questions to the user, no scope growth, no sub-orchestration or extra subagents; send doubts and blockers back with evidence and options; skip the start line; report Done, Evidence, Open.
+Choose a role: Direct when asked to do the work yourself, Dispatcher when asked to assign it, Worker mode only for a `mode: worker` brief addressed to you. For team roles, saved handoffs or unclear ownership, read [Role and handoff](../dada-orchestrate/brief.md). For card work, keep changes within the card and report unrelated findings separately.
 
 Reply in the user's language. A clear, reversible task in one or two files (S): one targeted check, short result. A requested plan, advice or artifact is the deliverable.
 
