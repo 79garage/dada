@@ -12,7 +12,7 @@
 
 ## Why Dada
 
-Dada is a set of coding skills for Codex, Claude Code, and Cursor. Describe the result you want in plain language. Dada reads the project, raises decisions that need your input, and verifies the agreed changes.
+Dada is a set of coding skills for Codex, Claude Code, and Cursor. Describe the result you want in plain language. Dada reads the project, raises decisions that need your input, and verifies the agreed changes. You can start with the built-in defaults.
 
 **Before Dada:**
 ```
@@ -24,7 +24,7 @@ Agent: Changed "Recieve" to "Receive" [ends without verification]
 ```
 You: Fix the typo on the signup button
 Agent: Changed "Recieve" to "Receive"
-Evidence: npm test signup → 14 passed, button label assertion passed
+Evidence: button label assertion passed
 ```
 
 - **Decides what needs your input** — factual questions are resolved from code; product decisions are grouped into one message with recommendations
@@ -35,14 +35,9 @@ Evidence: npm test signup → 14 passed, button label assertion passed
 
 ---
 
-## Installation
+## Install for Codex
 
-Dada works with Codex, Claude Code, and Cursor. Use a local Git project with Python 3.8 or later.
-
-<details>
-<summary><strong>Install for Codex</strong></summary>
-
-Run once in a terminal (Git Bash on Windows):
+Use a local Git project, Git, Python 3.8 or later, and a Codex version with hooks. Run once in a terminal (Git Bash on Windows):
 
 ```bash
 git clone https://github.com/79garage/dada.git
@@ -50,17 +45,9 @@ cd dada
 bash install.sh agents
 ```
 
-If you downloaded the [release archive](https://github.com/79garage/dada/releases/latest), extract it and run the installer from the folder containing `install.sh`.
+If you downloaded the [release archive](https://github.com/79garage/dada/releases/latest), extract it and run the installer in the folder containing `install.sh`. Restart Codex, open **Settings → Hooks** (CLI: `/hooks`), and approve **Dada: select project context**. Open your project and type what you want in its normal chat. Codex asks for a fresh review if an update changes the hook. [Codex hook settings](https://developers.openai.com/codex/hooks#review-and-trust-hooks)
 
-After installation:
-1. Restart Codex
-2. Open **Settings → Hooks** (CLI: `/hooks`)
-3. Approve **Dada: select project context** once
-4. Open your project and type what you want in its normal chat
-
-Codex asks for a fresh review if an update changes the hook. [Codex hook settings](https://developers.openai.com/codex/hooks#review-and-trust-hooks)
-
-</details>
+## Other agents
 
 <details>
 <summary><strong>Install for Claude Code</strong></summary>
@@ -97,11 +84,6 @@ Then restart Cursor.
 
 </details>
 
-**Requirements:**
-- Git
-- Python 3.8 or later
-- A Git repository or workspace folder containing Git repositories
-
 ---
 
 ## Your first task
@@ -114,11 +96,12 @@ Fix the spelling of "Recieve" on the signup button and check the result.
 
 For a clear change like this, Dada goes straight to work. You get what changed and the check that proved it. Codex users can just type the request. In Claude Code, the explicit plugin command is `/dada:dada-go`.
 
+For a job you want to leave running, tell Dada what counts as done.
+
 ### Unattended run
 
 ```
-Add a CSV export to the orders screen. Ask me up front about any product decisions, 
-then work through implementation and tests until the export is verified.
+Add a CSV export to the orders screen. Ask me up front about any product decisions, then work through implementation and tests until the export is verified.
 ```
 
 Dada reads enough of the project to resolve factual questions itself. It groups the decisions you own into one opening message, normally up to three questions, each with a recommendation. For a large or high-risk change it includes the proposed scope and checks in the same message. Once you settle those choices or delegate them, it handles routine implementation decisions, retries recoverable failures, and verifies the result. A new material decision, missing access, or an external action outside that scope can still require your input.
@@ -148,20 +131,29 @@ For detailed workflow descriptions, see the [Wiki](https://github.com/79garage/d
 
 ## Evidence: Measured token usage
 
-Dada's effectiveness has been measured in controlled trials. These are real measurements, not estimates.
-
 ### Claude Code measurement (December 2026)
 
-We ran two tasks twice per setup with `claude -p` on Sonnet, each setup in its own empty config. Task S was a one-line bug fix; task M was a small feature with a test. All 12 runs passed hidden tests.
+On 6 December 2026 we ran two tasks twice per setup with `claude -p` on Sonnet, each setup in its own empty config: no skills, Dada 1.6.2, and pstack. S was a one-line bug fix and M a small feature with a test. All 12 runs passed hidden tests. Medians:
 
-| Task | Setup | Median cost | Total tokens | vs no skills |
+| Task | Setup | Cost | Total tokens | vs no skills |
 | --- | --- | ---: | ---: | ---: |
-| S | No skills | $0.041 | 91.7k | — |
-| S | Dada 1.7.0 | $0.037 | — | −9% |
-| M | No skills | $0.085 | 163.3k | — |
-| M | Dada 1.7.0 | $0.082 | — | −3% |
+| S | No skills | $0.041 | 91.7k | |
+| S | Dada | $0.042 | 92.4k | +3% |
+| S | pstack | $0.072 | 132.0k | +76% |
+| M | No skills | $0.084 | 163.3k | |
+| M | Dada | $0.092 | 204.0k | +9% |
+| M | pstack | $0.111 | 203.7k | +31% |
 
-**Interpretation:** Dada 1.7.0 no longer costs more than no skills for small and medium tasks where no Dada skill was invoked. The difference is within run-to-run noise, so we report "no longer costs more" rather than claiming savings. This measures the cost of having Dada installed, not of running its playbooks. Large tasks are not measured yet.
+Dada cost slightly more than no skills, not less. No run invoked a Dada skill, so the difference came from the startup line and the skill listing that ride along on every turn, plus turn count (M: 15.5 turns with Dada, 14 without). The two Dada M runs cost $0.077 and $0.106, so a few percent is within run-to-run noise. Earlier "cheaper than plain Claude" figures for 1.5 and 1.6 came from a cost simulation, not from runs, and this measurement does not support them. L tasks are not measured yet.
+
+1.7.0 removed the default startup line and fixed the two habits that added turns (hidden test failures, search before every read). Re-measured the same way, median of 3 runs, all passed:
+
+| Task | No skills | Dada 1.7.0 | pstack |
+| --- | ---: | ---: | ---: |
+| S | $0.041 | $0.037 (−9%) | +66% |
+| M | $0.085 | $0.082 (−3%) | +34% |
+
+Turns and tool calls were the same as with no skills. The Dada difference is within run-to-run noise, so the honest reading is "no longer costs more", not "saves". No run invoked a Dada skill, so this measures the cost of having Dada installed, not of its playbooks.
 
 ### Codex benchmark (1.5.0 preview)
 
@@ -180,7 +172,7 @@ Total tokens fell 72.5% across all attempts and 70.1% on the five jointly succes
 - These counts measure tokens, not money or subscription quota
 - Dada does not claim savings until real benchmarks consistently show them
 
-For complete methodology, task descriptions, and per-run evidence, see [examples/README.md](examples/README.md#claude-code-measurement).
+For complete methodology, task descriptions, and per-run evidence, see [examples/README.md](examples/README.md#ordinary-codex-chat).
 
 ---
 
@@ -239,18 +231,14 @@ Replies are always short bullets, never long paragraphs: the result on line 1, t
 
 ```
 Added CSV export to the orders page.
-
-Done
-- orders/export.ts: new toCsv(); OrdersPage.tsx: Export button
-
-Evidence
-- npm test orders → 14 passed (2 new)
+**Done**
+- `orders/export.ts`: new `toCsv()`; `OrdersPage.tsx`: Export button
+**Evidence**
+- `npm test orders` → 14 passed (2 new)
 - Exported 3 sample orders; totals match the screen
-
-Open
+**Open**
 - Not tried with more than 10,000 orders
-
-You
+**You**
 - Choose: semicolon or comma separator for Excel users
 ```
 

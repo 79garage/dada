@@ -2,11 +2,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in Dada, please report it privately through GitHub's security advisory feature:
-
-1. Go to the [Security tab](https://github.com/79garage/dada/security/advisories/new) of this repository
-2. Click "Report a vulnerability"
-3. Provide details about the vulnerability
+If you discover a security vulnerability in Dada, please report it privately using [GitHub's private vulnerability reporting](https://github.com/79garage/dada/security/advisories/new). This link opens the private report form where you can provide details about the vulnerability.
 
 **Please do not** open a public issue for security vulnerabilities.
 
