@@ -14,7 +14,7 @@ Dada is a set of coding skills for Codex, Claude Code, and Cursor. Describe the 
 
 Dada checks what the task and CI require before choosing tests for the change. For database-backed work, it checks the setup with a representative test before starting a long run. [See three practical examples](https://github.com/79garage/dada/wiki/Choosing-Tests#english).
 
-Install for Codex
+## Install for Codex
 
 Use a local Git project, Git, Python 3.8 or later, and a Codex version with hooks. Run once in a terminal (Git Bash on Windows):
 
