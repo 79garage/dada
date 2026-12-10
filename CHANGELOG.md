@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.1
+
+- New `skills/dada-local/delegation.md`: how to split and brief local tickets and what to check after a local result. On top of the ticket gate it adds about 200 changed lines per ticket, a ticket prompt within about half of `local.context`, ordering by dependency, and a cheap checklist after the result (diff scope, fake completion, hard-coded hosts or secrets, locked tests, real run).
+- `dada-local` and `dada-orchestrate` point to it. Documentation only; no code or behavior change.
+
 ## 2.2.0
 
 - `dada-go` centralizes verification for planning, features, testing and review. Check required gates first, choose tests from the diff and risk, and preflight database-backed environments before long runs.

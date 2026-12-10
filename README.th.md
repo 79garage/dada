@@ -4,7 +4,7 @@
 
 **ตกลงก่อนแก้ เลือกเทสต์ให้ตรงงาน แล้วบอกว่าตรวจอะไรผ่าน**
 
-[![version](https://img.shields.io/badge/version-2.2.0-blue)](https://github.com/79garage/dada/releases/latest) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![version](https://img.shields.io/badge/version-2.2.1-blue)](https://github.com/79garage/dada/releases/latest) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [ติดตั้ง](#install-codex) · [งานแรก](#ลองสั่งงานแรก) · [สกิล](#สกิลทั้งหมด) · [Wiki](https://github.com/79garage/dada/wiki#thai) · [English](README.md)
 
