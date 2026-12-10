@@ -17,6 +17,7 @@ Used only when config has `local: on` and a `local.coder` model. Without them da
 1. Write the ticket as JSON with the template in `../dada-go/tickets.md`.
 2. Run `python3 scripts/local_run.py <ticket.json> --project <repo root>` from this folder. It sends only the listed files to the local server, applies edits only to them, runs the test, retries once with the full error, and restores the files if it still fails.
 3. Read the JSON result. `done`: review the diff like any author's work before accepting it. `fallback`: files are already restored; follow the ladder below.
+4. Before splitting tickets and after a local result, use `delegation.md`: sizing, ticket brief and the checks before accepting.
 
 ## Fallback ladder, per ticket
 1. `test:` or edit errors after the script's retry: split the ticket into smaller ones and run them once.
