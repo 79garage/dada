@@ -19,16 +19,24 @@ from zipfile import ZipFile, BadZipFile
 
 
 SKILL = Path(__file__).resolve().parents[1]
-VERSION = "0.0.2"
+VERSION = "0.0.3"
 RULE = ("## Dada\n\n"
         "- For software work in this workspace, including reviews, use the installed "
         "`dada` skill before reading code or making changes. If a Skill tool is available, "
         "invoke `dada` with it. Otherwise read `{path}/skills/dada/SKILL.md`. "
         "Skip this rule for unrelated questions and setup itself.\n")
-FILES = {"SKILL.md", "references/local.md", "references/setup.md", "scripts/setup.py"}
+FILES = {"SKILL.md", "references/local.md", "references/review.md", "references/setup.md", "scripts/setup.py"}
 PREVIOUS = {
-    "SKILL.md": "7b9ec44eb7f26cccd2a8554e69f77bf6fab4f22543c72c06ede83327f7365316",
-    "references/local.md": "ac2650e6a2591d22e41a5ec42a1e9bc84242ff19a5234afcda9afc3fae3504cb",
+    "0.0.1": {
+        "SKILL.md": "7b9ec44eb7f26cccd2a8554e69f77bf6fab4f22543c72c06ede83327f7365316",
+        "references/local.md": "ac2650e6a2591d22e41a5ec42a1e9bc84242ff19a5234afcda9afc3fae3504cb",
+    },
+    "0.0.2": {
+        "SKILL.md": "dd2620ed78597a51ee3c18b6bd8c538aad11deadcba0257cecdc8c0fa9e8e0d8",
+        "references/local.md": "c4cc72d46fef161d2c3316cb90e9db260026c7325a9367577c6baef627bac70d",
+        "references/setup.md": "3651f9fd33d5b47f19282bf24a9343913ee22eec6b87f9326b2424c2aac2317f",
+        "scripts/setup.py": "3bf547c9e656120fe030c7d0b1a5b2c0b904bcba132bb8e2e5ddcec7a4cb4fef",
+    },
 }
 INSTALLER = "LocalCodeSearch-Setup-0.0.1-win-x64.exe"
 PILOT_ZIP = "SugarBot-Pilot-0.0.1-win-x64.zip"
@@ -94,9 +102,11 @@ def install_skill(directory, upgrade):
         current = contents(destination)
         if current == source:
             return "unchanged"
-        require(upgrade and current == PREVIOUS and not (destination / "scripts").exists(),
-                "skill-conflict")
-        backup = plain(destination.parent.parent / ".dada-backup-0.0.1")
+        version = next((v for v, files in PREVIOUS.items() if current == files), None)
+        require(upgrade and version, "skill-conflict")
+        if version == "0.0.1":
+            require(not (destination / "scripts").exists(), "skill-conflict")
+        backup = plain(destination.parent.parent / f".dada-backup-{version}")
         require(not backup.exists(), "backup-exists")
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".dada-stage-") as folder:
@@ -107,7 +117,7 @@ def install_skill(directory, upgrade):
             shutil.copyfile(SKILL / relative, path)
         require(contents(staged) == source, "copy-failed")
         if backup:
-            require(contents(destination) == PREVIOUS, "skill-changed")
+            require(contents(destination) == current, "skill-changed")
             destination.rename(backup)
         try:
             require(not destination.exists(), "skill-conflict")
@@ -359,7 +369,7 @@ def check_search(args, root, ref):
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--install-to", type=Path, metavar="SKILLS_DIR", help="Install just the dada directory")
-    parser.add_argument("--upgrade", action="store_true", help="Back up and replace only a pristine 0.0.1 copy")
+    parser.add_argument("--upgrade", action="store_true", help="Back up and replace an unmodified 0.0.1 or 0.0.2 copy")
     parser.add_argument("--auto", action="store_true", help="Add one workspace instruction for coding tasks")
     parser.add_argument("--project", type=Path, help="Exact authorized local Git worktree root")
     parser.add_argument("--connect", action="store_true", help="Allow indexing the specified root if missing")

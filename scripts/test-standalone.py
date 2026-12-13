@@ -106,6 +106,7 @@ class FirstRun(unittest.TestCase):
         self.assertEqual(set(setup.contents(SKILL)), setup.FILES)
         text = (SKILL / "SKILL.md").read_text(encoding="utf8")
         self.assertLess(len(text.encode()), 3000)
+        self.assertLessEqual(len(text.split()), 323)
         self.assertTrue(text.startswith("---\nname: dada\ndescription: "))
         self.assertIn('version: "' + setup.VERSION + '"', text)
         self.assertEqual(list(SKILL.rglob("SKILL.md")), [SKILL / "SKILL.md"])
@@ -178,17 +179,60 @@ class FirstRun(unittest.TestCase):
         self.cli("--install-to", self.home / ".agents/skills", "--auto", code=1)
         self.assertFalse((self.home / "AGENTS.md").exists())
 
-    def test_upgrade_from_release(self):
+    def install_release(self, version):
         dest = self.skills / "dada"
-        for name in ("SKILL.md", "references/local.md"):
+        tree = f"skill-v{version}:standalone/dada"
+        names = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", tree], cwd=ROOT)
+        for name in names.decode().splitlines():
             path = dest / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(subprocess.check_output(["git", "show", "skill-v0.0.1:standalone/dada/" + name], cwd=ROOT))
+            path.write_bytes(subprocess.check_output(["git", "show", tree + "/" + name], cwd=ROOT))
+        return dest
+
+    def test_upgrade_from_release(self):
+        dest = self.install_release("0.0.1")
+        before = setup.contents(dest)
         self.cli("--install-to", self.skills, code=1)
         self.cli("--install-to", self.skills, "--upgrade")
-        self.assertEqual(setup.contents(self.skills.parent / ".dada-backup-0.0.1"), setup.PREVIOUS)
+        self.assertEqual(setup.contents(self.skills.parent / ".dada-backup-0.0.1"), before)
         self.assertEqual(setup.contents(dest), setup.contents(SKILL))
         self.assertEqual(self.cli("--install-to", self.skills, "--upgrade")["skill"], "unchanged")
+
+    def test_upgrade_from_002(self):
+        dest = self.install_release("0.0.2")
+        before = setup.contents(dest)
+        rules = self.project / "AGENTS.md"
+        data = setup.RULE.format(path=".agents").encode()
+        rules.write_bytes(data)
+        self.cli("--install-to", self.skills, code=1)
+        args = ("--install-to", self.skills, "--upgrade", "--auto")
+        self.assertEqual(self.cli(*args)["skill"], "upgraded-with-backup")
+        self.assertEqual(self.cli(*args)["skill"], "unchanged")
+        self.assertEqual(rules.read_bytes(), data)
+        self.assertEqual(setup.contents(self.skills.parent / ".dada-backup-0.0.2"), before)
+        self.assertEqual(setup.contents(dest), setup.contents(SKILL))
+        self.assertTrue((dest / "references/review.md").is_file())
+
+    def test_upgrade_keeps_modified_002(self):
+        dest = self.install_release("0.0.2")
+        with (dest / "references/local.md").open("ab") as handle:
+            handle.write(b"local edits")
+        before = setup.contents(dest)
+        result = self.cli("--install-to", self.skills, "--upgrade", code=1)
+        self.assertEqual(result["blocked"], "skill-conflict")
+        self.assertEqual(setup.contents(dest), before)
+        self.assertFalse((self.skills.parent / ".dada-backup-0.0.2").exists())
+
+    def test_upgrade_keeps_existing_backup(self):
+        dest = self.install_release("0.0.2")
+        before = setup.contents(dest)
+        backup = self.skills.parent / ".dada-backup-0.0.2"
+        backup.mkdir()
+        (backup / "keep").write_bytes(b"other backup")
+        result = self.cli("--install-to", self.skills, "--upgrade", code=1)
+        self.assertEqual(result["blocked"], "backup-exists")
+        self.assertEqual((backup / "keep").read_bytes(), b"other backup")
+        self.assertEqual(setup.contents(dest), before)
 
     def test_redirect_refused(self):
         external = self.home / "elsewhere"

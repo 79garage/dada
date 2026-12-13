@@ -5,7 +5,7 @@ Use the current agent and its permissions. Never switch models, grant access, in
 ## Activate once
 
 - In OpenBot, use the shared skill named exactly `dada`. Inspect the target with `read_agent` and match `list_local_skills` and `read_local_skill`. Install the selected revision with `install_local_skill` only if requested and missing or outdated. Enable with `set_skill_enabled` only if requested and disabled. Recheck the target. Do not write into managed folders by hand.
-- Other hosts can run the verified bundle's helper with `--install-to "SKILLS_DIR"` for one supported scope. A second run is a no-op. Add `--upgrade` only for an authorized upgrade from the unchanged 0.0.1 folder. It keeps a sibling of the skills directory named `.dada-backup-0.0.1`. Keep conflicts, older subskills and hooks intact. Report possible duplicate triggers. Reload skills if needed.
+- Other hosts can run the verified bundle's helper with `--install-to "SKILLS_DIR"` for one scope. A repeat is a no-op. Use `--upgrade` only for an authorized upgrade from an unchanged 0.0.1 or 0.0.2. The helper keeps `.dada-backup-<old version>` next to the skills directory. Leave conflicts, older subskills and hooks intact. Report overlapping triggers. Reload skills if needed.
 
 ## Automatic use
 

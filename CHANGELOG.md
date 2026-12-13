@@ -1,5 +1,11 @@
 # Changelog
 
+## Standalone skill 0.0.3
+
+- Verify existing behavior first. Reuse project code and platform features before adding dependencies. Check all affected callers and preserve safeguards.
+- Load review, audit and deferred-work guidance on demand. Distinguish genuine limitations from examples and keyboard shortcuts. Report missing triggers explicitly.
+- Upgrade unchanged 0.0.1 or 0.0.2 copies with separate backups. Preserve edits, conflicting backups and existing workspace rules. The multi-skill plugin is unchanged.
+
 ## Standalone skill 0.0.2
 
 - Set up one `dada` skill. Inspect a project without installing tools or registering it by default. Optionally enable one coding rule in a supported workspace.

@@ -1,24 +1,23 @@
 ---
 name: dada
-description: "Use for software tasks even when Dada isn't named. Set up a project, plan, implement, debug, test, review or hand off code. ตั้งค่าโปรเจกต์ แก้บั๊ก เพิ่มฟีเจอร์ ตรวจโค้ดและทดสอบ"
+description: "Use for software tasks even without naming Dada. Plan, code, debug, refactor, test, review, audit or hand off. ตั้งค่าโปรเจกต์ แก้บั๊ก ทดสอบ ตรวจโค้ดและหนี้ทางเทคนิค"
 metadata:
-  version: "0.0.2"
+  version: "0.0.3"
 ---
 
 # Dada
 
-Use the user's language. Respect scope, budget and local-only rules. On setup, upgrade or a readiness request, follow [first run](references/setup.md). Ordinary tasks need no setup. Never install or index as a side effect of coding.
+Use the user's language. Honor scope, budget and local-only rules. Use [first run](references/setup.md) only for setup, upgrades or readiness. Never assume permission to install, index, delete data, publish or deploy.
 
-1. Identify the outcome, scope and checks. Answer questions directly. For plans or reviews, leave files unchanged unless asked. Clarify only decisions that affect the result or authority.
-2. Verify the workspace, branch and existing edits. Read known lines directly. For unfamiliar code, search within scope and trace callers. For configured Local Code Search or SugarBot Pilot, consult [local.md](references/local.md) as needed. Otherwise use project search or Git. Respect pauses and exclusions on every route.
-3. Do small fixes directly. Plan dependencies for larger changes. Preserve unrelated edits. For schemas, permissions, money or public contracts, check edge cases and rollback before changing anything. Never infer permission to publish, delete data or deploy.
-4. Follow the relevant path:
-   - Bug or flaky test: reproduce, isolate the cause, prove a regression test fails before and passes after.
-   - Feature: complete one observable behavior at a time. Refactor: compare behavior before and after.
-   - Performance: compare equal work, inputs and quality. Claim only measured gains.
-   - Review: cite location, failing input, expected and actual behavior. Separate inference from runs.
-5. Run required checks on the final change. Test the affected entry point and a failure case. Recheck stale evidence. If two attempts fail, revisit assumptions before retrying.
+1. For reviews, audits or debt, read [review.md](references/review.md) before inspecting code. Keep plans and reports read-only unless asked. Define success and checks. Answer directly. Clarify only consequential decisions.
+2. Verify workspace, branch and edits. Read known lines directly. Trace affected callers, exports, config, fixtures and tests. Search within scope using Git, project tools or [configured Local Code Search and SugarBot Pilot](references/local.md). Respect pauses and exclusions.
+3. If requirements are met, verify and stop. Prefer project code, then the platform or standard library, then installed packages. Justify new dependencies. Keep changes complete, readable and minimal. Skip speculative layers. Preserve unrelated edits, validation, error handling, security and accessibility.
+4. Plan larger changes by dependency. Check edge cases and rollback before changing schemas, permissions, money or public contracts.
+   - Bugs and flakes: reproduce, isolate, fix the cause once. Show a regression test failing then passing.
+   - Features: deliver one behavior at a time. Refactors: compare behavior before and after.
+   - Performance: measure equal work, inputs and quality. Claim only measured gains.
+5. Add tests for risky logic. Check the entry point and a failure case. Run required checks on final changes. Refresh stale evidence. Reassess after two failed attempts.
 
-Delegate only when authorized. Give each result one owner, boundaries, dependencies and a check. Workers return evidence to the sender. Verify before accepting.
+Delegate only when authorized. Assign one owner, scope, dependencies and checks per result. Verify returned evidence.
 
-Lead with the outcome. State what passed, failed or was skipped. For a handoff include the revision, open decisions and next action. Recheck state on resume.
+Lead with outcomes. Distinguish inspection from tests passed, failed, blocked or skipped. Record shortcut limits and revisit triggers. Hand off revision, decisions pending and next action. Recheck on resume.

@@ -7,7 +7,7 @@ import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 BASE = Path(__file__).resolve().parents[1]
-FILES = ("SKILL.md", "references/local.md", "references/setup.md", "scripts/setup.py")
+FILES = ("SKILL.md", "references/local.md", "references/review.md", "references/setup.md", "scripts/setup.py")
 
 
 def build(directory):

@@ -1,6 +1,6 @@
-# dada 0.0.2
+# dada 0.0.3
 
-[ภาษาไทย](#thai) · [Download](https://github.com/79garage/dada/releases/download/skill-v0.0.2/dada-0.0.2.zip) · [SHA-256](https://github.com/79garage/dada/releases/download/skill-v0.0.2/dada-0.0.2.zip.sha256) · [Skill](dada/SKILL.md) · [Setup helper](dada/scripts/setup.py)
+[ภาษาไทย](#thai) · [Published versions](https://github.com/79garage/dada/releases) · [Skill](dada/SKILL.md) · [Setup helper](dada/scripts/setup.py)
 
 ## OpenBot
 
@@ -10,9 +10,15 @@ Ask the **new agent** once, in a server with `dada` in the shared library.
 
 You can also choose `dada` under **Skills** in the agent settings. A library revision and an installed copy are separate. Make sure the selected revision contains `scripts/setup.py`. If you manage the library and it lacks Dada, import just the verified `dada` folder. Use OpenBot's skill tools to install or update a managed copy.
 
+## How Dada chooses a change
+
+First verify whether the requested behavior exists. Prefer project code, built-in features and existing packages before adding code or dependencies. Ask for a review or debt report to load [the extra checks](dada/references/review.md). For example, “Which shortcuts still lack a trigger for revisiting them? Leave files unchanged.”
+
+The single skill works independently. No Ponytail plugin or other Dada skills are required. See `NOTICE` in the ZIP for credits.
+
 ## File-based hosts
 
-1. Verify the ZIP against the release digest before running anything. On Windows use `Get-FileHash .\dada-0.0.2.zip`. Extract outside your repository.
+1. Verify `dada-0.0.3.zip` against the matching `dada-0.0.3.zip.sha256` before running anything. On Windows use `Get-FileHash .\dada-0.0.3.zip`. Extract outside your repository.
 2. Copy the entire `dada` directory to a single supported skill location, or run **one** of the commands below from the project root. Replace the absolute path to the helper. Python 3.8+ is needed only for the helper.
 3. Start a new agent session. Try “Review the latest diff, give a failing example and line number, and leave files untouched.” Check that the agent actually invoked `dada` or loaded its instructions. If necessary ask “Use dada” explicitly.
 
@@ -66,9 +72,15 @@ Exit 0 means the requested actions completed. Optional services may still be abs
 
 เปิดเซสชันใหม่แล้วลอง “ตรวจโค้ดที่เปลี่ยนล่าสุด ระบุไฟล์ บรรทัด และตัวอย่างที่ทำให้ผิด ห้ามแก้ไฟล์” ดูประวัติว่าเรียกสกิลจริง ถ้าไม่เรียก ให้ตรวจการเปิดใช้สกิลและกฎของพื้นที่ หรือระบุ “ใช้ dada” ในคำสั่ง
 
+**ลองตรวจงานที่เลื่อนไว้**
+
+> หาจุดที่ทีมตั้งใจแก้ทีหลัง ระบุข้อจำกัดและเงื่อนไขที่จะกลับมาแก้ ถ้ายังไม่ได้กำหนดให้บอกไว้ ห้ามแก้ไฟล์
+
+Dada จะอ่าน[เกณฑ์ตรวจ](dada/references/review.md)เฉพาะตอนรีวิว ตรวจระบบ หรือหางานที่เลื่อนไว้ เมื่อลงมือแก้จะตรวจว่าของเดิมทำได้หรือยัง แล้วมองหาโค้ดหรือเครื่องมือที่มีอยู่ก่อนเพิ่มของใหม่ ใช้สกิลเดียวได้โดยไม่ต้องติดตั้ง Ponytail
+
 **Claude Code หรือ Agent ที่อ่านสกิลจากไฟล์**
 
-1. ดาวน์โหลด [ZIP](https://github.com/79garage/dada/releases/download/skill-v0.0.2/dada-0.0.2.zip) ตรวจค่าที่ได้จาก `Get-FileHash .\dada-0.0.2.zip` ให้ตรงกับ [SHA-256](https://github.com/79garage/dada/releases/download/skill-v0.0.2/dada-0.0.2.zip.sha256) ก่อนแตกไฟล์นอกโปรเจกต์
+1. ตรวจ `dada-0.0.3.zip` ด้วย `Get-FileHash .\dada-0.0.3.zip` เทียบกับ `dada-0.0.3.zip.sha256` ก่อนแตกไฟล์นอกโปรเจกต์
 2. คัดลอกโฟลเดอร์ `dada` พร้อมไฟล์ข้างในไปไว้ที่เดียว หรือใช้คำสั่งในหัวข้อ [File-based hosts](#file-based-hosts) แทนที่พาธตัวอย่างด้วยพาธจริง ตัวช่วยใช้ Python 3.8 ขึ้นไป
 3. `--auto` เพิ่มกฎเรียกสกิลเมื่อทำงานโค้ดลงใน `CLAUDE.local.md` หรือ `AGENTS.md` เฉพาะพื้นที่นั้น ถ้าไม่ต้องการแก้กฎ ให้ตัดตัวเลือกนี้ออก ห้ามแก้กฎของทีมโดยไม่ได้รับอนุญาต
 
@@ -82,6 +94,6 @@ Exit 0 means the requested actions completed. Optional services may still be abs
 
 ## Upgrade and rollback · อัปเกรดและย้อนกลับ
 
-**OpenBot** uses library revisions. Select an authorized revision and check the installed copy. For file installs, use `--upgrade` with `--install-to` only for an unchanged standalone 0.0.1. The old copy moves to `.dada-backup-0.0.1` next to the skills directory. To roll back, move the new folder aside, restore the backup as `skills/dada`, remove only the generated Dada rule if present and reload. Optional tools and indexes have separate lifecycles.
+**OpenBot** uses library revisions. Select an authorized revision and check the installed copy. For file installs, use `--upgrade` with `--install-to` only for an unchanged standalone 0.0.1 or 0.0.2. The old copy moves to `.dada-backup-<old version>` next to the skills directory. To roll back, move the new folder aside, restore the backup as `skills/dada`, keep any existing automatic rule that the restored version supports and reload. Optional tools and indexes have separate lifecycles.
 
-**OpenBot** ให้เลือกฉบับที่ต้องการจากคลังแล้วตรวจว่า Agent ใช้ฉบับนั้น สำหรับการติดตั้งจากไฟล์ รุ่น 0.0.1 ที่ไม่เคยแก้ใช้ `--upgrade` ร่วมกับ `--install-to` ได้ ตัวช่วยเก็บสำเนาไว้ที่ `.dada-backup-0.0.1` ข้างโฟลเดอร์ `skills` หากต้องย้อนกลับ ให้ย้ายโฟลเดอร์ใหม่ออก เก็บสำเนาเดิมกลับเป็น `skills/dada` และนำออกเฉพาะกฎ Dada ที่เพิ่มไว้ จากนั้นเปิดเซสชันใหม่ เครื่องมือเสริมและดัชนีแยกจากการย้อนรุ่นสกิล
+**OpenBot** ให้เลือกฉบับที่ต้องการจากคลังแล้วตรวจว่า Agent ใช้ฉบับนั้น สำหรับการติดตั้งจากไฟล์ รุ่น 0.0.1 หรือ 0.0.2 ที่ไม่เคยแก้ใช้ `--upgrade` ร่วมกับ `--install-to` ได้ ตัวช่วยเก็บสำเนาไว้ตามเลขรุ่นเดิม เช่น `.dada-backup-0.0.2` ข้างโฟลเดอร์ `skills` หากต้องย้อนกลับ ให้ย้ายโฟลเดอร์ใหม่ออก เก็บสำเนาเดิมกลับเป็น `skills/dada` และเก็บกฎเรียกอัตโนมัติที่รุ่นเดิมรองรับไว้ จากนั้นเปิดเซสชันใหม่ เครื่องมือเสริมและดัชนีแยกจากการย้อนรุ่นสกิล
