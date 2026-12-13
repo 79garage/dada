@@ -4,11 +4,17 @@
 
 **ตกลงก่อนแก้ เลือกเทสต์ให้ตรงงาน แล้วบอกว่าตรวจอะไรผ่าน**
 
-[![version](https://img.shields.io/badge/version-2.2.1-blue)](https://github.com/79garage/dada/releases/latest) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![dada skill](https://img.shields.io/badge/skill-0.0.1-16885e)](https://github.com/79garage/dada/releases/tag/skill-v0.0.1) [![plugin](https://img.shields.io/badge/version-2.2.1-blue)](CHANGELOG.md#221) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [ติดตั้ง](#install-codex) · [งานแรก](#ลองสั่งงานแรก) · [สกิล](#สกิลทั้งหมด) · [Wiki](https://github.com/79garage/dada/wiki#thai) · [English](README.md)
 
 ---
+
+## ติดตั้งสกิลเดียวสำหรับ Agent ใหม่
+
+**[ดาวน์โหลด dada 0.0.1](https://github.com/79garage/dada/releases/tag/skill-v0.0.1)** แตกไฟล์แล้วคัดลอกโฟลเดอร์ `dada` ไปไว้ในโฟลเดอร์สกิลของ Agent เปิดเซสชันใหม่แล้วลอง “ใช้ dada ตรวจโค้ดที่เปลี่ยนโดยไม่แก้ไฟล์” เริ่มได้ทันทีโดยไม่ต้องใช้ปลั๊กอินหรือโมเดลในเครื่อง [คู่มือและเครื่องมือเสริม](standalone/README.md)
+
+วิธีด้านล่างสำหรับผู้ที่ใช้ชุดปลั๊กอินหลายสกิลเดิม
 
 ## ทำไมต้อง Dada
 

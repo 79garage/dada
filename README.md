@@ -4,11 +4,17 @@
 
 **Plan the change. Run the checks it needs. Show what passed.**
 
-[![version](https://img.shields.io/badge/version-2.2.1-blue)](https://github.com/79garage/dada/releases/latest) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![dada skill](https://img.shields.io/badge/skill-0.0.1-16885e)](https://github.com/79garage/dada/releases/tag/skill-v0.0.1) [![plugin](https://img.shields.io/badge/version-2.2.1-blue)](CHANGELOG.md#221) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [Install](#install-for-codex) · [First task](#your-first-task) · [Skills](#skills) · [Wiki](https://github.com/79garage/dada/wiki) · [ภาษาไทย](README.th.md)
 
 ---
+
+## Install one skill
+
+**[Download dada 0.0.1](https://github.com/79garage/dada/releases/tag/skill-v0.0.1)** for a new agent. Unzip and copy just the `dada` folder to the agent's skills directory. Start a fresh session and ask “Use dada to review this change without editing files.” No plugin, hooks or local model required. [Setup and optional local tools](standalone/README.md).
+
+The instructions below describe the separate multi-skill plugin.
 
 ## Why Dada
 
