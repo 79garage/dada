@@ -4,9 +4,9 @@
 
 **One skill for coding tasks.** Ask your agent to plan a feature, fix a bug or verify a change. Dada guides the work and reports what was tested.
 
-[![dada skill](https://img.shields.io/badge/skill-0.0.3-16885e)](standalone/README.md) [![plugin](https://img.shields.io/badge/version-2.2.1-blue)](PLUGIN.md) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![dada skill](https://img.shields.io/badge/skill-0.0.3-16885e)](https://github.com/79garage/dada/releases/tag/skill-v0.0.3) [![plugin](https://img.shields.io/badge/version-2.2.1-blue)](PLUGIN.md) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[ภาษาไทย](README.th.md) · [Published versions](https://github.com/79garage/dada/releases) · [First run](standalone/README.md) · [Plugin guide](PLUGIN.md)
+[ภาษาไทย](README.th.md) · [Download dada-0.0.3.zip](https://github.com/79garage/dada/releases/download/skill-v0.0.3/dada-0.0.3.zip) · [SHA-256](https://github.com/79garage/dada/releases/download/skill-v0.0.3/dada-0.0.3.zip.sha256) · [First run](standalone/README.md) · [Plugin guide](PLUGIN.md)
 
 <a id="install-for-codex"></a>
 ## Start with a new agent
@@ -17,7 +17,7 @@ In **OpenBot** with a shared `dada` skill, send this once in the new agent’s c
 
 The agent can use its own workspace instructions. If working in a shared repository, get permission before changing shared instructions. The skill uses the agent’s current model and access.
 
-For **Claude Code, Codex or another host**, use `dada-0.0.3.zip` and its matching `.sha256` file for this revision. Verify the ZIP, extract it outside your project and install only `dada/` in one scope. See the [setup guide](standalone/README.md) for commands, upgrades and rollback.
+For **Claude Code, Codex or another host**, verify the ZIP against the SHA-256 above. Extract it outside your project and install only `dada/` in one scope. See the [setup guide](standalone/README.md) for commands, upgrades and rollback.
 
 ## Your first task
 
@@ -26,6 +26,8 @@ In a new session, try this in a project you can read.
 > Review the last change. Show the file, line and a failing example. Do not edit anything.
 
 A useful answer distinguishes source inspection from tests actually run. If the host skips automatic skill selection, say **“Use dada”** or opt into the workspace instruction. No automatic selection works on every host.
+
+**New in 0.0.3** · Dada checks what already works before editing. Ask “Which temporary fixes still lack a condition for revisiting them?” to load the [review guide](standalone/dada/references/review.md). The standalone skill needs no extra plugin.
 
 ## What first run can do
 

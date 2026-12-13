@@ -4,9 +4,9 @@
 
 **สกิลเดียวสำหรับงานพัฒนา** สั่งให้ Agent วางแผน แก้บั๊ก ตรวจโค้ด หรือทดสอบด้วยภาษาปกติ แล้วดูหลักฐานว่างานส่วนไหนผ่านและส่วนไหนยังไม่ได้ลอง
 
-[![dada skill](https://img.shields.io/badge/skill-0.0.3-16885e)](standalone/README.md) [![plugin](https://img.shields.io/badge/version-2.2.1-blue)](PLUGIN.th.md) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![dada skill](https://img.shields.io/badge/skill-0.0.3-16885e)](https://github.com/79garage/dada/releases/tag/skill-v0.0.3) [![plugin](https://img.shields.io/badge/version-2.2.1-blue)](PLUGIN.th.md) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[English](README.md) · [รุ่นที่เผยแพร่แล้ว](https://github.com/79garage/dada/releases) · [คู่มือติดตั้ง](standalone/README.md#thai) · [คู่มือปลั๊กอิน](PLUGIN.th.md)
+[English](README.md) · [ดาวน์โหลด dada-0.0.3.zip](https://github.com/79garage/dada/releases/download/skill-v0.0.3/dada-0.0.3.zip) · [ค่า SHA-256](https://github.com/79garage/dada/releases/download/skill-v0.0.3/dada-0.0.3.zip.sha256) · [คู่มือติดตั้ง](standalone/README.md#thai) · [คู่มือปลั๊กอิน](PLUGIN.th.md)
 
 <a id="install-codex"></a>
 ## เริ่มใช้กับ Agent ใหม่
@@ -17,7 +17,7 @@
 
 กฎเรียกสกิลจะอยู่ในพื้นที่ของ Agent หากต้องแก้กฎที่ใช้ร่วมกันในคลังโค้ด ให้ขอสิทธิ์ก่อน สกิลใช้โมเดลและสิทธิ์เดิมของ Agent
 
-สำหรับ **Claude Code, Codex หรือโปรแกรมอื่น** ใช้ `dada-0.0.3.zip` กับไฟล์ `.sha256` ที่มาด้วยกัน ตรวจไฟล์ก่อนแตกไว้นอกโปรเจกต์ ติดตั้งเฉพาะโฟลเดอร์ `dada/` แห่งเดียวตาม[คู่มือติดตั้งและย้อนกลับ](standalone/README.md#thai)
+สำหรับ **Claude Code, Codex หรือโปรแกรมอื่น** ตรวจไฟล์ ZIP กับค่า SHA-256 ด้านบนก่อนแตกไฟล์นอกโปรเจกต์ ติดตั้งโฟลเดอร์ `dada/` ไว้ที่เดียวตาม[คู่มือติดตั้งและย้อนกลับ](standalone/README.md#thai)
 
 ## ลองสั่งงานแรก
 
@@ -26,6 +26,8 @@
 > ช่วยตรวจโค้ดที่เปลี่ยนล่าสุด บอกไฟล์ บรรทัด และตัวอย่างที่ทำให้เกิดข้อผิดพลาด ห้ามแก้ไฟล์
 
 ตรวจว่า Agent เรียกสกิลจริง และแยกผลที่อ่านจากโค้ดออกจากสิ่งที่ทดสอบแล้ว ถ้าโปรแกรมไม่เลือกสกิลเอง ให้เติม “ใช้ dada” หรือเปิดตัวเลือกเรียกอัตโนมัติในพื้นที่นั้น
+
+**ใหม่ใน 0.0.3** · Dada ตรวจว่าระบบเดิมทำได้แค่ไหนก่อนแก้โค้ด ลองถามว่า “จุดไหนที่แก้ไว้ชั่วคราวแต่ยังไม่ได้กำหนดว่าจะกลับมาแก้เมื่อไร” เพื่อใช้[เกณฑ์รีวิว](standalone/dada/references/review.md)ได้ทันทีโดยไม่ต้องลงปลั๊กอินเพิ่ม
 
 ## ครั้งแรกทำอะไรได้บ้าง
 
