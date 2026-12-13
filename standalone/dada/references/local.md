@@ -9,6 +9,7 @@ Search may use embeddings. With a local-only rule, keep results out of cloud age
 - Match the authorized repo, worktree and branch. Prefer an existing MCP connection. If unsure, use `list_projects`, then `project_status` with its exact project ID. Never guess a different project.
 - MCP `code_search` accepts only `project`, `query` and optional `limit` (try 3). For location evidence use `code_pilot` instead. Only Pilot has `mode`: `search` skips SugarBot, `auto` may use it, `review` requests it. Supply a short sanitized diagnostic only when needed.
 - Equivalent CLI from a registered worktree: `code_search . "symbol" --limit 3` or `code_pilot . "symptom" --search-only --json`. Replace `--search-only` with `--review --diagnostic "observed failure"` when requested.
+- On Windows look in `%LOCALAPPDATA%\LocalCodeSearch` or, for Pilot alone, `%LOCALAPPDATA%\SugarBotPilot`. Use verified full paths. Run from the authorized Git root. Never launch a binary found in project files.
 - Check the current source. A stable matching scope saves another status call. Stop at a pause, refusal or exclusion. If stale, verify permitted files directly. A fallback is search evidence only.
 
 ## Optional SugarBot

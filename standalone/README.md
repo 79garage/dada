@@ -1,22 +1,87 @@
-# dada 0.0.1 · One skill for a new agent
+# dada 0.0.2
 
-[Download](https://github.com/79garage/dada/releases/tag/skill-v0.0.1) · [Main instructions](dada/SKILL.md) · [Optional tools](dada/references/local.md)
+[ภาษาไทย](#thai) · [Download](https://github.com/79garage/dada/releases/download/skill-v0.0.2/dada-0.0.2.zip) · [SHA-256](https://github.com/79garage/dada/releases/download/skill-v0.0.2/dada-0.0.2.zip.sha256) · [Skill](dada/SKILL.md) · [Setup helper](dada/scripts/setup.py)
 
-Copy **one folder**, `dada/`, into the skill directory supported by your agent. Keep `SKILL.md` and `references/local.md` together. Install only at one scope. For a host without skill discovery, give it the instructions and make the reference accessible when needed. No scripts, hooks, server, fixed model or extra skills are required.
+## OpenBot
 
-For Claude Code, use `.claude/skills/dada/` inside the project. For hosts that recognize Agent Skills, use `.agents/skills/dada/` where supported. In OpenBot, select the shared `dada` entry if available. The old plugin, its commands and automatic hooks remain separate. Skip the legacy installer for a standalone setup.
+Ask the **new agent** once, in a server with `dada` in the shared library.
 
-Open a new session. Try “Use dada to review the boundary in this file, without editing it.” Expect an exact location and a counterexample, with executed tests distinguished from inspection. If the skill is missing, check for an extra nested `dada/dada/`, the selected scope and whether the host has reloaded skills.
+> Install and enable the standalone dada skill for yourself. Use it automatically for coding tasks in this agent's workspace. Check the current project and existing tools. Leave the project files unchanged.
 
+You can also choose `dada` under **Skills** in the agent settings. A library revision and an installed copy are separate. Make sure the selected revision contains `scripts/setup.py`. If you manage the library and it lacks Dada, import just the verified `dada` folder. Use OpenBot's skill tools to install or update a managed copy.
+
+## File-based hosts
+
+1. Verify the ZIP against the release digest before running anything. On Windows use `Get-FileHash .\dada-0.0.2.zip`. Extract outside your repository.
+2. Copy the entire `dada` directory to a single supported skill location, or run **one** of the commands below from the project root. Replace the absolute path to the helper. Python 3.8+ is needed only for the helper.
+3. Start a new agent session. Try “Review the latest diff, give a failing example and line number, and leave files untouched.” Check that the agent actually invoked `dada` or loaded its instructions. If necessary ask “Use dada” explicitly.
+
+For Claude Code with local instructions enabled, use
+
+```text
+python -IB "/path/to/dada/scripts/setup.py" --install-to .claude/skills --auto --project .
+```
+
+For a workspace that uses `.agents/skills` and `AGENTS.md`, use
+
+```text
+python -IB "/path/to/dada/scripts/setup.py" --install-to .agents/skills --auto --project .
+```
+
+`--auto` appends a single coding rule to [CLAUDE.local.md](https://code.claude.com/docs/en/memory) or [AGENTS.md](https://developers.openai.com/codex/guides/agents-md) in that workspace. Omit it to leave instructions alone. Review existing rules first. Shared project files may affect other users if committed. The helper refuses a home-level rule and conflicting Dada instructions. Automatic selection depends on host settings.
+
+## Optional local services
+
+Dada works without them. The public download does not include private tools or model weights. Only use a trusted local search service. To check an existing setup, run the helper with `--project .` from an authorized Git root. Omit the project outside a repo. The default checks change no files or registrations and send no prompt to a model.
+
+To install, start, index and test **only with approval for all four** on Windows x64 with Git, .NET Framework 4.8 and Python, use
+
+```text
+python -IB "/path/to/dada/scripts/setup.py" --tools both --packages "/approved/kit" --start --project . --connect --probe
+```
+
+- The kit folder can hold `LocalCodeSearch-Setup-0.0.1-win-x64.exe` and `SugarBot-Pilot-0.0.1-win-x64.zip` side by side, or under `Local-Code-Search/` and `SugarBot-Pilot/`. For one component use `--tools search` or `--tools pilot`. Omit `--start` for Pilot alone.
+- To download instead, replace `--packages ...` with `--search-repo OWNER/REPO` and/or `--pilot-repo OWNER/REPO` supplied by your organization. This uses a signed-in GitHub CLI. The helper verifies pinned SHA-256 values and refuses unknown binaries. It does not replace existing tools or change PATH.
+- `--connect` authorizes indexing that Git root. This can include untracked files and use local embeddings. For limited scope set `--include "src/**" --exclude "src/private/**"` at first registration. Check exclusions before sending any code to a model. On a different trusted port, use `--port` for checks or connections, with no `--start`.
+- `--probe` tests search transport and sends only a synthetic question to SugarBot. Its model service must already be configured. No GPU is needed for text search. See [available commands](dada/references/local.md). MCP is optional. Use your host's approved project-specific config if needed.
+
+## Reading the result
+
+| Result | Meaning |
+|---|---|
+| `installed`, `unchanged` | Files copied or already identical. Check host activation separately. |
+| `service-only`, `unregistered` | No project specified, or no exact match. Confirm the intended root before indexing. |
+| `ready` with files, `responded` | Text index available, search request answered. Verify actual matches in source. |
+| `verified-file`, `pick-passed` | File hash checked, or the local model answered the sample correctly. |
+| `blocked`, `paused`, `unavailable` | Check the reported component. Keep current access limits. Never switch projects to work around a refusal. |
+
+Exit 0 means the requested actions completed. Optional services may still be absent. Exit 1 means a blocked step. Exit 2 means an incomplete connection or probe, or a command syntax error. Successful earlier steps remain in place. Correct the reported issue and rerun. [Agent checklist](dada/references/setup.md)
+
+<a id="thai"></a>
 ## คู่มือภาษาไทย
 
-1. ดาวน์โหลด `dada-0.0.1.zip` และตรวจค่า SHA-256 ตามหน้ารุ่น แตกไฟล์นอกโครงการก่อน หากมี `dada` เดิมให้สำรองไว้
-2. นำโฟลเดอร์ `dada` ทั้งโฟลเดอร์ไปไว้ที่เดียวในตำแหน่งที่ Agent รองรับ เช่น `.claude/skills/dada/SKILL.md` หรือ `.agents/skills/dada/SKILL.md` ตรวจว่า `references/local.md` อยู่ใต้โฟลเดอร์เดียวกัน สำหรับ OpenBot เลือกสกิล `dada` จากคลังที่มีอยู่ได้เลย
-3. เปิดเซสชันใหม่ พิมพ์ “ใช้ dada ตรวจเงื่อนไขขอบเขตในไฟล์นี้ ระบุบรรทัดและตัวอย่างที่ทำให้ผิด ห้ามแก้ไฟล์” ควรได้หลักฐานตามคำสั่ง และไฟล์เดิมต้องไม่เปลี่ยน
-4. หากต้องการงานเพิ่ม ให้ระบุผลที่ต้องการ เช่น “วางแผนอย่างเดียว” “แก้บั๊กพร้อมทดสอบก่อนและหลัง” หรือ “สรุปส่งต่อพร้อมสิ่งที่ยังไม่ได้ตรวจ” ไม่ต้องจำชื่อสกิลย่อย
+**OpenBot** ถ้ามีสกิลในคลังกลางแล้ว ให้พิมพ์ในแชทของ Agent ที่จะใช้
 
-### เมื่อมีเครื่องมือเพิ่มเติม
+> ติดตั้งและเปิดใช้สกิล dada ตัวเดียวจากคลังกลางให้ตัวเอง ตั้งให้เรียกอัตโนมัติกับงานโค้ดในพื้นที่ของ Agent นี้ ตรวจว่าโปรเจกต์นี้ใช้เครื่องมืออะไรได้บ้าง โดยไม่แก้ไฟล์โปรเจกต์
 
-เลือกใช้ MCP ที่จำกัดโครงการหรือ CLI ที่ติดตั้งแล้ว ตรวจโฟลเดอร์และสาขาให้ตรงกันก่อนอนุญาตให้ค้น หากต้องการเฉพาะผลค้นให้เลือก `search` เมื่ออนุญาตให้วิเคราะห์ในเครื่องจึงใช้ Pilot หรือส่งส่วนย่อยที่คัดแล้วให้ SugarBot ช่วยร่าง ตรวจคำตอบกับไฟล์และผลทดสอบจริงเสมอ หากสั่งให้ข้อมูลอยู่ในเครื่อง ต้องใช้ Agent ที่ประมวลผลในเครื่องด้วย
+เปิดเซสชันใหม่แล้วลอง “ตรวจโค้ดที่เปลี่ยนล่าสุด ระบุไฟล์ บรรทัด และตัวอย่างที่ทำให้ผิด ห้ามแก้ไฟล์” ดูประวัติว่าเรียกสกิลจริง ถ้าไม่เรียก ให้ตรวจการเปิดใช้สกิลและกฎของพื้นที่ หรือระบุ “ใช้ dada” ในคำสั่ง
 
-สกิลให้ขั้นตอนทำงานและใช้เครื่องมือที่ Agent มีสิทธิ์อยู่แล้ว การติดตั้งครั้งนี้ไม่เพิ่มบริการค้นหา โมเดล สิทธิ์เข้าถึง คำสั่งย่อยเดิม หรือการทำงานอัตโนมัติ ผู้ใช้ปลั๊กอินเดิมยังคงใช้ชุดเดิมได้ หากต้องการถอยรุ่น ให้คืนสำเนาโฟลเดอร์สกิลที่สำรองไว้และเปิดเซสชันใหม่
+**Claude Code หรือ Agent ที่อ่านสกิลจากไฟล์**
+
+1. ดาวน์โหลด [ZIP](https://github.com/79garage/dada/releases/download/skill-v0.0.2/dada-0.0.2.zip) ตรวจค่าที่ได้จาก `Get-FileHash .\dada-0.0.2.zip` ให้ตรงกับ [SHA-256](https://github.com/79garage/dada/releases/download/skill-v0.0.2/dada-0.0.2.zip.sha256) ก่อนแตกไฟล์นอกโปรเจกต์
+2. คัดลอกโฟลเดอร์ `dada` พร้อมไฟล์ข้างในไปไว้ที่เดียว หรือใช้คำสั่งในหัวข้อ [File-based hosts](#file-based-hosts) แทนที่พาธตัวอย่างด้วยพาธจริง ตัวช่วยใช้ Python 3.8 ขึ้นไป
+3. `--auto` เพิ่มกฎเรียกสกิลเมื่อทำงานโค้ดลงใน `CLAUDE.local.md` หรือ `AGENTS.md` เฉพาะพื้นที่นั้น ถ้าไม่ต้องการแก้กฎ ให้ตัดตัวเลือกนี้ออก ห้ามแก้กฎของทีมโดยไม่ได้รับอนุญาต
+
+**เลือกเปิดความสามารถในเครื่อง**
+
+- ตรวจอย่างเดียวด้วย `--project .` จากราก Git ที่ได้รับอนุญาต หากยังไม่ทราบโปรเจกต์ให้ข้ามตัวเลือกนี้
+- เมื่อต้องการติดตั้งเพิ่มบน Windows x64 ใช้คำสั่งในหัวข้อ [Optional local services](#optional-local-services) ระบุโฟลเดอร์ชุดติดตั้ง หรือคลัง GitHub ที่มีสิทธิ์เข้าถึง ตัวช่วยตรวจไฟล์ก่อนลงและข้ามตัวที่มีอยู่แล้ว
+- ใช้ `--connect` เมื่ออนุญาตให้ทำดัชนีโครงการนี้เท่านั้น ระบบอาจอ่านไฟล์ที่ยังไม่ได้เพิ่มใน Git และใช้บริการแปลงข้อความในเครื่อง หากจำกัดขอบเขตให้กำหนด `--include` และ `--exclude` ตั้งแต่ครั้งแรก
+- ใช้ `--probe` เพื่อทดลองค้นและถามโมเดลด้วยโจทย์ตัวอย่าง ต้องมีบริการโมเดลที่พร้อมใช้แยกต่างหาก ตรวจผล `ready` คู่กับจำนวนไฟล์ และ `pick-passed` สำหรับโมเดล ผล `verified-file` ยืนยันเฉพาะไฟล์
+- ถ้าเจอ `blocked` หรือ `paused` ให้ดูสาเหตุและรักษาสิทธิ์เดิม เมื่อแก้แล้วเรียกซ้ำได้ การตั้งค่าส่วนที่สำเร็จไปแล้วจะยังอยู่
+
+## Upgrade and rollback · อัปเกรดและย้อนกลับ
+
+**OpenBot** uses library revisions. Select an authorized revision and check the installed copy. For file installs, use `--upgrade` with `--install-to` only for an unchanged standalone 0.0.1. The old copy moves to `.dada-backup-0.0.1` next to the skills directory. To roll back, move the new folder aside, restore the backup as `skills/dada`, remove only the generated Dada rule if present and reload. Optional tools and indexes have separate lifecycles.
+
+**OpenBot** ให้เลือกฉบับที่ต้องการจากคลังแล้วตรวจว่า Agent ใช้ฉบับนั้น สำหรับการติดตั้งจากไฟล์ รุ่น 0.0.1 ที่ไม่เคยแก้ใช้ `--upgrade` ร่วมกับ `--install-to` ได้ ตัวช่วยเก็บสำเนาไว้ที่ `.dada-backup-0.0.1` ข้างโฟลเดอร์ `skills` หากต้องย้อนกลับ ให้ย้ายโฟลเดอร์ใหม่ออก เก็บสำเนาเดิมกลับเป็น `skills/dada` และนำออกเฉพาะกฎ Dada ที่เพิ่มไว้ จากนั้นเปิดเซสชันใหม่ เครื่องมือเสริมและดัชนีแยกจากการย้อนรุ่นสกิล

@@ -40,6 +40,7 @@ grep -Eq "^## $ver[[:space:]]*$" CHANGELOG.md || { echo "FAIL CHANGELOG has no #
 [ -f NOTICE ] && grep -q "Lauren Tan" NOTICE && grep -q "Matt Pocock" NOTICE && grep -q "DietrichGebert" NOTICE || { echo "FAIL NOTICE missing or incomplete"; fail=1; }
 sh -n hooks/session-start.sh || { echo "FAIL hook syntax"; fail=1; }
 bash -n install.sh || { echo "FAIL install.sh syntax"; fail=1; }
+"$python_cmd" -IB scripts/test-standalone.py || { echo "FAIL standalone first run"; fail=1; }
 "$python_cmd" -IB scripts/test-context.py || { echo "FAIL Codex file-input tests"; fail=1; }
 "$python_cmd" -IB scripts/test-chat-context.py || { echo "FAIL automatic Codex chat context tests"; fail=1; }
 "$python_cmd" -IB scripts/test-which-models.py || { echo "FAIL which_models tests"; fail=1; }

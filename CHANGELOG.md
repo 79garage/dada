@@ -1,5 +1,12 @@
 # Changelog
 
+## Standalone skill 0.0.2
+
+- Set up one `dada` skill. Inspect a project without installing tools or registering it by default. Optionally enable one coding rule in a supported workspace.
+- With permission, install verified Windows tools from an approved kit or release, connect one Git root and test search and local inference independently.
+- Repeat setup safely. Back up an unmodified 0.0.1 skill on explicit upgrade. Preserve modified copies, existing scopes and pauses.
+- Split the standalone start page from the [plugin guide](PLUGIN.md). Plugin 2.2.1 and its commands remain unchanged.
+
 ## Standalone skill 0.0.1
 
 - Install `standalone/dada` on its own. The main workflow covers planning, implementation, review and handoff. Local search and drafting guidance loads on demand. The existing plugin and its installer keep their previous behavior.
