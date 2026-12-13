@@ -1,15 +1,15 @@
-# Check the user's claim
+# Review only the requested scope
 
-Work read-only unless edits were requested. Choose only the relevant section.
+Read-only unless asked to edit. Match the requested depth. Report each fact once, in the user's language.
 
 ## Review or audit
 
-- For a change, follow affected calls from input to output or storage, including aliases and unchanged consumers. For an audit, map entry points within scope. Start where errors cost most. State what remains unchecked.
-- Check correctness and data safety first. Try values below, at and above a limit. Check retries, concurrent writes or growth only against realistic use. Look for missing tests before suggesting optimizations. Verify references, including configuration and dynamic uses, before calling code dead.
-- Rank confirmed findings by impact. Give file and line, failing case, expected versus actual result, consequence, smallest fix and a check. Distinguish reasoning from runs. Keep suggestions separate. With no demonstrated fault, say what you checked.
+Trace real paths from inputs to outputs or storage. Include unchanged callers and aliases. For audits, map entry points and prioritize risk. Test boundaries on both sides and at the limit. Check data loss, retries and concurrency under realistic load before performance or cleanup. Verify dynamic and configuration references before calling code unused.
+
+Rank confirmed issues by impact. Give one short row per finding with file and line, failing input, expected vs actual result, affected callers, smallest fix and check. Omit speculation. End with verification and gaps in one line.
 
 ## Deferred work
 
-Find actual decisions in source comments. Use the team's marker if specified, otherwise check `shortcut:` and legacy `ponytail:` alongside project conventions. Respect exclusions and ignored files. Inspect each candidate. Discard examples, strings and keyboard shortcuts before counting.
+Inspect source comments using the specified marker or project conventions including `shortcut:` and legacy `ponytail:`. Honor exclusions. Filter out example strings and keyboard shortcuts before counting.
 
-For each decision give its location, limit and stated trigger for revisiting it. Mark missing information explicitly. Never invent a trigger. Count only confirmed deferrals and report how many lack a trigger. A documented limit is a defect only when it violates a requirement or real usage.
+Return only totals (confirmed, missing triggers) and one row per decision with file and line, limit and stated trigger. Mark unknowns explicitly. Never guess triggers. Flag a defect only if the limit breaks a requirement or actual use.

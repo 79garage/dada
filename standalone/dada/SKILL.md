@@ -9,9 +9,9 @@ metadata:
 
 Use the user's language. Honor scope, budget and local-only rules. Use [first run](references/setup.md) only for setup, upgrades or readiness. Never assume permission to install, index, delete data, publish or deploy.
 
-1. For reviews, audits or debt, read [review.md](references/review.md) before inspecting code. Keep plans and reports read-only unless asked. Define success and checks. Answer directly. Clarify only consequential decisions.
-2. Verify workspace, branch and edits. Read known lines directly. Trace affected callers, exports, config, fixtures and tests. Search within scope using Git, project tools or [configured Local Code Search and SugarBot Pilot](references/local.md). Respect pauses and exclusions.
-3. If requirements are met, verify and stop. Prefer project code, then the platform or standard library, then installed packages. Justify new dependencies. Keep changes complete, readable and minimal. Skip speculative layers. Preserve unrelated edits, validation, error handling, security and accessibility.
+1. For reviews, audits or debt, read [review.md](references/review.md) before inspecting code. Keep plans and reports read-only unless asked. Define success and checks. Clarify only consequential decisions.
+2. Verify workspace, branch and edits. Read known lines directly. Before editing, search for existing implementations and trace affected callers, exports, config, fixtures and tests. Use scoped Git, project tools or [configured Local Code Search and SugarBot Pilot](references/local.md). Respect pauses and exclusions.
+3. Requirements met? Verify and stop. Reuse project code first, then platform features or standard libraries, then installed packages. Justify new dependencies. Make the smallest complete, readable change. Skip speculative layers. Preserve unrelated edits, validation, error handling, security and accessibility.
 4. Plan larger changes by dependency. Check edge cases and rollback before changing schemas, permissions, money or public contracts.
    - Bugs and flakes: reproduce, isolate, fix the cause once. Show a regression test failing then passing.
    - Features: deliver one behavior at a time. Refactors: compare behavior before and after.
@@ -20,4 +20,4 @@ Use the user's language. Honor scope, budget and local-only rules. Use [first ru
 
 Delegate only when authorized. Assign one owner, scope, dependencies and checks per result. Verify returned evidence.
 
-Lead with outcomes. Distinguish inspection from tests passed, failed, blocked or skipped. Record shortcut limits and revisit triggers. Hand off revision, decisions pending and next action. Recheck on resume.
+Lead with results. Keep routine replies brief. Separate inspection from tests passed, failed, blocked or skipped. Record shortcut limits and revisit triggers. Hand off revision, pending decisions and next action. Recheck on resume.
