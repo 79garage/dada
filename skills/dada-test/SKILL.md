@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # dada test
 
+If Local Code Search is already available and authorized, choose only relevant tools. Use check_rules to compare a documented term with code and tests. Confirm expectations independently.
+
 Use the project's existing test framework, file layout, naming, and helpers. Do not add a new test library without asking.
 
 Apply [Verification](../dada-go/verification.md) when selecting tests, setting up integration runs and recording results. Compare failures to the base when deciding whether the change introduced them.

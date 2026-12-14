@@ -4,9 +4,9 @@
 
 **สกิลเดียวสำหรับงานพัฒนา** สั่งให้ Agent วางแผน แก้บั๊ก ตรวจโค้ด หรือทดสอบด้วยภาษาปกติ แล้วดูหลักฐานว่างานส่วนไหนผ่านและส่วนไหนยังไม่ได้ลอง
 
-[![dada skill](https://img.shields.io/badge/skill-0.0.3-16885e)](https://github.com/79garage/dada/releases/tag/skill-v0.0.3) [![plugin](https://img.shields.io/badge/version-2.2.1-blue)](PLUGIN.th.md) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![dada skill](https://img.shields.io/badge/skill-0.0.4-16885e)](https://github.com/79garage/dada/releases/tag/skill-v0.0.4) [![plugin](https://img.shields.io/badge/version-2.2.1-blue)](PLUGIN.th.md) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[English](README.md) · [ดาวน์โหลด dada-0.0.3.zip](https://github.com/79garage/dada/releases/download/skill-v0.0.3/dada-0.0.3.zip) · [ค่า SHA-256](https://github.com/79garage/dada/releases/download/skill-v0.0.3/dada-0.0.3.zip.sha256) · [คู่มือติดตั้ง](standalone/README.md#thai) · [คู่มือปลั๊กอิน](PLUGIN.th.md)
+[English](README.md) · [ดาวน์โหลด dada-0.0.4.zip](https://github.com/79garage/dada/releases/download/skill-v0.0.4/dada-0.0.4.zip) · [ค่า SHA-256](https://github.com/79garage/dada/releases/download/skill-v0.0.4/dada-0.0.4.zip.sha256) · [คู่มือติดตั้ง](standalone/README.md#thai) · [คู่มือปลั๊กอิน](PLUGIN.th.md)
 
 <a id="install-codex"></a>
 ## เริ่มใช้กับ Agent ใหม่
@@ -27,7 +27,9 @@
 
 ตรวจว่า Agent เรียกสกิลจริง และแยกผลที่อ่านจากโค้ดออกจากสิ่งที่ทดสอบแล้ว ถ้าโปรแกรมไม่เลือกสกิลเอง ให้เติม “ใช้ dada” หรือเปิดตัวเลือกเรียกอัตโนมัติในพื้นที่นั้น
 
-**ใหม่ใน 0.0.3** · Dada ตรวจว่าระบบเดิมทำได้แค่ไหนก่อนแก้โค้ด ลองถามว่า “จุดไหนที่แก้ไว้ชั่วคราวแต่ยังไม่ได้กำหนดว่าจะกลับมาแก้เมื่อไร” เพื่อใช้[เกณฑ์รีวิว](standalone/dada/references/review.md)ได้ทันทีโดยไม่ต้องลงปลั๊กอินเพิ่ม
+**ใหม่ใน 0.0.4** · เลือก[เครื่องมือค้นหา](standalone/dada/references/local.md)ตามโจทย์ด้วย Local Code Search 1.0.0 ลองถามว่า “ไล่ขั้นตอนชำระเงินจากหน้าจอถึง API พร้อมอ้างอิงโค้ดแต่ละจุด”
+
+Dada ตรวจว่าระบบเดิมทำได้แค่ไหนก่อนแก้โค้ด ลองถามว่า “จุดไหนที่แก้ไว้ชั่วคราวแต่ยังไม่ได้กำหนดว่าจะกลับมาแก้เมื่อไร” เพื่อใช้[เกณฑ์รีวิว](standalone/dada/references/review.md)ได้ทันทีโดยไม่ต้องลงปลั๊กอินเพิ่ม
 
 ## ครั้งแรกทำอะไรได้บ้าง
 

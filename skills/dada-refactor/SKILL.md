@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # dada refactor
 
+If Local Code Search is already available and authorized, choose only relevant tools. Use change_impact on the changed symbol. Verify callers and tests in current source.
+
 The structure changes; the behavior does not. A bug or missing feature found on the way is split out and reported, not fixed in the same change.
 
 1. **Pin behavior first.** Find the tests that cover the area. If coverage is thin, write characterization tests or a snapshot of current outputs before moving anything. Type-check and lint are not a pin.

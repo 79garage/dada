@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # dada debug
 
+If Local Code Search is already available and authorized, choose only relevant tools. Use trace_flow for the failing path or trace_api for a route mismatch. Verify against source and reproduce.
+
 If the cause is already clear and the fix is small and reversible, confirm the symptom, fix it and rerun the relevant check. Finish there. For financial or other high-risk changes, settle scope up front with `../dada-plan/SKILL.md` before implementation. Redact secrets from shared evidence.
 
 ## 1. Build a loop that goes red (most of the work)

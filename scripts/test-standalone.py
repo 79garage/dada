@@ -198,6 +198,15 @@ class FirstRun(unittest.TestCase):
         self.assertEqual(setup.contents(dest), setup.contents(SKILL))
         self.assertEqual(self.cli("--install-to", self.skills, "--upgrade")["skill"], "unchanged")
 
+    def test_upgrade_from_003(self):
+        dest = self.install_release("0.0.3")
+        before = setup.contents(dest)
+        args = ("--install-to", self.skills, "--upgrade")
+        self.assertEqual(self.cli(*args)["skill"], "upgraded-with-backup")
+        self.assertEqual(setup.contents(self.skills.parent / ".dada-backup-0.0.3"), before)
+        self.assertEqual(setup.contents(dest), setup.contents(SKILL))
+        self.assertEqual(self.cli(*args)["skill"], "unchanged")
+
     def test_upgrade_from_002(self):
         dest = self.install_release("0.0.2")
         before = setup.contents(dest)

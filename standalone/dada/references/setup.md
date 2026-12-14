@@ -5,7 +5,7 @@ Use the current agent and its permissions. Never switch models, grant access, in
 ## Activate once
 
 - In OpenBot, use the shared skill named exactly `dada`. Inspect the target with `read_agent` and match `list_local_skills` and `read_local_skill`. Install the selected revision with `install_local_skill` only if requested and missing or outdated. Enable with `set_skill_enabled` only if requested and disabled. Recheck the target. Do not write into managed folders by hand.
-- Other hosts can run the verified bundle's helper with `--install-to "SKILLS_DIR"` for one scope. A repeat is a no-op. Use `--upgrade` only for an authorized upgrade from an unchanged 0.0.1 or 0.0.2. The helper keeps `.dada-backup-<old version>` next to the skills directory. Leave conflicts, older subskills and hooks intact. Report overlapping triggers. Reload skills if needed.
+- Other hosts can run the verified bundle's helper with `--install-to "SKILLS_DIR"` for one scope. A repeat is a no-op. Use `--upgrade` only for an authorized upgrade from an unchanged 0.0.1, 0.0.2 or 0.0.3. The helper keeps `.dada-backup-<old version>` next to the skills directory. Leave conflicts, older subskills and hooks intact. Report overlapping triggers. Reload skills if needed.
 
 ## Automatic use
 
@@ -22,7 +22,7 @@ python -IB "PATH_TO_DADA/scripts/setup.py" --project "GIT_ROOT"
 Use the user's specific worktree. Omit the project if unknown. Never infer a root from the first search result. If access is missing, name the folder needed. Without Python, read the skill directly, use Git and existing scoped tools, and mark the automated checks skipped.
 
 - **Local checks** only contact the expected loopback service (default port 8093, override with `--port`). File verification alone does not confirm a working model.
-- **Install** missing Windows x64 tools only when requested. Choose `--tools search`, `--tools pilot` or `--tools both`. Supply `--packages "FOLDER"` for an authorized offline kit. For authorized downloads instead supply `--search-repo OWNER/REPO` and/or `--pilot-repo OWNER/REPO` using the signed-in GitHub CLI. Never guess private sources or run unverified packages. Add `--start` only to launch the installed search service on request.
+- **Install** missing Windows x64 tools (Local Code Search 1.0.0, SugarBot Pilot 0.0.1) only when requested. Choose `--tools search`, `--tools pilot` or `--tools both`. Supply `--packages "FOLDER"` for an authorized offline kit. For authorized downloads instead supply `--search-repo OWNER/REPO` and/or `--pilot-repo OWNER/REPO` using the signed-in GitHub CLI. Never guess private sources or run unverified packages. Add `--start` only to launch the installed search service on request.
 - **Connect** with `--connect` only when indexing that exact Git root is authorized. Indexing can include untracked files and use the configured embedding service. Apply any approved `--include "src/**"` or `--exclude "private/**"` rules at registration. Repeat flags for more rules. A subfolder grant never permits indexing its parent. Do not relax existing policies. The scoped CLI works without MCP. For MCP use the host's approved single-project connection and verify it with [local.md](local.md).
 - **Test** with `--probe` for an authorized local search and synthetic two-choice model check. The probe never sends code to Pilot. Use `--pilot-exe` for a verified nonstandard location. For a real coding task, follow [local.md](local.md) and read back source evidence.
 

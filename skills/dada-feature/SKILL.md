@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # dada feature
 
+If Local Code Search is already available and authorized, choose only relevant tools. Use smart_search for a user description or code_search for an exact symbol. Confirm the existing behavior first.
+
 Use the scope and decisions agreed at the start. For L, follow `../dada-plan/SKILL.md` and reuse the approval already given. Follow [Verification](../dada-go/verification.md) to choose checks before the first slice and collect evidence through the final review.
 
 1. **Trace.** Find the entry point, the data flow, and every caller the change touches. Find the closest existing feature and copy its patterns, naming, and file layout.

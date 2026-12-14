@@ -1,5 +1,10 @@
 # Changelog
 
+## Standalone skill 0.0.4
+
+- Route local searches by task, verify findings and report partial coverage. Add focused hints to related plugin skills.
+- Pin the optional Windows search kit to 1.0.0. Back up unchanged 0.0.3 installs on explicit upgrade.
+
 ## Standalone skill 0.0.3
 
 - Verify existing behavior first. Reuse project code and platform features before adding dependencies. Check all affected callers and preserve safeguards.

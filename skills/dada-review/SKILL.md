@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Dada review
 
+If Local Code Search is already available and authorized, choose only relevant tools. Use change_impact for callers or check_rules for expected behavior. Reserve audit_flow for authorized project audits. Verify each lead.
+
 Review the scope the user names. Otherwise start with the working diff, falling back to the last commit. For named files or attached source, start there. Inspect a caller, contract or test only when it could establish or disprove a finding.
 
 Trace input → behavior → consequence. Check correctness, safety, failure handling, expected load and relevant test gaps. Give the source location and a concrete failing example. Reuse evidence already available. Run a focused check when practical; distinguish traced examples from executed tests. Include only findings supported by the code. Do not edit during a review unless asked.

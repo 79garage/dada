@@ -4,6 +4,8 @@ Read-only unless asked to edit. Match the requested depth. Report each fact once
 
 ## Review or audit
 
+For configured projects, [choose a focused search](local.md) for impact, API links or incomplete steps. Confirm candidates before reporting.
+
 Trace real paths from inputs to outputs or storage. Include unchanged callers and aliases. For audits, map entry points and prioritize risk. Test boundaries on both sides and at the limit. Check data loss, retries and concurrency under realistic load before performance or cleanup. Verify dynamic and configuration references before calling code unused.
 
 Rank confirmed issues by impact. Give one short row per finding with file and line, failing input, expected vs actual result, affected callers, smallest fix and check. Omit speculation. End with verification and gaps in one line.

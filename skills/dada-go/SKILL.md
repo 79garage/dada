@@ -10,7 +10,7 @@ Quality first: never trade a required check, a needed question, a regression tes
 
 Safe changes, every size: before editing, trace the impact (callers, dependencies, data flow). Change only what the task needs; note other problems instead of fixing them. Ask before changing a schema, a public API or stored data. Before calling it done, run the related tests and check that existing behavior still works.
 
-Known path or small repo: read directly; else search first. Read line ranges; skip generated, vendor, lockfiles. Batch independent reads and edits. L wide searches: a small-model helper, result under 150 words. Between phases: `/compact`.
+Known path or small repo: read directly; else search first. If allowed: code_search for names, smart_search for questions. Read line ranges; skip generated, vendor, lockfiles. Batch independent reads and edits. L wide searches: a small-model helper, result under 150 words. Between phases: `/compact`.
 
 Choose a role: Direct when asked to do the work yourself, Dispatcher when asked to assign it, Worker mode only for a `mode: worker` brief addressed to you. For team roles, saved handoffs or unclear ownership, read [Role and handoff](../dada-orchestrate/brief.md). For card work, keep changes within the card and report unrelated findings separately.
 

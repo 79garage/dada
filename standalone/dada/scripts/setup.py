@@ -19,7 +19,7 @@ from zipfile import ZipFile, BadZipFile
 
 
 SKILL = Path(__file__).resolve().parents[1]
-VERSION = "0.0.3"
+VERSION = "0.0.4"
 RULE = ("## Dada\n\n"
         "- For software work in this workspace, including reviews, use the installed "
         "`dada` skill before reading code or making changes. If a Skill tool is available, "
@@ -37,14 +37,21 @@ PREVIOUS = {
         "references/setup.md": "3651f9fd33d5b47f19282bf24a9343913ee22eec6b87f9326b2424c2aac2317f",
         "scripts/setup.py": "3bf547c9e656120fe030c7d0b1a5b2c0b904bcba132bb8e2e5ddcec7a4cb4fef",
     },
+    "0.0.3": {
+        "references/local.md": "c4cc72d46fef161d2c3316cb90e9db260026c7325a9367577c6baef627bac70d",
+        "references/review.md": "e062db0415a0986e8c79127a88186a08ded171d830033d7221b9f5730a323398",
+        "references/setup.md": "26292c39cf972e5969cdabcc889b7cea45944cd079092cfdec9d1f272a9e4ba9",
+        "scripts/setup.py": "c4df29c0236147924b1edb473ed2fda4d07f7db0ee884327083c235f231342fb",
+        "SKILL.md": "196a53e0b3199edb781a473c59dcf3f3f42ce1012ac0a7dc785fa0bb09e69e66",
+    },
 }
-INSTALLER = "LocalCodeSearch-Setup-0.0.1-win-x64.exe"
+INSTALLER = "LocalCodeSearch-Setup-1.0.0-win-x64.exe"
 PILOT_ZIP = "SugarBot-Pilot-0.0.1-win-x64.zip"
 LAUNCHER = "LocalCodeSearch.exe"
 PILOT = "sugar-pilot.exe"
 SHA256 = {
-    INSTALLER: "25c0d6fc813d78dbaae491c420f440d8c8dbd68e556a8b42df85f04048cf1b26",
-    LAUNCHER: "5b9a3d1afb398c758851acfe014078095aec4b1e01fd53800aa9716f22f9066b",
+    INSTALLER: "32fbc3d2901d02464f83b8c06320005b46b4b9df349f01c9fa5b64ae0ecb8b30",
+    LAUNCHER: "1036c7c9adfef7633c99e1f39aff86cc5a53fca71594e9252f9fcb9548c7af77",
     PILOT_ZIP: "72b5b05e37961f16a75382165be751107536675142c48d22c059061be36ccc79",
     PILOT: "db557eae5fb2a75c8eeb953bbc6f4b8794c1682af3055c0c6f0ec916771b0001",
 }
@@ -217,7 +224,7 @@ def install_tools(stack, root, tools, packages, start, search_repo, pilot_repo):
         if launcher.exists() or not want_search:
             checked(launcher, LAUNCHER)
         else:
-            installer = package(stack, packages, "Local-Code-Search", INSTALLER, search_repo, "v0.0.1")
+            installer = package(stack, packages, "Local-Code-Search", INSTALLER, search_repo, "v1.0.0")
     if want_pilot:
         if pilot.exists():
             checked(pilot, PILOT)
@@ -369,7 +376,7 @@ def check_search(args, root, ref):
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--install-to", type=Path, metavar="SKILLS_DIR", help="Install just the dada directory")
-    parser.add_argument("--upgrade", action="store_true", help="Back up and replace an unmodified 0.0.1 or 0.0.2 copy")
+    parser.add_argument("--upgrade", action="store_true", help="Back up and replace an unmodified 0.0.1, 0.0.2 or 0.0.3 copy")
     parser.add_argument("--auto", action="store_true", help="Add one workspace instruction for coding tasks")
     parser.add_argument("--project", type=Path, help="Exact authorized local Git worktree root")
     parser.add_argument("--connect", action="store_true", help="Allow indexing the specified root if missing")
