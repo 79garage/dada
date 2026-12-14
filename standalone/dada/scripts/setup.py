@@ -19,14 +19,29 @@ from zipfile import ZipFile, BadZipFile
 
 
 SKILL = Path(__file__).resolve().parents[1]
-VERSION = "0.0.4"
+VERSION = "0.0.6"
 RULE = ("## Dada\n\n"
         "- For software work in this workspace, including reviews, use the installed "
         "`dada` skill before reading code or making changes. If a Skill tool is available, "
         "invoke `dada` with it. Otherwise read `{path}/skills/dada/SKILL.md`. "
         "Skip this rule for unrelated questions and setup itself.\n")
-FILES = {"SKILL.md", "references/local.md", "references/review.md", "references/setup.md", "scripts/setup.py"}
+FILES = {"SKILL.md", "references/local.md", "references/review.md", "references/setup.md", "scripts/setup.py", "scripts/lcs.py"}
 PREVIOUS = {
+    "0.0.5": {
+        "references/local.md": "46a359536bb182e3a2b75c4f548748e92dd968eccf31f41eb1c96166dfb259bb",
+        "references/review.md": "9d0c4b5d09a704620fd701f221dac530a0c542748a9f69d09fb93fa58424bc98",
+        "references/setup.md": "5b3056091046f57c3bef6c97229a523a494c3389a516de1e76e0a050e27977e2",
+        "scripts/lcs.py": "2667a0f0fb1f8288a8665934ee18b402561c1ddcbf75162299460353e576bc72",
+        "scripts/setup.py": "8d0e1800aed27d505e4d31eedaf6e602e41dfa239e1352fc6ebd8780eba0b3b3",
+        "SKILL.md": "2323deaac858db7075ea8184faf5aa2678e8fa34c4a11a7dde0a94f524b8b339"
+},
+    "0.0.4": {
+        "SKILL.md": "6e31ed972b9f8aa701a08fafc1d75c0728103c996aaab961c7a337d1afcfe0ba",
+        "references/local.md": "11ec3a633d6a12aaed7f3a066c40cebcd7bf9a58b7db94b7b7e930cc813e1078",
+        "references/review.md": "9d0c4b5d09a704620fd701f221dac530a0c542748a9f69d09fb93fa58424bc98",
+        "references/setup.md": "155e26bad9debdabe52e33b3b80544ed7fce754122957f905379c87de4a483c7",
+        "scripts/setup.py": "61d2c6005baf0d2edd849d3830160aea2f81e5bf2d7967d4835ae932a5e69c9b"
+},
     "0.0.1": {
         "SKILL.md": "7b9ec44eb7f26cccd2a8554e69f77bf6fab4f22543c72c06ede83327f7365316",
         "references/local.md": "ac2650e6a2591d22e41a5ec42a1e9bc84242ff19a5234afcda9afc3fae3504cb",
@@ -45,13 +60,13 @@ PREVIOUS = {
         "SKILL.md": "196a53e0b3199edb781a473c59dcf3f3f42ce1012ac0a7dc785fa0bb09e69e66",
     },
 }
-INSTALLER = "LocalCodeSearch-Setup-1.0.0-win-x64.exe"
+INSTALLER = "LocalCodeSearch-Setup-6.0.1-win-x64.exe"
 PILOT_ZIP = "SugarBot-Pilot-0.0.1-win-x64.zip"
 LAUNCHER = "LocalCodeSearch.exe"
 PILOT = "sugar-pilot.exe"
 SHA256 = {
-    INSTALLER: "32fbc3d2901d02464f83b8c06320005b46b4b9df349f01c9fa5b64ae0ecb8b30",
-    LAUNCHER: "1036c7c9adfef7633c99e1f39aff86cc5a53fca71594e9252f9fcb9548c7af77",
+    INSTALLER: "51d25ccdfb4f2bc11a7dce930893cd83a0f636516d8eecdceccf02533655dec9",
+    LAUNCHER: "0b5eefea566b02106c56756779ca798454de25f04b87cc34fcdd800548b5e303",
     PILOT_ZIP: "72b5b05e37961f16a75382165be751107536675142c48d22c059061be36ccc79",
     PILOT: "db557eae5fb2a75c8eeb953bbc6f4b8794c1682af3055c0c6f0ec916771b0001",
 }
@@ -177,8 +192,11 @@ def run(command, *, payload=None, timeout=10):
 
 def checked(path, name):
     path = plain(path)
+    allowed = {SHA256[name]}
+    if name == LAUNCHER:
+        allowed.add("fcab72657b7c10d2c70a59eb78f6790a3ebaf4b646fe8db5518e84ceace2995b")  # existing 6.0.0 installs
     require(path.is_file() and path.stat().st_size < 64 * 1024 * 1024
-            and digest(path.read_bytes()) == SHA256[name], "unverified-" + name)
+            and digest(path.read_bytes()) in allowed, "unverified-" + name)
     return path
 
 
@@ -224,7 +242,7 @@ def install_tools(stack, root, tools, packages, start, search_repo, pilot_repo):
         if launcher.exists() or not want_search:
             checked(launcher, LAUNCHER)
         else:
-            installer = package(stack, packages, "Local-Code-Search", INSTALLER, search_repo, "v1.0.0")
+            installer = package(stack, packages, "Local-Code-Search", INSTALLER, search_repo, "v6.0.1")
     if want_pilot:
         if pilot.exists():
             checked(pilot, PILOT)
@@ -376,7 +394,7 @@ def check_search(args, root, ref):
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--install-to", type=Path, metavar="SKILLS_DIR", help="Install just the dada directory")
-    parser.add_argument("--upgrade", action="store_true", help="Back up and replace an unmodified 0.0.1, 0.0.2 or 0.0.3 copy")
+    parser.add_argument("--upgrade", action="store_true", help="Back up and replace an unmodified 0.0.1 through 0.0.5 copy")
     parser.add_argument("--auto", action="store_true", help="Add one workspace instruction for coding tasks")
     parser.add_argument("--project", type=Path, help="Exact authorized local Git worktree root")
     parser.add_argument("--connect", action="store_true", help="Allow indexing the specified root if missing")
