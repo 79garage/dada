@@ -35,7 +35,13 @@ for j in .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plug
 done
 ver=$(sed -n 's/.*"version": *"\([0-9.]*\)".*/\1/p' .claude-plugin/plugin.json)
 grep -q "\"version\": \"$ver\"" .cursor-plugin/plugin.json || { echo "FAIL cursor plugin version != $ver"; fail=1; }
-for f in README.md README.th.md; do grep -q "badge/version-$ver-" "$f" || { echo "FAIL $f version badge != $ver"; fail=1; }; done
+for f in PLUGIN.md PLUGIN.th.md; do grep -q "badge/version-$ver-" "$f" || { echo "FAIL $f version badge != $ver"; fail=1; }; done
+skill_ver=$(awk -F'"' '/^  version: / {print $2}' standalone/dada/SKILL.md)
+for f in README.md README.th.md; do
+  if [ -z "$skill_ver" ] || ! grep -qF "badge/skill-$skill_ver-" "$f" || grep -qF "badge/version-" "$f"; then
+    echo "FAIL $f should show only the skill version $skill_ver"; fail=1
+  fi
+done
 grep -Eq "^## $ver[[:space:]]*$" CHANGELOG.md || { echo "FAIL CHANGELOG has no ## $ver"; fail=1; }
 [ -f NOTICE ] && grep -q "Lauren Tan" NOTICE && grep -q "Matt Pocock" NOTICE && grep -q "DietrichGebert" NOTICE || { echo "FAIL NOTICE missing or incomplete"; fail=1; }
 sh -n hooks/session-start.sh || { echo "FAIL hook syntax"; fail=1; }

@@ -4,7 +4,7 @@
 
 **One skill for coding tasks.** Ask your agent to plan a feature, fix a bug or verify a change. Dada guides the work and reports what was tested.
 
-[![dada skill](https://img.shields.io/badge/skill-0.0.6-16885e)](https://github.com/79garage/dada/releases/tag/skill-v0.0.6) [![plugin](https://img.shields.io/badge/version-2.2.1-blue)](PLUGIN.md) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![dada skill](https://img.shields.io/badge/skill-0.0.6-16885e)](https://github.com/79garage/dada/releases/tag/skill-v0.0.6) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [ภาษาไทย](README.th.md) · [Download dada-0.0.6.zip](https://github.com/79garage/dada/releases/download/skill-v0.0.6/dada-0.0.6.zip) · [SHA-256](https://github.com/79garage/dada/releases/download/skill-v0.0.6/dada-0.0.6.zip.sha256) · [First run](standalone/README.md) · [Plugin guide](PLUGIN.md)
 
@@ -27,7 +27,7 @@ In a new session, try this in a project you can read.
 
 A useful answer distinguishes source inspection from tests actually run. If the host skips automatic skill selection, say **“Use dada”** or opt into the workspace instruction. No automatic selection works on every host.
 
-**New in 0.0.6** · [Search and open across sessions](standalone/dada/references/local.md) with a scoped profile on Local Code Search 6.0.1. Existing 6.0.0 installations still work.
+**New in 0.0.6** · [Search and open across sessions](standalone/dada/references/local.md) with the same Local Code Search profile.
 
 Dada checks what already works before editing. Ask “Which temporary fixes still lack a condition for revisiting them?” to load the [review guide](standalone/dada/references/review.md). The standalone skill needs no extra plugin.
 
