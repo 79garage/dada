@@ -1,6 +1,6 @@
-# Dada plugin 2.2.1
+# Dada plugin 2.2.2
 
-[![plugin](https://img.shields.io/badge/version-2.2.1-blue)](CHANGELOG.md#221) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![plugin](https://img.shields.io/badge/version-2.2.2-blue)](CHANGELOG.md#222) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [ติดตั้ง](#install-codex) · [งานแรก](#ลองสั่งงานแรก) · [สกิล](#สกิลทั้งหมด) · [Wiki](https://github.com/79garage/dada/wiki#thai) · [English](PLUGIN.md)
 
@@ -292,7 +292,7 @@ claude.max: claude-fable-5-2
 <details>
 <summary><strong>การจัดการงานหลายขั้นตอน</strong></summary>
 
-งานหลายขั้นตอน งานที่ยังไม่ชัด หรืองานข้ามบทบาท ใช้ `dada-orchestrate` เป็นทางเข้า (`/dada-orchestrate`, plugin: `/dada:dada-orchestrate`) คำถามจะตอบเลย งานเล็กที่ชัดส่งให้ `dada-go` ทันที นอกนั้น:
+`dada-orchestrate` เป็นทางเข้าของทุกงาน (`/dada-orchestrate`, plugin: `/dada:dada-orchestrate`) คำถามจะตอบเลย งานเล็กที่ชัด (S: ชัด ย้อนกลับได้ หนึ่งถึงสองไฟล์) ทำเองในไฟล์นี้ด้วยการตรวจเฉพาะจุดครั้งเดียว โดยไม่โหลด `dada-go` หรือ `verification.md` ถ้าสั่ง `/dada-go` ก็ยังใช้ได้เหมือนเดิม งานหลายขั้นตอน งานที่ยังไม่ชัด หรืองานข้ามบทบาท:
 
 - **ถามให้ครบ** รอบเดียว ไม่เกิน 3 ข้อ แต่ละข้อมีคำตอบแนะนำ ตอบ "yes" คือรับทั้งหมด และตรวจข้อเท็จจริงเองก่อนถาม
 - **เขียน brief** ต่องานด้วยแบบฟอร์มคงที่: เป้าหมาย, เสร็จเมื่อ, ขอบเขต, ห้ามแตะ, สิทธิ์, ขนาด, ความเสี่ยง, model ([brief.md](skills/dada-orchestrate/brief.md))
@@ -315,7 +315,7 @@ claude.max: claude-fable-5-2
 
 - **ตั้งค่า:** พิมพ์ `dada setup` จะตรวจเฉพาะเครื่องนี้ (`dada-local/scripts/detect.py`) แสดงรายชื่อ model แล้วถามครั้งเดียวว่าใช้ตัวไหนเขียนโค้ด
 - **ลำดับงาน:** `dada-orchestrate` ถามให้ชัด → `dada-go` วางแผนและเขียน ticket → `dada-local` ให้ local เขียนและรัน test ทีละ ticket → `dada-go` review diff และรัน test ทั้งระบบ
-- **ticket gate:** เป้าหมายเดียว ไม่เกิน 3 ไฟล์ มีตัวอย่าง มี test ที่รันได้ มีรายการห้ามแตะ และ context ไม่เกิน 70k (`local.context`) งานออกแบบ debug ที่ยังไม่รู้สาเหตุ security เงินหรือภาษี schema และ migration ไม่ส่ง local ใช้เฉพาะงาน M และ L
+- **ticket gate:** เป้าหมายเดียว ไม่เกิน 3 ไฟล์ มีตัวอย่าง มี test ที่รันได้ มีรายการห้ามแตะ และ context ไม่เกิน `local.context` (ค่าเริ่มต้น 32k) งานออกแบบ debug ที่ยังไม่รู้สาเหตุ security เงินหรือภาษี schema และ migration ไม่ส่ง local ใช้เฉพาะงาน M และ L
 - **fallback ทีละ ticket:** ลองซ้ำ 1 ครั้งพร้อม error เต็ม → แตก ticket เล็กลง → agent หลักทำเอง → ถามคุณ ย้อนไฟล์ทุกครั้งก่อน fallback และรายงานว่า ticket ไหนทำบน local ticket ไหน fallback เพราะอะไร
 - **ความปลอดภัย:** เรียกได้เฉพาะ `127.0.0.1` หรือ `localhost` ยกเว้นตั้ง `local.allow_remote: on` ไม่ส่งไฟล์ที่น่าจะมี secret หรือ `.env` ปฏิเสธการแก้ไฟล์นอก ticket และถือคำตอบของ model เป็นข้อมูล ไม่ใช่คำสั่ง
 - **ใช้ได้ทุกเครื่อง:** ใช้แค่ Python 3.8+ standard library บน Windows, macOS, Linux จาก agent ใดก็ได้ที่รันคำสั่ง shell ได้ ChatGPT บนเว็บไม่มี shell จึงทำงานแบบ 1.9

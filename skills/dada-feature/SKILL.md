@@ -13,7 +13,7 @@ Use the scope and decisions agreed at the start. For L, follow `../dada-plan/SKI
 1. **Trace.** Find the entry point, the data flow, and every caller the change touches. Find the closest existing feature and copy its patterns, naming, and file layout.
 2. **Shape.** Write the data shape first: types, schema, state, API contract. Pick the structure that removes branches (typed model, state machine, lookup table) over scattered conditionals. Make invalid states unrepresentable where the language allows.
 3. **Seams.** Name the public interfaces the tests will hit. Prefer existing seams and the highest one that still isolates the behavior.
-4. **Slices.** Build one thin vertical slice at a time: one failing test, the least code to pass it, run it. Then the next slice. Run type-check and the touched test files after each slice.
+4. **Slices.** Build one thin vertical slice at a time: one failing test, the least code to pass it, run it. Then the next slice. Run type-check and the touched test files after each slice; when the next slices are independent, build them together and run those checks once for the batch.
 5. **Boundaries.** Validate input at system edges (HTTP, CLI, file, DB, third-party). Inside, trust the types. Handle errors where you can act on them.
 6. **Finish the job.** Wire it in (routes, config, migrations, docs a user needs). No TODO stubs, no dead flags, no unused code.
 7. **Prove it.** Run the checks selected under Verification. Exercise the feature on the real surface (run the CLI, hit the endpoint, open the page) and quote the key output line.

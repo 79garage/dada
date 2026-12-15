@@ -18,7 +18,7 @@ No loop possible: stop, list what you tried, and ask for access, a captured arti
 
 ## 2. Minimise
 
-Cut inputs, config, and steps one at a time until every remaining piece is needed for the failure.
+Bisect: drop half of the inputs, config, or steps at once; if it still fails keep the smaller half, else restore that half and split the other. Finish one at a time only for the last few pieces, until every remaining piece is needed for the failure.
 
 ## 3. Hypothesise
 

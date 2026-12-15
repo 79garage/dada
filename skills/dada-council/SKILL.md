@@ -17,7 +17,7 @@ Opt-in escalation for decisions where a wrong answer is expensive. Never the def
 
 Off: "no council" or "ปิดหลายหัว" ends it for the task.
 
-## Levels (start at the lowest that fits; escalate only if it stays unresolved)
+## Levels (default: level 1 only; escalate only if it stays unresolved or the user asks)
 
 1. **Deep solo.** Largest available model at high effort. List hypotheses or options, and the check that would kill each; run the checks.
 2. **Two heads.** Write a 3-6 point rubric first. Give the same brief (goal, file paths, constraints, rubric; no pasted files, no hint of your answer) to two helpers on different models, each returning under 300 words with evidence. Score both against the rubric, then settle each disagreement by running a test or a probe, never by vote.

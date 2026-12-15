@@ -112,7 +112,7 @@ class LocalTests(unittest.TestCase):
         self.assertIn("a + b", self.calc())
         path, body = Fake.requests[0]
         self.assertEqual(path, "/api/chat")
-        self.assertEqual(body["options"]["num_ctx"], 70000)
+        self.assertEqual(body["options"]["num_ctx"], 32000)
         stats = json.loads((self.root / ".dada/local-stats.json").read_text())
         self.assertEqual(stats[-1]["status"], "done")
 

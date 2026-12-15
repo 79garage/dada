@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.2
+
+- `dada-orchestrate` is the front door for every task. A small clear task (S: clear, reversible, one or two files) is done there with one targeted check, without loading `dada-go` or `verification.md`. `/dada-go` still works when asked for it. M/L work reads `brief.md` only on demand.
+- S tasks in `dada-go` use one targeted check and skip `verification.md`; M/L and merge-bound work still read it.
+- `dada-local/scripts/local_run.py`: health check before each call, streamed replies with a stall timeout (`local.stall`, default 90s), optional ticket `ranges` to send only relevant lines, retry with only the tail of the error, default `local.context` 32k, and parallel tickets (`local_run.py t1.json t2.json ...`) across `local.url` plus `local.endpoints`, one ticket per healthy endpoint, tickets sharing files run in order.
+- Codex chat hook caches the project file list until HEAD, the index or a listed directory changes, and sends shorter guidance.
+- Less repeated text: the orchestrate reply points to the `dada-go` reply format, and `models.md` points to the L start line in `budget.md`.
+- `dada-feature` batches checks for independent slices, `dada-debug` bisects when minimising, and `dada-council` defaults to level 1.
+- The standalone skill stays at 0.0.6.
+
 ## Standalone skill 0.0.4
 
 - Route local searches by task, verify findings and report partial coverage. Add focused hints to related plugin skills.

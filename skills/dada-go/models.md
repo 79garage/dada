@@ -25,5 +25,5 @@ Checked 2026-12-06. Model names change often: if a name is rejected, set `<host>
 
 - Prefer a lower effort or reasoning setting on the same model for simple subagent work before dropping a tier.
 - Judge cost per finished task: a cheaper model that needs a second fix round is not cheaper.
-- Start line for L names each real model and the reason, e.g. `dada: debug · L · main: large = opus (hard reasoning) · helpers: small = haiku (search) · review: large, other model`; unknown: `session model`.
+- The L start line and its format: `budget.md`.
 - "Which model?": run `python3 ../dada-setup/scripts/which_models.py --host <host>` and show its lines.
