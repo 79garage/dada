@@ -1,15 +1,16 @@
 ---
 name: dada-orchestrate
-description: 'Multi-step, unclear or cross-role work: clarify, brief, dispatch, verify, report.'
+description: 'Coding tasks of any size: do small clear tasks, or clarify, brief, dispatch, verify, report.'
 ---
 
 # dada orchestrate
 
-Front door for work bigger than one clear task. Quality and safety rules of `../dada-go/SKILL.md` apply throughout.
+Front door for every task. Quality first: never trade a required check, a needed question, a regression test or a safety step for tokens.
 
 ## Route first
 - Question or chat: answer directly. Stop.
-- Small, clear task inside your own role: follow `../dada-go/SKILL.md` directly. Stop here.
+- Small, clear task inside your own role (S: clear, reversible, one or two files): do it here, from this file only. Before editing, trace the impact (callers, data flow). Change only what the task needs. Ask before changing a schema, a public API or stored data. Run one targeted check that covers the change and confirm existing behavior still works; do not open `verification.md`. Short result in the reply format below. Stop here.
+- `/dada-go` or an explicit request for it: follow `../dada-go/SKILL.md`.
 - Anything else (multi-step, cross-role, unclear): Clarify → Brief → Dispatch → Verify → Report.
 
 ## Clarify (max 3 questions, one round)
@@ -18,7 +19,7 @@ Front door for work bigger than one clear task. Quality and safety rules of `../
 - Number at most 3 questions in one round, each with a recommended answer; "yes" accepts all.
 
 ## Brief
-Write one brief per deliverable with the template in `brief.md` (read it once per task). Size it S/M/L as in `../dada-go/SKILL.md`.
+Write one brief per deliverable with the template in `brief.md` (M/L only, read on demand). Size it S/M/L as in `../dada-go/SKILL.md`.
 
 ## Dispatch
 - Teammates (other agents or people the host can reach by role) only if config has `team: on`: read `teams.md`. Otherwise use local `dada-go` workers, or do the work yourself.
@@ -31,7 +32,7 @@ Write one brief per deliverable with the template in `brief.md` (read it once pe
 - Check every result against its brief and allowed scope before accepting it; reject scope creep.
 - Local workers: merge results, resolve conflicts, run the full applicable check once.
 - Teammates: verify as in `teams.md`; update cards or handoff notes only after the evidence is verified.
-- Reply: one result line, then short bullets under **Done** / **Evidence** / **Open** / **You**, skipping empty ones.
+- Reply: the reply format of `../dada-go/SKILL.md`.
 
 ## Limits: stop and ask the user when
 - the budget is exceeded;

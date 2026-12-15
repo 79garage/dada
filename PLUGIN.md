@@ -1,6 +1,6 @@
-# Dada plugin 2.2.1
+# Dada plugin 2.2.2
 
-[![plugin](https://img.shields.io/badge/version-2.2.1-blue)](CHANGELOG.md#221) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![plugin](https://img.shields.io/badge/version-2.2.2-blue)](CHANGELOG.md#222) [![Checks](https://github.com/79garage/dada/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/79garage/dada/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [Install](#install-for-codex) · [First task](#your-first-task) · [Skills](#skills) · [Wiki](https://github.com/79garage/dada/wiki) · [ภาษาไทย](PLUGIN.th.md)
 
@@ -286,7 +286,7 @@ To see what each tier resolves to, say "which model" to Dada, or run `python3 sk
 <details>
 <summary><strong>Multi-step workflow orchestration</strong></summary>
 
-For multi-step, unclear or cross-role work, `dada-orchestrate` is the front door (`/dada-orchestrate`, plugin: `/dada:dada-orchestrate`). It answers questions directly, sends a small clear task straight to `dada-go`, and otherwise:
+`dada-orchestrate` is the front door for every task, including multi-step, unclear or cross-role work (`/dada-orchestrate`, plugin: `/dada:dada-orchestrate`). It answers questions directly and does a small clear task (S: clear, reversible, one or two files) itself, with one targeted check and without loading `dada-go` or `verification.md`. `/dada-go` still works when you ask for it. Otherwise it:
 
 - **Clarifies** in one round of at most 3 numbered questions, each with a recommended answer ("yes" accepts all), after checking facts itself.
 - **Briefs** each deliverable with a fixed template: goal, done when, scope, do not touch, authority, size, risk flags, model ([brief.md](skills/dada-orchestrate/brief.md)).
@@ -309,8 +309,10 @@ If you run a local model server (Ollama, LM Studio, llama.cpp or any OpenAI-comp
 
 - **Setup:** Say `dada setup`. It checks this machine only (`dada-local/scripts/detect.py`), lists the models, and asks once which one writes code.
 - **Flow:** `dada-orchestrate` clarifies, `dada-go` plans and writes tickets, `dada-local` runs each ticket on the local model and its test, `dada-go` reviews the diff and runs the full suite.
-- **Ticket gate:** One goal, at most 3 files, an example, a runnable test, files it must not touch, under 70k tokens of context (`local.context`). Design, unknown-cause debugging, security, money or tax, schema and migrations never go local. Only M and L work uses it.
-- **Fallback per ticket:** Retry once with the full error, then a smaller ticket, then your main agent does it, then Dada asks you. Files are restored before each fallback, and the report says which tickets ran locally and why others fell back.
+- **Ticket gate:** One goal, at most 3 files, an example, a runnable test, files it must not touch, under `local.context` tokens of context (default 32k). Design, unknown-cause debugging, security, money or tax, schema and migrations never go local. Only M and L work uses it.
+- **Speed:** Before each call `local_run.py` health-checks the server (a down server falls back at once), streams the reply and stops it if no data arrives for `local.stall` (default 90s). A ticket can set `"ranges"` to send only the relevant lines of a file, and the retry sends only the tail of the error.
+- **Parallel tickets:** List more servers of the same API type as `local.endpoints: <url>,<url>` in `.dada/config.md`. `python3 scripts/local_run.py t1.json t2.json ... --project <repo>` runs independent tickets at the same time, one per healthy endpoint; tickets that share files run one after another.
+- **Fallback per ticket:** Retry once with the tail of the error, then a smaller ticket, then your main agent does it, then Dada asks you. Files are restored before each fallback, and the report says which tickets ran locally and why others fell back.
 - **Safety:** Only `127.0.0.1` or `localhost` unless you set `local.allow_remote: on`; likely secrets and `.env` files are never sent; edits outside the ticket's files are rejected; the model's reply is data, never a command.
 - **Portable:** Python 3.8+ standard library on Windows, macOS and Linux, from any agent that can run a shell command. ChatGPT in the browser has no shell, so it keeps the 1.9 behavior.
 - **Cost:** Not measured yet. Dada does not claim savings from local runs until real benchmarks show them.

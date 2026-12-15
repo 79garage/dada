@@ -2,7 +2,8 @@
 """Run one clear ticket on a local model: gate, call, apply edits, test, restore on failure.
 
 Usage: python3 local_run.py TICKET.json [--project DIR]
-Prints one JSON result. Exit 0 = done, 2 = fallback (files restored), 1 = usage error.
+       python3 local_run.py T1.json T2.json ... [--project DIR]
+Prints one JSON result (or a JSON list for multiple tickets). Exit 0 = done, 2 = fallback, 1 = usage error.
 Standard library only, Python 3.8+, any OS. Talks only to the configured local server.
 """
 
@@ -11,18 +12,21 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import urlparse
 
 MAX_FILES = 3
 MAX_ATTEMPTS = 2
-DEFAULTS = {"url": "http://127.0.0.1:11434", "context": "70k", "timeout": "600s", "api": ""}
+DEFAULTS = {"url": "http://127.0.0.1:11434", "context": "32k", "timeout": "600s", "api": "", "endpoints": ""}
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 # Same filters as dada-go/scripts/chat_context.py: never send likely secrets to any model.
 PRIVATE_PATH = re.compile(r"(^|[._/-])(auth|creds?|credentials?|secrets?|passwords?|tokens?|api[_-]?keys?|"
@@ -68,7 +72,7 @@ def load_config(project):
             continue
         cfg = {}
         for line in text.splitlines():
-            m = re.match(r"^\s*(local(?:\.[a-z_]+)?|privacy)\s*:\s*([^\s#]+)", line)
+            m = re.match(r"^\s*(local(?:\.[a-z0-9_]+)?|privacy)\s*:\s*([^\s#]+)", line)
             if m:
                 cfg[m.group(1)] = m.group(2)
         return cfg
@@ -79,7 +83,8 @@ def settings(project):
     cfg = load_config(project)
     s = {k: cfg.get("local." + k, v) for k, v in DEFAULTS.items()}
     s.update(on=cfg.get("local", "off") == "on", coder=cfg.get("local.coder"),
-             allow_remote=cfg.get("local.allow_remote") == "on")
+             allow_remote=cfg.get("local.allow_remote") == "on",
+             stall=cfg.get("local.stall", "90s"))
     if not s["api"]:
         s["api"] = "ollama" if urlparse(s["url"]).port == 11434 else "openai"
     return s
@@ -118,35 +123,131 @@ def prompt(ticket, texts, error):
         if ticket.get(key):
             parts.append("%s: %s" % (key.replace("_", " ").capitalize(), json.dumps(ticket[key], ensure_ascii=False)))
     parts.append("Test that must pass: " + ticket["test"])
+    ranges = ticket.get("ranges") or {}
     for name, text in texts.items():
+        if name in ranges:
+            m = re.fullmatch(r"\s*(\d+)\s*-\s*(\d+)\s*", str(ranges[name]))
+            if m:
+                start, end = int(m.group(1)), int(m.group(2))
+                lines = text.splitlines(True) if text else []
+                total = len(lines)
+                sel = lines[start - 1:end]
+                parts.append("FILE %s (lines %d-%d of %d):\n%s" % (name, start, end, total,
+                             "".join(sel) if sel else "(empty range)"))
+                continue
         parts.append("FILE %s (current content):\n%s" % (name, text if text else "(empty or new file)"))
     if error:
-        parts.append("Your last edit failed. Full error:\n" + error)
+        parts.append("Your last edit failed. Tail of the error:\n" + error[-3000:])
     return "\n\n".join(parts)
+
+
+def health_check(url, api, timeout=2):
+    """GET /api/tags for ollama, else /v1/models. Raises Fallback on failure."""
+    base = url.rstrip("/")
+    if api == "ollama":
+        endpoint = base + "/api/tags"
+    else:
+        endpoint = base if base.endswith("/v1") else base + "/v1"
+        endpoint = endpoint + "/models"
+    try:
+        req = urllib.request.Request(endpoint)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            r.read()
+    except Exception as e:
+        raise Fallback("server: health check failed for %s: %s" % (url, getattr(e, "reason", None) or e))
 
 
 def call(s, messages, limit):
     url = s["url"].rstrip("/")
+    stall = number(s.get("stall", "90s"), "seconds")
+    overall = number(s["timeout"], "seconds")
     if s["api"] == "ollama":
-        endpoint, body = url + "/api/chat", {"model": s["coder"], "messages": messages, "stream": False,
-                                            "options": {"num_ctx": limit, "temperature": 0}}
+        endpoint = url + "/api/chat"
+        body = {"model": s["coder"], "messages": messages, "stream": True,
+                "options": {"num_ctx": limit, "temperature": 0}}
     else:
         base = url if url.endswith("/v1") else url + "/v1"
-        endpoint, body = base + "/chat/completions", {"model": s["coder"], "messages": messages,
-                                                      "temperature": 0, "stream": False}
+        endpoint = base + "/chat/completions"
+        body = {"model": s["coder"], "messages": messages, "temperature": 0, "stream": True}
     req = urllib.request.Request(endpoint, json.dumps(body).encode("utf-8"),
                                  {"Content-Type": "application/json"})
+    start = time.time()
     try:
-        with urllib.request.urlopen(req, timeout=number(s["timeout"], "seconds")) as r:
-            data = json.loads(r.read().decode("utf-8"))
+        resp = urllib.request.urlopen(req, timeout=stall)
     except (urllib.error.URLError, OSError, ValueError) as e:
         raise Fallback("server: %s" % (getattr(e, "reason", None) or e))
+
     try:
-        if s["api"] == "ollama":
-            return data["message"]["content"]
-        return data["choices"][0]["message"]["content"]
-    except (KeyError, IndexError, TypeError):
-        raise Fallback("server: unexpected reply shape")
+        content_type = resp.headers.get("Content-Type", "")
+        # Treat as single JSON body only when content type is application/json (ignore charset)
+        ct_base = content_type.split(";")[0].strip().lower()
+        if ct_base == "application/json":
+            # Non-streaming JSON response
+            data = json.loads(resp.read().decode("utf-8"))
+            try:
+                if s["api"] == "ollama":
+                    return data["message"]["content"]
+                return data["choices"][0]["message"]["content"]
+            except (KeyError, IndexError, TypeError):
+                raise Fallback("server: unexpected reply shape")
+
+        # Streaming response
+        chunks = []
+        buf = b""
+        while True:
+            elapsed = time.time() - start
+            if elapsed > overall:
+                raise Fallback("server: overall timeout after %ds" % overall)
+            remaining = overall - elapsed
+            read_timeout = min(stall, remaining)
+            resp.timeout = read_timeout
+            try:
+                chunk = resp.read(4096)
+            except (socket.timeout, TimeoutError):
+                raise Fallback("server: stalled: no data for %ds" % stall)
+            except (OSError, ValueError) as e:
+                if isinstance(e, (urllib.error.URLError,)):
+                    raise Fallback("server: %s" % (getattr(e, "reason", None) or e))
+                raise Fallback("server: stalled: no data for %ds" % stall)
+            if not chunk:
+                break
+            buf += chunk
+            # Process complete lines
+            while b"\n" in buf:
+                line, buf = buf.split(b"\n", 1)
+                line_str = line.decode("utf-8", errors="replace").strip()
+                if not line_str:
+                    continue
+                if s["api"] == "ollama":
+                    # NDJSON format
+                    try:
+                        obj = json.loads(line_str)
+                        if obj.get("done"):
+                            break
+                        content = obj.get("message", {}).get("content", "")
+                        if content:
+                            chunks.append(content)
+                    except (json.JSONDecodeError, KeyError):
+                        pass
+                else:
+                    # OpenAI SSE format
+                    if line_str.startswith("data: "):
+                        data_str = line_str[6:]
+                        if data_str.strip() == "[DONE]":
+                            break
+                        try:
+                            obj = json.loads(data_str)
+                            content = obj["choices"][0].get("delta", {}).get("content", "")
+                            if content:
+                                chunks.append(content)
+                        except (json.JSONDecodeError, KeyError, IndexError):
+                            pass
+            else:
+                continue
+            break
+        return "".join(chunks)
+    finally:
+        resp.close()
 
 
 def apply(reply, texts, root):
@@ -191,19 +292,29 @@ def run_test(command, root, timeout):
     return r.returncode == 0, out[-12000:]
 
 
+STATS_LOCK = threading.Lock()
+
+
+def _ticket_files(ticket):
+    """Files a ticket touches; a missing or non-list "files" counts as none."""
+    files = ticket.get("files")
+    return list(files) if isinstance(files, list) else []
+
+
 def record(root, result):
     path = root / ".dada" / "local-stats.json"
-    try:
-        stats = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-    except (OSError, ValueError):
-        stats = []
-    stats = (stats if isinstance(stats, list) else [])[-199:]
-    stats.append({k: result.get(k) for k in ("status", "reason", "attempts", "seconds", "model")})
-    try:
-        path.parent.mkdir(exist_ok=True)
-        path.write_text(json.dumps(stats, indent=1), encoding="utf-8")
-    except OSError:
-        pass
+    with STATS_LOCK:
+        try:
+            stats = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+        except (OSError, ValueError):
+            stats = []
+        stats = (stats if isinstance(stats, list) else [])[-199:]
+        stats.append({k: result.get(k) for k in ("status", "reason", "attempts", "seconds", "model")})
+        try:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(json.dumps(stats, indent=1), encoding="utf-8")
+        except OSError:
+            pass
 
 
 def run(ticket, root, s):
@@ -219,6 +330,7 @@ def run(ticket, root, s):
         host = urlparse(s["url"]).hostname or ""
         if host not in LOCAL_HOSTS and not s["allow_remote"]:
             raise Fallback("privacy: %s is not this machine; set local.allow_remote: on to allow it" % host)
+        health_check(s["url"], s["api"])
         limit = number(s["context"], "tokens")
         texts = gate(ticket, root, limit)
         for name in texts:
@@ -258,21 +370,123 @@ def run(ticket, root, s):
         record(root, result)
 
 
+def run_many(tickets, root, s):
+    """Run multiple tickets, using parallel endpoints where possible."""
+    if not tickets:
+        return []
+    if len(tickets) == 1:
+        return [run(tickets[0], root, s)]
+
+    # Build endpoint list
+    endpoints = [s["url"]]
+    for ep in str(s.get("endpoints") or "").split(","):
+        ep = ep.strip()
+        if ep and ep not in endpoints:
+            endpoints.append(ep)
+
+    # Health check each endpoint once
+    healthy = []
+    for url in endpoints:
+        host = urlparse(url).hostname or ""
+        if host not in LOCAL_HOSTS and not s["allow_remote"]:
+            continue
+        try:
+            health_check(url, s["api"])
+        except Fallback:
+            continue
+        healthy.append(url)
+
+    if not healthy:
+        # All endpoints unhealthy - return fallback for all tickets
+        results = []
+        for ticket in tickets:
+            result = {
+                "status": "fallback",
+                "attempts": 0,
+                "model": s["coder"],
+                "files": ticket.get("files"),
+                "reason": "server: health check failed for all endpoints",
+                "seconds": 0,
+            }
+            record(root, result)
+            results.append(result)
+        return results
+
+    results = [None] * len(tickets)
+    ticket_files = [_ticket_files(t) for t in tickets]
+    cond = threading.Condition()
+    pending = list(range(len(tickets)))  # ticket indexes, in order
+    free = set(range(len(healthy)))      # endpoint indexes with no running ticket
+    in_use = set()                       # files held by running tickets
+    done = [0]
+
+    def worker(idx, ep):
+        try:
+            settings = dict(s)
+            settings["url"] = healthy[ep]
+            results[idx] = run(tickets[idx], root, settings)
+        finally:
+            with cond:
+                free.add(ep)
+                in_use.difference_update(ticket_files[idx])
+                done[0] += 1
+                cond.notify_all()
+
+    def schedule():
+        """Start every pending ticket that may start. Caller holds cond."""
+        while pending:
+            for pos, idx in enumerate(pending):
+                files = set(ticket_files[idx])
+                if files & in_use:
+                    continue
+                if any(files & set(ticket_files[other]) for other in pending[:pos]):
+                    continue
+                if not free:
+                    return
+                ep = min(free)
+                free.discard(ep)
+                in_use.update(files)
+                pending.pop(pos)
+                threading.Thread(target=worker, args=(idx, ep), daemon=True).start()
+                break
+            else:
+                return
+
+    with cond:
+        schedule()
+        while done[0] < len(tickets):
+            cond.wait()
+            schedule()
+
+    return results
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("ticket")
+    ap.add_argument("tickets", nargs="+")
     ap.add_argument("--project", default=os.getcwd())
     args = ap.parse_args(argv)
     root = Path(args.project).resolve()
-    try:
-        ticket = json.loads(Path(args.ticket).read_text(encoding="utf-8"))
-        assert isinstance(ticket, dict)
-    except (OSError, ValueError, AssertionError) as e:
-        print(json.dumps({"status": "error", "reason": "cannot read ticket: %s" % e}))
-        return 1
-    result = run(ticket, root, settings(root))
-    print(json.dumps(result, ensure_ascii=False, indent=1))
-    return 0 if result["status"] == "done" else 2
+
+    tickets = []
+    for ticket_path in args.tickets:
+        try:
+            ticket = json.loads(Path(ticket_path).read_text(encoding="utf-8"))
+            assert isinstance(ticket, dict)
+            tickets.append(ticket)
+        except (OSError, ValueError, AssertionError) as e:
+            print(json.dumps({"status": "error", "reason": "cannot read ticket: %s" % e}))
+            return 1
+
+    s = settings(root)
+    if len(tickets) == 1:
+        result = run(tickets[0], root, s)
+        print(json.dumps(result, ensure_ascii=False, indent=1))
+        return 0 if result["status"] == "done" else 2
+    else:
+        results = run_many(tickets, root, s)
+        print(json.dumps(results, ensure_ascii=False, indent=1))
+        return 0 if all(r["status"] == "done" for r in results) else 2
 
 
 if __name__ == "__main__":

@@ -49,8 +49,10 @@ L: 40 files, 3 subagents, 5 fix attempts
 # local.url: http://127.0.0.1:11434   # Ollama; LM Studio: http://127.0.0.1:1234
 # local.api: ollama                   # ollama or openai (any OpenAI-compatible server); guessed from the port
 # local.coder: <model name the server lists>
-# local.context: 70k                  # max context per ticket; sent to Ollama as num_ctx
+# local.context: 32k                  # max context per ticket; sent to Ollama as num_ctx
 # local.timeout: 600s                 # per model call
+# local.stall: 90s                    # stop a streamed reply when no data arrives for this long
+# local.endpoints:                    # extra servers for parallel tickets, comma-separated, same API type
 # local.allow_remote: off             # on = allow a server on another machine (code leaves this one)
 # privacy: normal                     # local-only = never hand a failed ticket to the cloud session
 

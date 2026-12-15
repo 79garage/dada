@@ -1,4 +1,4 @@
-# dada brief template (read once per orchestrated task)
+# dada brief template (M/L only, read on demand)
 
 One brief per independent deliverable. Leave a field out when it does not apply; never invent a card, board or environment the user does not have.
 
