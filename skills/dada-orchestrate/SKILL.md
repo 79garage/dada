@@ -23,8 +23,8 @@ Write one brief per deliverable with the template in `brief.md` (M/L only, read 
 
 ## Dispatch
 - Teammates (other agents or people the host can reach by role) only if config has `team: on`: read `teams.md`. Otherwise use local `dada-go` workers, or do the work yourself.
-- Run workers concurrently only when parts are independent and files do not overlap. Queue dependent parts in brief order. Max 3 concurrent workers (1 with `# profile: economy`). S and M work: no workers.
-- With `local: on` in config, `dada-go` may hand clear M/L code tickets to a local model (`../dada-local/SKILL.md`); review its diffs like any worker's. Before splitting and after the result, follow `../dada-local/delegation.md`.
+- Run workers concurrently only when parts are independent and files do not overlap. Delegate only to save time. Max 3 concurrent workers (1 with `# profile: economy`). S and M work: no workers.
+- With `local: on` in config, `dada-go` may hand independent parts of L work to a local model (`../dada-local/SKILL.md`); review its diffs like any worker's. Follow `../dada-local/delegation.md`.
 - Every worker brief says `mode: worker` (worker mode in `../dada-go/SKILL.md`).
 - Local workers get a model tier per role (explore = small, code = medium, design or review = large), resolved for this host as in `../dada-go/budget.md`.
 
@@ -36,6 +36,5 @@ Write one brief per deliverable with the template in `brief.md` (M/L only, read 
 
 ## Limits: stop and ask the user when
 - the budget is exceeded;
-- 2 rounds fail on the same point (pause that part, keep independent work moving; for high-stakes logic offer `../dada-council/SKILL.md`);
 - a step is destructive or irreversible (data delete, shared or production environment, unrequested board or sprint change);
 - it changes a schema, a public API, or money or tax logic outside the approved scope.
