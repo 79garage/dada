@@ -9,7 +9,7 @@ disable-model-invocation: true
 Used only when config has `local: on` and a `local.coder` model. Without them dada works exactly as before. The cloud session plans and reviews; the local model only writes code for tickets that pass the gate.
 
 ## Which tickets
-- Only tickets from M or L work. S work stays in the session.
+- Only independent tickets from L work when delegation saves time. S and M work stays in the session.
 - Never: design or API choices, debugging an unknown cause, security or auth, money, accounting or tax, schema, migrations or stored data, concurrency, anything `../dada-council/SKILL.md` would take.
 - Gate (the script checks it too): one-sentence goal, at most 3 files, at least one example, a test command that runs, `do_not_touch`, and the whole ticket under `local.context` (default 32k).
 
@@ -21,8 +21,8 @@ Used only when config has `local: on` and a `local.coder` model. Without them da
 4. Before splitting tickets and after a local result, use `delegation.md`: sizing, ticket brief and the checks before accepting.
 
 ## Fallback ladder, per ticket
-1. `test:` or edit errors after the script's retry: split the ticket into smaller ones and run them once.
-2. Still failing, or `server:`, `gate:`, `scope:` or timeout: do the ticket in this session with `../dada-go/SKILL.md`. With `privacy: local-only`, skip this step.
-3. Otherwise stop and ask the user; keep independent tickets moving.
+1. One invocation per original goal. The runner already allows two attempts. Record its attempts and redacted evidence in the existing task. Do not relaunch a failed goal under a new brief or in a new session.
+2. On fallback, timeout or rejected output, verify the actual diff and that no writer remains. Preserve unrelated changes. The primary developer takes over with `../dada-go/SKILL.md` only within existing authority and budget. With `privacy: local-only`, never transfer work to cloud.
+3. If no permitted route remains, report the specific blocker and keep independent tickets moving.
 
 Report per ticket: local or fallback, and the reason. Never claim savings from local runs without measured numbers.

@@ -26,8 +26,7 @@ Map onto the JSON fields of `../dada-go/tickets.md`:
 - The script sends the current content of `files` as context; put extra context only in `notes`, and only what the ticket needs.
 
 ## Send
-- One ticket per `local_run.py` run.
-- dada has one configured `local.coder`: run tickets one after another.
+- Use one invocation per goal. Batch only independent tickets with disjoint files as described in `SKILL.md`. Keep the time limit and attempt count in the task record.
 - The script sends only the listed files and the ticket; keep the ticket to what it needs.
 
 ## After the result: check before accepting
@@ -41,8 +40,8 @@ Map onto the JSON fields of `../dada-go/tickets.md`:
 8. If the script reports a test failure, re-run the test yourself before blaming the model.
 
 ## When a ticket fails
-- The script already retries once with the full error.
-- Then follow the fallback ladder in `SKILL.md`: smaller tickets, then this session, then ask the user.
+- The script can retry once using the error tail. Check the reported attempts.
+- Follow the fallback ladder in `SKILL.md`. Never requeue a renamed or subdivided version of the failed goal.
 - Check your own ticket first: a wrong path or a missing signature is a frequent cause.
 
 ## Keep this session's tokens low
