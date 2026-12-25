@@ -1,4 +1,4 @@
-"""Windows client for a provisioned Local Code Search 6 profile. No anonymous mode."""
+"""Windows client for a provisioned Local Code Search profile (version 6 or newer). No anonymous mode."""
 import ctypes as c
 import json
 import os
@@ -61,7 +61,8 @@ def main():
             return result
         try:
             info=rpc('initialize',protocolVersion='2025-06-18',clientInfo={'name':'Dada'})
-            if info['serverInfo']['version'] not in ('6.0.0', '6.0.1'):
+            # Newer releases are accepted; the live tool list below decides what can be called.
+            if int(info['serverInfo']['version'].split('.')[0]) < 6:
                 raise ValueError()
             tools={t['name']:t['inputSchema'] for t in rpc('tools/list')['tools']}
             if not tools:

@@ -1,8 +1,8 @@
 ---
 name: dada
-description: "Use for Local Code Search 6.0.1, project evidence and software tasks even without naming Dada. Plan, code, debug, refactor, test, review, audit or hand off. ตั้งค่าโปรเจกต์ แก้บั๊ก ทดสอบ ตรวจโค้ดและหนี้ทางเทคนิค"
+description: "Use for Local Code Search, project evidence and software tasks even without naming Dada. Plan, code, debug, refactor, test, review, audit or hand off. ตั้งค่าโปรเจกต์ แก้บั๊ก ทดสอบ ตรวจโค้ดและหนี้ทางเทคนิค"
 metadata:
-  version: "0.0.6"
+  version: "0.0.7"
 ---
 
 # Dada

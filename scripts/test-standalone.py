@@ -198,6 +198,11 @@ class FirstRun(unittest.TestCase):
         self.assertEqual(setup.contents(dest), setup.contents(SKILL))
         self.assertEqual(self.cli("--install-to", self.skills, "--upgrade")["skill"], "unchanged")
 
+    def test_upgrade_from_006(self):
+        dest = self.install_release("0.0.6")
+        self.cli("--install-to", self.skills, "--upgrade")
+        self.assertEqual(setup.contents(dest), setup.contents(SKILL))
+
     def test_upgrade_from_003(self):
         dest = self.install_release("0.0.3")
         before = setup.contents(dest)
@@ -319,6 +324,46 @@ class FirstRun(unittest.TestCase):
         bad = self.home / setup.PILOT
         bad.write_bytes(b"wrong")
         self.assertEqual(self.cli("--pilot-exe", bad, "--probe", code=1)["blocked"], "unverified-" + setup.PILOT)
+
+    def test_latest_installer(self):
+        def release(tag, digest="sha256:" + "a" * 64):
+            name = f"LocalCodeSearch-Setup-{tag[1:]}-win-x64.exe"
+            return json.dumps({"tag_name": tag, "assets": [{"name": name, "digest": digest}]})
+        with patch.object(setup, "github_cli", return_value="gh"), patch.object(setup, "run") as invoke:
+            invoke.return_value = release("v10.0.0")
+            self.assertEqual(setup.latest_installer(),
+                             ("LocalCodeSearch-Setup-10.0.0-win-x64.exe", "v10.0.0", "a" * 64))
+            for bad in (release("v7.3.1"), release("v8.0.0", None), release("v8.0.0-rc1"), "{}", "not json"):
+                invoke.return_value = bad
+                with self.assertRaises(setup.Stop):
+                    setup.latest_installer()
+
+    def test_latest_download_is_verified_before_running(self):
+        name = "LocalCodeSearch-Setup-8.0.0-win-x64.exe"
+        root = self.home / "Search"
+        def download(command, **options):
+            (Path(options["cwd"]) / name).write_bytes(b"release")
+        def install(command, **options):
+            root.mkdir(exist_ok=True)
+            (root / setup.LAUNCHER).write_bytes(b"new launcher")
+        with patch.dict(setup.SHA256), patch.object(setup, "github_cli", return_value="gh"), \
+                patch.object(setup, "running", return_value=False), \
+                patch.object(setup.subprocess, "run", side_effect=download), \
+                patch.object(setup, "latest_installer") as latest, \
+                patch.object(setup, "run", side_effect=install) as invoke:
+            latest.return_value = (name, "v8.0.0", "0" * 64)
+            with self.assertRaises(setup.Stop):
+                setup.provision(root, "search", None, True, setup.SEARCH_REPO)
+            with self.assertRaises(setup.Stop):
+                setup.provision(root, "search", None, True, "someone/else")
+            invoke.assert_not_called()
+            latest.return_value = (name, "v8.0.0", setup.digest(b"release"))
+            self.assertEqual(setup.provision(root, "search", None, True, setup.SEARCH_REPO)["search"], "installed")
+            self.assertEqual(invoke.call_count, 2)
+            self.assertEqual(setup.provision(root, "search", None, False)["search"], "unchanged")
+            with self.assertRaises(setup.Stop):
+                setup.provision(root, "search", None, True)
+            self.assertEqual(invoke.call_count, 2)
 
     def test_package_preflight(self):
         (self.home / setup.INSTALLER).write_bytes(b"unverified installer")

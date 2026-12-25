@@ -19,7 +19,7 @@ from zipfile import ZipFile, BadZipFile
 
 
 SKILL = Path(__file__).resolve().parents[1]
-VERSION = "0.0.6"
+VERSION = "0.0.7"
 RULE = ("## Dada\n\n"
         "- For software work in this workspace, including reviews, use the installed "
         "`dada` skill before reading code or making changes. If a Skill tool is available, "
@@ -27,6 +27,14 @@ RULE = ("## Dada\n\n"
         "Skip this rule for unrelated questions and setup itself.\n")
 FILES = {"SKILL.md", "references/local.md", "references/review.md", "references/setup.md", "scripts/setup.py", "scripts/lcs.py"}
 PREVIOUS = {
+    "0.0.6": {
+        "references/local.md": "0bcc6f6326b9bc58666e81cb5ffca1baa148d536b9b7ac880be6c90171a20906",
+        "references/review.md": "9d0c4b5d09a704620fd701f221dac530a0c542748a9f69d09fb93fa58424bc98",
+        "references/setup.md": "bd0811fe25140afc002f9c341fadf6df3516ea532b1a8a5ce18e1db09ef1f07e",
+        "scripts/lcs.py": "e16dfcc2ecbe7575ac5b228e50bb1b251f565bc104b3970ff3de009c0f8f9622",
+        "scripts/setup.py": "fbb28d48cda788598af14554db7b7330adb75686d0c9fd9c94383f55ee490b64",
+        "SKILL.md": "2e9eca8173ed0499531f2ea4ed179e693d338167c1d5800b39daf918a54ccc02",
+    },
     "0.0.5": {
         "references/local.md": "46a359536bb182e3a2b75c4f548748e92dd968eccf31f41eb1c96166dfb259bb",
         "references/review.md": "9d0c4b5d09a704620fd701f221dac530a0c542748a9f69d09fb93fa58424bc98",
@@ -60,12 +68,13 @@ PREVIOUS = {
         "SKILL.md": "196a53e0b3199edb781a473c59dcf3f3f42ce1012ac0a7dc785fa0bb09e69e66",
     },
 }
-INSTALLER = "LocalCodeSearch-Setup-6.0.1-win-x64.exe"
+SEARCH_REPO = "79garage/local-code-search"
+INSTALLER = "LocalCodeSearch-Setup-7.3.2-win-x64.exe"  # offline kit; downloads use the latest release
 PILOT_ZIP = "SugarBot-Pilot-0.0.1-win-x64.zip"
 LAUNCHER = "LocalCodeSearch.exe"
 PILOT = "sugar-pilot.exe"
 SHA256 = {
-    INSTALLER: "51d25ccdfb4f2bc11a7dce930893cd83a0f636516d8eecdceccf02533655dec9",
+    INSTALLER: "7820031fc4c6885771d7b79091adba73df325e4a2bcec301e0b7323377a06943",
     LAUNCHER: "0b5eefea566b02106c56756779ca798454de25f04b87cc34fcdd800548b5e303",
     PILOT_ZIP: "72b5b05e37961f16a75382165be751107536675142c48d22c059061be36ccc79",
     PILOT: "db557eae5fb2a75c8eeb953bbc6f4b8794c1682af3055c0c6f0ec916771b0001",
@@ -200,14 +209,35 @@ def checked(path, name):
     return path
 
 
+def github_cli():
+    gh = shutil.which("gh")
+    require(gh and Path(gh).is_absolute() and Path(gh).parent != Path.cwd(), "github-cli-required")
+    return gh
+
+
+def latest_installer():
+    """Name, tag and GitHub-computed SHA-256 of the newest official installer."""
+    try:
+        release = json.loads(run([github_cli(), "api", f"repos/{SEARCH_REPO}/releases/latest"], timeout=30))
+        tag = release["tag_name"]
+        require(re.fullmatch(r"v\d+\.\d+\.\d+", tag), "unexpected-search-release")
+        name = f"LocalCodeSearch-Setup-{tag[1:]}-win-x64.exe"
+        found = [asset["digest"] for asset in release["assets"] if asset["name"] == name]
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+        raise Stop("search-release-unavailable") from None
+    require(len(found) == 1 and re.fullmatch(r"sha256:[0-9a-f]{64}", found[0] or ""), "search-release-without-digest")
+    number = lambda text: tuple(map(int, re.search(r"(\d+)\.(\d+)\.(\d+)", text).groups()))
+    require(number(tag) >= number(INSTALLER), "search-release-too-old")
+    return name, tag, found[0][7:]
+
+
 def package(stack, folder, subfolder, name, repo, tag):
     if repo:
         require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*", repo),
                 "expected-owner-repository")
-        gh = shutil.which("gh")
-        require(gh and Path(gh).is_absolute() and Path(gh).parent != Path.cwd(), "github-cli-required")
+        gh = github_cli()
         folder = Path(stack.enter_context(tempfile.TemporaryDirectory()))
-        # The source must be supplied explicitly. Trust only the pinned release bytes.
+        # The source must be supplied explicitly. Trust only bytes matching the expected digest.
         try:
             subprocess.run([gh, "release", "download", tag, "--repo", "github.com/" + repo,
                             "--pattern", name, "--dir", folder], cwd=folder, timeout=120,
@@ -240,9 +270,15 @@ def install_tools(stack, root, tools, packages, start, search_repo, pilot_repo):
     installer = worker = None
     if want_search or start:
         if launcher.exists() or not want_search:
-            checked(launcher, LAUNCHER)
+            # Newer releases have no pinned launcher digest. Keep them, but never run them from here.
+            if start:
+                checked(launcher, LAUNCHER)
         else:
-            installer = package(stack, packages, "Local-Code-Search", INSTALLER, search_repo, "v6.0.1")
+            name, tag = INSTALLER, "v7.3.2"
+            if search_repo:
+                require(search_repo.lower() == SEARCH_REPO, "official-search-repository-required")
+                name, tag, SHA256[name] = latest_installer()
+            installer = package(stack, packages, "Local-Code-Search", name, search_repo, tag)
     if want_pilot:
         if pilot.exists():
             checked(pilot, PILOT)
@@ -258,7 +294,7 @@ def install_tools(stack, root, tools, packages, start, search_repo, pilot_repo):
     if installer:
         require(not running(8093), "search-port-in-use")
         run([installer, "/silent"], timeout=120)
-        checked(launcher, LAUNCHER)
+        require(plain(launcher).is_file(), "search-install-incomplete")
     if worker:
         pilot.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=pilot.parent) as folder:
@@ -266,7 +302,7 @@ def install_tools(stack, root, tools, packages, start, search_repo, pilot_repo):
             staged.write_bytes(worker)
             os.link(checked(staged, PILOT), pilot)
     if start:
-        run([checked(launcher, LAUNCHER), "/start", "/silent"], timeout=65)
+        run([launcher if installer else checked(launcher, LAUNCHER), "/start", "/silent"], timeout=65)
     return {"search": "installed" if installer else "unchanged",
             "pilot": "installed" if worker else "unchanged", "start_requested": start}
 

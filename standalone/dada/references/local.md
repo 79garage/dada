@@ -4,19 +4,19 @@ Use only trusted, configured tools within the user's data policy. No setup or mo
 
 Search may use embeddings. With a local-only rule, keep results out of cloud agents. If no model may see code, use only authorized non-model tools and keep their output out of models.
 
-## Managed team workflow (6.0.1)
+## Managed team workflow (6.0.1 or newer)
 
 On Windows OpenBot use [the scoped client](../scripts/lcs.py) from your own agent workspace when provisioned. This bridge calls the installed local MCP over stdio. Never pass keys, use another workspace or switch to an anonymous connection. The client requires an administrator-provisioned Windows user profile outside the skill. A shared Windows login is a trust boundary. Stop on denied or missing managed access. Do not use the browser automation server named dada for code search.
 
 1. Run `python -I -B .agents/skills/dada/scripts/lcs.py` for your saved project IDs and paths. Match the exact assigned worktree and check branch. Append the ID alone for live tool schemas. Append `core project_status` for a status check on the example project core. Use only permitted tools. History may retain queries, so omit personal data, credentials and raw logs.
 2. For one request append e.g. `core investigate '{"query":"stock transfer"}'` in PowerShell. Use investigate for a bounded answer, project_map for static relations, git_review with mode worktree or latest for suggested tests, team_library for approved pairs. Page with offset where returned. Verify current source and run assigned checks independently. Maps and recommendations are leads.
-3. For tracked evidence on 6.0.1 you can run separate commands with the same profile, project and index when query logging is enabled and filters permit storage. Use the returned ticket for hub_open within 30 minutes and before 32 newer searches. Never change privacy settings for this. On 6.0.0 or for private searches use one process. For either release append `core session` and keep the same interactive process alive. Send one JSON line at a time. First `{"tool":"hub_search","query":"stock transfer"}`, then inspect candidates and send `{"tool":"hub_open","ticket":"RETURNED_TICKET","rank":1}` for the relevant rank (1–5). Tickets expire after 30 minutes or an index change. Cite path and line. If the host cannot keep stdin open, use investigate and disclose that no feedback was saved.
+3. For tracked evidence on 6.0.1 or newer you can run separate commands with the same profile, project and index when query logging is enabled and filters permit storage. Use the returned ticket for hub_open within 30 minutes and before 32 newer searches. Never change privacy settings for this. On 6.0.0 or for private searches use one process. For any release append `core session` and keep the same interactive process alive. Send one JSON line at a time. First `{"tool":"hub_search","query":"stock transfer"}`, then inspect candidates and send `{"tool":"hub_open","ticket":"RETURNED_TICKET","rank":1}` for the relevant rank (1–5). Tickets expire after 30 minutes or an index change. Cite path and line. If the host cannot keep stdin open, use investigate and disclose that no feedback was saved.
 4. Only after independently checking the last opened result, send `{"tool":"hub_feedback","ticket":"RETURNED_TICKET","success":true}` once with the same ticket. Use false for confirmed failure, omit if uncertain or just testing connectivity. Supply baseline_tokens and actual_tokens only as a measured comparable pair. This submits for review. Never self-approve. End with exit.
 5. Developer may request Pilot for authorized tasks. QA can inspect Git and submit verified feedback without Pilot. Analyst may inspect evidence without Git review, feedback or Pilot. Support can only list projects, check project status or consult approved team_library entries. Narrower assignments always win. Skip unrelated tasks and repeated diagnostic searches. Never expand access for a missing tool in the table below.
 
 ## Choose one starting point
 
-Read known lines directly. Otherwise check the connected tools and their schemas. Use the smallest relevant query. Continue only for missing evidence. These Local Code Search 6.0.1 examples use an illustrative project ID.
+Read known lines directly. Otherwise check the connected tools and their schemas. Use the smallest relevant query. Continue only for missing evidence. The live schemas win over these examples, which use an illustrative project ID.
 
 | Task | MCP tool | Example arguments |
 |---|---|---|
