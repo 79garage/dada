@@ -5,6 +5,7 @@
 - Work with every Local Code Search from version 6 on. The scoped client reads the live tool list instead of a fixed version list.
 - Download the latest Local Code Search release from the official repository only. Check it against the SHA-256 GitHub publishes for that file before running it, and refuse a release older than 7.3.2. The offline kit pin moves to 7.3.2.
 - Keep an installed newer copy instead of blocking on an unknown launcher digest. Dada still never starts a launcher it cannot verify.
+- Show why Local Code Search refused a call, and keep a `session` open after a refusal instead of ending it with a general message.
 - Upgrade unchanged 0.0.6 copies with a backup.
 
 ## 2.2.2

@@ -380,5 +380,69 @@ class FirstRun(unittest.TestCase):
                 setup.check_pilot(self.home / setup.PILOT, True)
 
 
+@unittest.skipUnless(os.name == "nt", "the scoped client uses a protected Windows profile")
+class ScopedClient(unittest.TestCase):
+    STUB = """
+import json, sys
+def main():
+    sys.stdin.reconfigure(encoding='utf-8'); sys.stdout.reconfigure(encoding='utf-8')
+    for line in sys.stdin:
+        ask = json.loads(line)
+        query = ask['params'].get('arguments', {}).get('query')
+        if query == 'broken':
+            print('not json', flush=True)
+            continue
+        tools = [dict(name='hub_search', inputSchema={})]
+        text = json.dumps(dict(error='รอให้สำเนาตรงกับ Git (revision_mismatch)') if query == 'refused' else dict(ok=query),
+                          ensure_ascii=False)
+        print(json.dumps(dict(result={'initialize': dict(serverInfo=dict(version='7.4.4')), 'tools/list': dict(tools=tools)}.get(
+            ask['method'], dict(content=[dict(type='text', text=text)], isError=query == 'refused')))), flush=True)
+"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.home = Path(tempfile.mkdtemp()).resolve()
+        cls.addClassCleanup(shutil.rmtree, cls.home, ignore_errors=True)
+        subprocess.run([sys.executable, "-m", "venv", "--without-pip", cls.home / "lcs/.venv"], check=True)
+        (cls.home / "lcs/search_mcp.py").write_text(cls.STUB, encoding="utf8")
+        cls.workspace = cls.home / "agent-test"
+        cls.script = cls.workspace / ".agents/skills/dada/scripts/lcs.py"
+        shutil.copytree(SKILL, cls.script.parents[1])
+        spec = importlib.util.spec_from_file_location("lcs", cls.script)
+        client = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(client)
+        profile = cls.home / "Local/DadaLCS/agent-test.bin"
+        profile.parent.mkdir(parents=True)
+        profile.write_bytes(client.protected(json.dumps(dict(
+            workspace=str(cls.workspace), key="test", name="Test", role="qa", home=str(cls.home / "lcs"),
+            projects=dict(core=str(cls.home)))).encode(), encrypt=True))
+
+    def ask(self, *args, lines=()):
+        result = subprocess.run([sys.executable, "-IB", self.script, "core", *args], cwd=self.workspace,
+                                input="".join(json.dumps(line) + "\n" for line in lines).encode(), capture_output=True,
+                                env=dict(os.environ, LOCALAPPDATA=str(self.home / "Local")), timeout=20)
+        self.assertNotIn(b"Traceback", result.stderr)
+        return result.returncode, result.stdout.decode("utf8").splitlines(), result.stderr.decode("utf8")
+
+    def test_refusal_says_why_and_keeps_the_session(self):
+        search = lambda query: dict(tool="hub_search", query=query)
+        code, out, err = self.ask("session", lines=[search("one"), search("refused"), search("two")])
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual([json.loads(line) for line in out], [
+            dict(ok="one"), dict(error="รอให้สำเนาตรงกับ Git (revision_mismatch)"), dict(ok="two")])
+
+    def test_single_refusal_still_fails(self):
+        code, out, err = self.ask("hub_search", '{"query":"refused"}')
+        self.assertEqual((code, out), (1, []))
+        self.assertIn("(revision_mismatch)", err)
+
+    def test_broken_connection_or_bad_request_stops_the_session(self):
+        for bad in (dict(tool="hub_search", query="broken"), dict(tool="unknown"),
+                    dict(tool="hub_search", query="x", project="other")):
+            code, out, err = self.ask("session", lines=[bad, dict(tool="hub_search", query="after")])
+            self.assertEqual((code, out), (1, []))
+            self.assertIn("Dada stopped.", err)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

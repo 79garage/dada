@@ -11,6 +11,10 @@ class Blob(c.Structure):
     _fields_ = [('size', c.c_uint32), ('data', c.c_void_p)]
 
 
+class Refused(ValueError):
+    """One call declined by the server, in its own fixed words. The connection still works."""
+
+
 def protected(data, encrypt=False):
     src = Blob(len(data), c.cast(c.c_char_p(data), c.c_void_p))
     dst = Blob()
@@ -26,6 +30,7 @@ def protected(data, encrypt=False):
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
     workspace = Path(__file__).resolve().parents[4]
     if workspace != Path.cwd().resolve() or not workspace.name.startswith('agent-'):
         raise ValueError()
@@ -57,7 +62,7 @@ def main():
             proc.stdin.flush()
             result=json.loads(proc.stdout.readline())['result']
             if result.get('isError'):
-                raise ValueError()
+                raise Refused(result['content'][0]['text'])
             return result
         try:
             info=rpc('initialize',protocolVersion='2025-06-18',clientInfo={'name':'Dada'})
@@ -79,7 +84,10 @@ def main():
                     if line.strip()=='exit':
                         break
                     obj=json.loads(line)
-                    call(obj.pop('tool'),obj)
+                    try:
+                        call(obj.pop('tool'),obj)
+                    except Refused as exc:
+                        print(exc,flush=True)
             else:
                 call(sys.argv[2],json.loads(sys.argv[3]) if len(sys.argv)==4 else {})
         finally:
@@ -90,5 +98,7 @@ def main():
 if __name__=='__main__':
     try:
         main()
+    except Refused as exc:
+        sys.exit(str(exc))
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         sys.exit('Dada stopped. Check workspace, profile, project, tool, JSON, service and ticket. No anonymous retry.')
