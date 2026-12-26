@@ -14,7 +14,10 @@ User answers: decisions already made, quoted
 Size:         S / M / L
 Risk flags:   schema, public API, money or tax, security, data migration, concurrency
 Model:        tier and resolved model for a local worker (e.g. medium = sonnet)
-Mode:         worker
+mode: worker
+Baseline:     revision, caller and verified example or API
+Cases:        normal input and failure boundary with expected observations
+Local limit:  time limit, original goal, attempts already used (including automatic retries)
 Assignee:     who owns this piece
 Depends on:   pieces that must pass before this one starts, if any
 Return to:    who gets the report and resolves blockers
@@ -31,3 +34,14 @@ Identify the sender and assignee from the authorized dispatch, the host's delive
 - **Direct:** Own the work and report to the user when they ask you to do it yourself. Use Worker mode only when an addressed worker brief exists. Apply the same handoff rules if the work needs multiple steps and must pause.
 
 For split work, record verified pieces and evidence, pending pieces in order, blockers, and the next ready piece in the existing card or task record. Use the [handoff note](../dada-handoff/SKILL.md) if the record is unavailable, and pass its location to the next session. Update the record after each check and before pausing. On resume, read it, recheck the current files and prerequisites, and take the next ready piece. Keep the card open until all required pieces and checks pass. Report out-of-scope findings without editing them.
+
+## Local handoff
+- Track the original goal, revision, time limit, attempts and evidence in the existing task across sessions. Count automatic retries. A missing edit, failed build or wrong outcome consumes an attempt. Renaming or splitting never resets the count.
+- On timeout or two failed local attempts, stop local dispatch for that goal. Check for active writers before taking over. Follow the [fallback ladder](../dada-local/SKILL.md) within existing permissions and privacy limits. Ask only for a real blocker.
+
+
+- A worker result closes only its brief. For a fix, trace the caller and verify the normal case and original failure boundary on the target build. Distinguish mock results from observed behavior.
+
+- The primary developer owns design, sensitive changes, integration and acceptance. Delegate only when authorized and when the independent result saves more time than briefing and review. Keep working on the main path. Never turn a single fix into a chain of dependent local prompts.
+
+Worker mode: stay in the assigned files, verify the exact API against the target revision and return discrepancies to the owner. No recursive delegation, self-retries or weaker assertions. Report actual changes, expected and observed results, redacted failures and any running writer. A test-only reproduction must reach the expected assertion. A build error proves no regression.

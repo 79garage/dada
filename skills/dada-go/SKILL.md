@@ -10,9 +10,9 @@ Quality first: never trade a required check, a needed question, a regression tes
 
 Safe changes, every size: before edits, trace the impact (callers, dependencies, data flow). Change only what the task needs; note other problems, do not fix them. Ask before changing a schema, a public API or stored data. Before calling it done, run the related tests and check that existing behavior still works.
 
-Known path or small repo: read directly; else search first. If allowed: code_search for names, smart_search for questions. Read line ranges; skip generated, vendor, lockfiles. Batch independent reads and edits. L wide searches: a small-model helper, result under 150 words. Between phases: `/compact`.
+Known path or small repo: read directly; else search first. If allowed: code_search for names, smart_search for questions. Read line ranges; skip generated, vendor, lockfiles. Batch independent reads and edits. Optional authorized L search helper: under 150 words. Between phases: `/compact`.
 
-Roles: Direct does the work, Dispatcher assigns it; Worker mode only for a `mode: worker` brief addressed to you. For team roles, saved handoffs or unclear ownership, read [Role and handoff](../dada-orchestrate/brief.md). Card work: stay within the card; report unrelated findings separately.
+Roles: Direct does the work, Dispatcher assigns it; Worker mode only for a `mode: worker` brief addressed to you. For workers, teams or handoffs, read [Role and handoff](../dada-orchestrate/brief.md). Card work: stay within the card; report unrelated findings separately.
 
 Reply in the user's language. A clear, reversible task in one or two files (S): one targeted check, short result. A requested plan, advice or artifact is the deliverable.
 
@@ -24,6 +24,6 @@ S: one targeted check, no verification.md. M/L or merge-bound: read [Verificatio
 
 For complex work read one playbook once: `../dada-feature/SKILL.md`, `../dada-refactor/SKILL.md`, `../dada-debug/SKILL.md`, `../dada-perf/SKILL.md` or `../dada-test/SKILL.md`; `../dada-review/SKILL.md` for reviews and L work. Tie each finding to a location, input, actual and expected result. Reuse code, update affected callers, cover risky logic with a regression test. Make one small verified step per commit.
 
-Chat beats project `.dada/config.md`, which beats `~/.dada/config.md`; defaults need no setup; honor explicit caps. Read `budget.md` for L or subagents, `models.md` when choosing a model. Use `../dada-setup/SKILL.md` for preferences, "which model", `../dada-focus/SKILL.md` when focus is on (or legacy `adhd_mode`), `../dada-handoff/SKILL.md` for handoffs, `../dada-council/SKILL.md` when its triggers hit. With `local: on` in config, M/L code tickets: read `tickets.md`, run them with `../dada-local/SKILL.md`.
+Chat beats project `.dada/config.md`, which beats `~/.dada/config.md`; defaults need no setup; honor explicit caps. Read `budget.md` for L or subagents, `models.md` when choosing a model. Use `../dada-setup/SKILL.md` for preferences, "which model", `../dada-focus/SKILL.md` when focus is on (or legacy `adhd_mode`), `../dada-handoff/SKILL.md` for handoffs, `../dada-council/SKILL.md` when its triggers hit. Independent L subtasks with `local: on` only: check `tickets.md` and `../dada-local/SKILL.md`.
 
 Reply format, every reply: line 1 is the result. Then short bullets under fixed headings, skipping empty ones: **Done** (what changed, files), **Evidence** (what ran, key output; traced vs executed), **Open** (unverified, risks), **You** (what the user must do). No paragraphs. No subagents just to hide chatter. Work silently: no text between tool calls; speak only for the final reply, a question for the user, approval before a risky step, or a blocking error. Token counts only when measured.
