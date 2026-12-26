@@ -198,6 +198,11 @@ class FirstRun(unittest.TestCase):
         self.assertEqual(setup.contents(dest), setup.contents(SKILL))
         self.assertEqual(self.cli("--install-to", self.skills, "--upgrade")["skill"], "unchanged")
 
+    def test_upgrade_from_006(self):
+        dest = self.install_release("0.0.6")
+        self.cli("--install-to", self.skills, "--upgrade")
+        self.assertEqual(setup.contents(dest), setup.contents(SKILL))
+
     def test_upgrade_from_003(self):
         dest = self.install_release("0.0.3")
         before = setup.contents(dest)
@@ -320,6 +325,46 @@ class FirstRun(unittest.TestCase):
         bad.write_bytes(b"wrong")
         self.assertEqual(self.cli("--pilot-exe", bad, "--probe", code=1)["blocked"], "unverified-" + setup.PILOT)
 
+    def test_latest_installer(self):
+        def release(tag, digest="sha256:" + "a" * 64):
+            name = f"LocalCodeSearch-Setup-{tag[1:]}-win-x64.exe"
+            return json.dumps({"tag_name": tag, "assets": [{"name": name, "digest": digest}]})
+        with patch.object(setup, "github_cli", return_value="gh"), patch.object(setup, "run") as invoke:
+            invoke.return_value = release("v10.0.0")
+            self.assertEqual(setup.latest_installer(),
+                             ("LocalCodeSearch-Setup-10.0.0-win-x64.exe", "v10.0.0", "a" * 64))
+            for bad in (release("v7.3.1"), release("v8.0.0", None), release("v8.0.0-rc1"), "{}", "not json"):
+                invoke.return_value = bad
+                with self.assertRaises(setup.Stop):
+                    setup.latest_installer()
+
+    def test_latest_download_is_verified_before_running(self):
+        name = "LocalCodeSearch-Setup-8.0.0-win-x64.exe"
+        root = self.home / "Search"
+        def download(command, **options):
+            (Path(options["cwd"]) / name).write_bytes(b"release")
+        def install(command, **options):
+            root.mkdir(exist_ok=True)
+            (root / setup.LAUNCHER).write_bytes(b"new launcher")
+        with patch.dict(setup.SHA256), patch.object(setup, "github_cli", return_value="gh"), \
+                patch.object(setup, "running", return_value=False), \
+                patch.object(setup.subprocess, "run", side_effect=download), \
+                patch.object(setup, "latest_installer") as latest, \
+                patch.object(setup, "run", side_effect=install) as invoke:
+            latest.return_value = (name, "v8.0.0", "0" * 64)
+            with self.assertRaises(setup.Stop):
+                setup.provision(root, "search", None, True, setup.SEARCH_REPO)
+            with self.assertRaises(setup.Stop):
+                setup.provision(root, "search", None, True, "someone/else")
+            invoke.assert_not_called()
+            latest.return_value = (name, "v8.0.0", setup.digest(b"release"))
+            self.assertEqual(setup.provision(root, "search", None, True, setup.SEARCH_REPO)["search"], "installed")
+            self.assertEqual(invoke.call_count, 2)
+            self.assertEqual(setup.provision(root, "search", None, False)["search"], "unchanged")
+            with self.assertRaises(setup.Stop):
+                setup.provision(root, "search", None, True)
+            self.assertEqual(invoke.call_count, 2)
+
     def test_package_preflight(self):
         (self.home / setup.INSTALLER).write_bytes(b"unverified installer")
         with patch.object(setup, "run") as invoke:
@@ -333,6 +378,70 @@ class FirstRun(unittest.TestCase):
                 "sugar-pilot 0.0.1", '{"answer":1}']):
             with self.assertRaises(setup.Stop):
                 setup.check_pilot(self.home / setup.PILOT, True)
+
+
+@unittest.skipUnless(os.name == "nt", "the scoped client uses a protected Windows profile")
+class ScopedClient(unittest.TestCase):
+    STUB = """
+import json, sys
+def main():
+    sys.stdin.reconfigure(encoding='utf-8'); sys.stdout.reconfigure(encoding='utf-8')
+    for line in sys.stdin:
+        ask = json.loads(line)
+        query = ask['params'].get('arguments', {}).get('query')
+        if query == 'broken':
+            print('not json', flush=True)
+            continue
+        tools = [dict(name='hub_search', inputSchema={})]
+        text = json.dumps(dict(error='รอให้สำเนาตรงกับ Git (revision_mismatch)') if query == 'refused' else dict(ok=query),
+                          ensure_ascii=False)
+        print(json.dumps(dict(result={'initialize': dict(serverInfo=dict(version='7.4.4')), 'tools/list': dict(tools=tools)}.get(
+            ask['method'], dict(content=[dict(type='text', text=text)], isError=query == 'refused')))), flush=True)
+"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.home = Path(tempfile.mkdtemp()).resolve()
+        cls.addClassCleanup(shutil.rmtree, cls.home, ignore_errors=True)
+        subprocess.run([sys.executable, "-m", "venv", "--without-pip", cls.home / "lcs/.venv"], check=True)
+        (cls.home / "lcs/search_mcp.py").write_text(cls.STUB, encoding="utf8")
+        cls.workspace = cls.home / "agent-test"
+        cls.script = cls.workspace / ".agents/skills/dada/scripts/lcs.py"
+        shutil.copytree(SKILL, cls.script.parents[1])
+        spec = importlib.util.spec_from_file_location("lcs", cls.script)
+        client = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(client)
+        profile = cls.home / "Local/DadaLCS/agent-test.bin"
+        profile.parent.mkdir(parents=True)
+        profile.write_bytes(client.protected(json.dumps(dict(
+            workspace=str(cls.workspace), key="test", name="Test", role="qa", home=str(cls.home / "lcs"),
+            projects=dict(core=str(cls.home)))).encode(), encrypt=True))
+
+    def ask(self, *args, lines=()):
+        result = subprocess.run([sys.executable, "-IB", self.script, "core", *args], cwd=self.workspace,
+                                input="".join(json.dumps(line) + "\n" for line in lines).encode(), capture_output=True,
+                                env=dict(os.environ, LOCALAPPDATA=str(self.home / "Local")), timeout=20)
+        self.assertNotIn(b"Traceback", result.stderr)
+        return result.returncode, result.stdout.decode("utf8").splitlines(), result.stderr.decode("utf8")
+
+    def test_refusal_says_why_and_keeps_the_session(self):
+        search = lambda query: dict(tool="hub_search", query=query)
+        code, out, err = self.ask("session", lines=[search("one"), search("refused"), search("two")])
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual([json.loads(line) for line in out], [
+            dict(ok="one"), dict(error="รอให้สำเนาตรงกับ Git (revision_mismatch)"), dict(ok="two")])
+
+    def test_single_refusal_still_fails(self):
+        code, out, err = self.ask("hub_search", '{"query":"refused"}')
+        self.assertEqual((code, out), (1, []))
+        self.assertIn("(revision_mismatch)", err)
+
+    def test_broken_connection_or_bad_request_stops_the_session(self):
+        for bad in (dict(tool="hub_search", query="broken"), dict(tool="unknown"),
+                    dict(tool="hub_search", query="x", project="other")):
+            code, out, err = self.ask("session", lines=[bad, dict(tool="hub_search", query="after")])
+            self.assertEqual((code, out), (1, []))
+            self.assertIn("Dada stopped.", err)
 
 
 if __name__ == "__main__":

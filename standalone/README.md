@@ -1,4 +1,4 @@
-# dada 0.0.6
+# dada 0.0.7
 
 [ภาษาไทย](#thai) · [Published versions](https://github.com/79garage/dada/releases) · [Skill](dada/SKILL.md) · [Setup helper](dada/scripts/setup.py)
 
@@ -16,11 +16,11 @@ First verify whether the requested behavior exists. Prefer project code, built-i
 
 The single skill works independently. No Ponytail plugin or other Dada skills are required. See `NOTICE` in the ZIP for credits.
 
-[Local Code Search 6.0.1](dada/references/local.md) is optional. Use only advertised tools. A basic connection still works.
+[Local Code Search 6.0.1 or newer](dada/references/local.md) is optional. Use only advertised tools. A basic connection still works.
 
 ## File-based hosts
 
-1. Verify `dada-0.0.6.zip` against the matching `dada-0.0.6.zip.sha256` before running anything. On Windows use `Get-FileHash .\dada-0.0.6.zip`. Extract outside your repository.
+1. Verify `dada-0.0.7.zip` against the matching `dada-0.0.7.zip.sha256` before running anything. On Windows use `Get-FileHash .\dada-0.0.7.zip`. Extract outside your repository.
 2. Copy the entire `dada` directory to a single supported skill location, or run **one** of the commands below from the project root. Replace the absolute path to the helper. Python 3.8+ is needed only for the helper.
 3. Start a new agent session. Try “Review the latest diff, give a failing example and line number, and leave files untouched.” Check that the agent actually invoked `dada` or loaded its instructions. If necessary ask “Use dada” explicitly.
 
@@ -48,7 +48,7 @@ To install, start, index and test **only with approval for all four** on Windows
 python -IB "/path/to/dada/scripts/setup.py" --tools both --packages "/approved/kit" --start --project . --connect --probe
 ```
 
-- The kit folder can hold `LocalCodeSearch-Setup-6.0.1-win-x64.exe` and `SugarBot-Pilot-0.0.1-win-x64.zip` side by side, or under `Local-Code-Search/` and `SugarBot-Pilot/`. For one component use `--tools search` or `--tools pilot`. Omit `--start` for Pilot alone.
+- The kit folder can hold `LocalCodeSearch-Setup-7.3.2-win-x64.exe` and `SugarBot-Pilot-0.0.1-win-x64.zip` side by side, or under `Local-Code-Search/` and `SugarBot-Pilot/`. For one component use `--tools search` or `--tools pilot`. Omit `--start` for Pilot alone.
 - To download instead, replace `--packages ...` with `--search-repo OWNER/REPO` and/or `--pilot-repo OWNER/REPO` supplied by your organization. This uses a signed-in GitHub CLI. The helper verifies pinned SHA-256 values and refuses unknown binaries. It does not replace existing tools or change PATH.
 - `--connect` authorizes indexing that Git root. This can include untracked files and use local embeddings. For limited scope set `--include "src/**" --exclude "src/private/**"` at first registration. Check exclusions before sending any code to a model. On a different trusted port, use `--port` for checks or connections, with no `--start`.
 - `--probe` tests search transport and sends only a synthetic question to SugarBot. Its model service must already be configured. No GPU is needed for text search. See [available commands](dada/references/local.md). MCP is optional. Use your host's approved project-specific config if needed.
@@ -82,7 +82,7 @@ Dada จะอ่าน[เกณฑ์ตรวจ](dada/references/review.md)�
 
 **Claude Code หรือ Agent ที่อ่านสกิลจากไฟล์**
 
-1. ตรวจ `dada-0.0.6.zip` ด้วย `Get-FileHash .\dada-0.0.6.zip` เทียบกับ `dada-0.0.6.zip.sha256` ก่อนแตกไฟล์นอกโปรเจกต์
+1. ตรวจ `dada-0.0.7.zip` ด้วย `Get-FileHash .\dada-0.0.7.zip` เทียบกับ `dada-0.0.7.zip.sha256` ก่อนแตกไฟล์นอกโปรเจกต์
 2. คัดลอกโฟลเดอร์ `dada` พร้อมไฟล์ข้างในไปไว้ที่เดียว หรือใช้คำสั่งในหัวข้อ [File-based hosts](#file-based-hosts) แทนที่พาธตัวอย่างด้วยพาธจริง ตัวช่วยใช้ Python 3.8 ขึ้นไป
 3. `--auto` เพิ่มกฎเรียกสกิลเมื่อทำงานโค้ดลงใน `CLAUDE.local.md` หรือ `AGENTS.md` เฉพาะพื้นที่นั้น ถ้าไม่ต้องการแก้กฎ ให้ตัดตัวเลือกนี้ออก ห้ามแก้กฎของทีมโดยไม่ได้รับอนุญาต
 
